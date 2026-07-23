@@ -22,6 +22,7 @@ export const usePaymentControl = () => {
   const [metrics, setMetrics] = useState(null)
   const [fieldsWithDebt, setFieldsWithDebt] = useState([])
   const [isLoading, setIsLoading] = useState(true)
+  const [isRefreshing, setIsRefreshing] = useState(false)
 
   // Cargar datos cuando cambia el mes/año
   useEffect(() => {
@@ -132,9 +133,16 @@ export const usePaymentControl = () => {
   }
 
   const refreshAll = async () => {
-    await loadPaymentsFromAPI()
-    await loadStats()
-    await loadMonthlyPendingAmount()
+    // Guard de re-entrancy: evita fetches solapados por clics repetidos
+    if (isRefreshing) return
+    try {
+      setIsRefreshing(true)
+      await loadPaymentsFromAPI()
+      await loadStats()
+      await loadMonthlyPendingAmount()
+    } finally {
+      setIsRefreshing(false)
+    }
   }
 
   // Registrar pago usando nueva API
@@ -234,6 +242,7 @@ export const usePaymentControl = () => {
     metrics,
     fieldsWithDebt,
     isLoading,
+    isRefreshing,
 
     // Setters
     setSelectedYear,

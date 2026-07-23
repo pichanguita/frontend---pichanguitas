@@ -1,5 +1,5 @@
 import React from 'react'
-import { DollarSign, Tag } from 'lucide-react'
+import { Tag } from 'lucide-react'
 
 const PaymentInfo = ({
   totalAmount,
@@ -57,12 +57,7 @@ const PaymentInfo = ({
       <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
         <div className="flex items-center justify-between">
           <span className="font-medium text-blue-800">Monto Total de Reserva:</span>
-          <div className="flex items-center">
-            <DollarSign className="w-5 h-5 text-blue-600 mr-1" />
-            <span className="text-xl font-bold text-blue-600">
-              S/ {totalAmount.toLocaleString()}
-            </span>
-          </div>
+          <span className="text-xl font-bold text-blue-600">S/ {totalAmount.toLocaleString()}</span>
         </div>
       </div>
 
@@ -77,12 +72,9 @@ const PaymentInfo = ({
             </div>
             <div className="flex items-center justify-between border-t border-orange-200 pt-2">
               <span className="font-medium text-orange-800">Total a Pagar:</span>
-              <div className="flex items-center">
-                <DollarSign className="w-5 h-5 text-orange-600 mr-1" />
-                <span className="text-xl font-bold text-orange-600">
-                  S/ {remainingAmount.toLocaleString()}
-                </span>
-              </div>
+              <span className="text-xl font-bold text-orange-600">
+                S/ {remainingAmount.toLocaleString()}
+              </span>
             </div>
           </div>
         </div>
@@ -92,12 +84,9 @@ const PaymentInfo = ({
         <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
           <div className="flex items-center justify-between">
             <span className="font-medium text-green-800">Total a Pagar:</span>
-            <div className="flex items-center">
-              <DollarSign className="w-5 h-5 text-green-600 mr-1" />
-              <span className="text-xl font-bold text-green-600">
-                S/ {totalAmount.toLocaleString()}
-              </span>
-            </div>
+            <span className="text-xl font-bold text-green-600">
+              S/ {totalAmount.toLocaleString()}
+            </span>
           </div>
         </div>
       )}

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { MapContainer, TileLayer, Marker, useMap } from 'react-leaflet'
 import { DivIcon } from 'leaflet'
-import { MapPin, Phone, Clock, DollarSign, CheckCircle, Wrench, X } from 'lucide-react'
+import { MapPin, Phone, Clock, Coins, CheckCircle, Wrench, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import useBookingStore from '../store/bookingStore'
 import 'leaflet/dist/leaflet.css'
@@ -211,7 +211,7 @@ const FieldsMap = ({ onFieldSelect, onFieldDetails, selectedField }) => {
 
                 {/* Price */}
                 <div className="flex items-center space-x-3">
-                  <DollarSign className="w-5 h-5 text-secondary-500" />
+                  <Coins className="w-5 h-5 text-secondary-500" />
                   <span className="text-lg font-semibold text-primary-600">
                     S/ {showFieldDetails.pricePerHour}/hora
                   </span>

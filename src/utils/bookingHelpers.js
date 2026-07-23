@@ -23,6 +23,25 @@ export const getFieldAmenities = (field) => {
 }
 
 /**
+ * Indica si la cancha abre al menos un día en su horario semanal (field.schedule).
+ *
+ * Convención del proyecto (igual que el transformer del backend y timeSlots):
+ * `schedule` ausente/null ⇒ cancha SIN horario configurado ⇒ se considera abierta
+ * por defecto. Si `schedule` existe pero TODOS los días tienen `isOpen === false`,
+ * la cancha está cerrada toda la semana y NO debe presentarse como disponible.
+ *
+ * @param {Object} field - Cancha (camelCase, con `schedule` keyed por día)
+ * @returns {boolean} true si abre algún día (o no tiene horario configurado)
+ */
+export const isFieldOpenSomeday = (field) => {
+  const schedule = field?.schedule
+  if (!schedule || typeof schedule !== 'object') return true
+  const days = Object.values(schedule)
+  if (days.length === 0) return true
+  return days.some((day) => day && day.isOpen !== false)
+}
+
+/**
  * Calcula los rangos horarios seleccionados basados en hora inicio y fin
  * @param {string} startTime - Hora de inicio (ej: "06:00")
  * @param {string} endTime - Hora de fin (ej: "09:00")

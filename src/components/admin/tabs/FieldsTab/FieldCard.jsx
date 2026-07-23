@@ -1,4 +1,4 @@
-import { MapPin, DollarSign, UserCheck, Eye, Edit3, Cog, Trash2 } from 'lucide-react'
+import { MapPin, Coins, UserCheck, Eye, Edit3, Cog, Trash2 } from 'lucide-react'
 import {
   FIELD_STATUS,
   FIELD_STATUS_LABELS,
@@ -81,7 +81,7 @@ export const FieldCard = ({
             )}
 
             <span className="flex items-center space-x-1">
-              <DollarSign className="w-4 h-4" />
+              <Coins className="w-4 h-4" />
               <span>S/ {field.price_per_hour || field.pricePerHour || 'N/A'}/hora</span>
             </span>
           </div>

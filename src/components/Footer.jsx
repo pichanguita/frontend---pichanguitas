@@ -53,7 +53,7 @@ const getIcon = (social) => {
   return HiLink
 }
 
-const Footer = () => {
+const Footer = ({ onOpenBooking }) => {
   const currentYear = new Date().getFullYear()
   const { getEnabledSocialMedia, getContactInfo, fetchContactInfo, fetchEnabledSocialMedia } =
     useConfigStore()
@@ -119,15 +119,20 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a
-                  href="#reservar"
-                  className="transition-colors duration-200"
+                {/* No existe una sección #reservar: el flujo de reserva vive en
+                    un modal. Igual que el botón "Reservar" del Header, este enlace
+                    abre el modal en vez de apuntar a un ancla inexistente. */}
+                <button
+                  type="button"
+                  onClick={onOpenBooking}
+                  disabled={!onOpenBooking}
+                  className="text-left transition-colors duration-200 disabled:cursor-not-allowed"
                   style={{ color: '#9ca3af' }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = '#ffd500')}
                   onMouseLeave={(e) => (e.currentTarget.style.color = '#9ca3af')}
                 >
                   Reservar Cancha
-                </a>
+                </button>
               </li>
               <li>
                 <a

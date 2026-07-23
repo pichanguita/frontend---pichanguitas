@@ -2,7 +2,7 @@ import React from 'react'
 import {
   MapPin,
   Clock,
-  DollarSign,
+  Coins,
   Star,
   Image,
   ChevronLeft,
@@ -108,7 +108,7 @@ const ConfirmationPanel = ({
 
             {/* Precio por hora */}
             <div className="flex items-center gap-2 mb-3">
-              <DollarSign className="w-5 h-5" style={{ color: '#ffd500' }} />
+              <Coins className="w-5 h-5" style={{ color: '#ffd500' }} />
               <span className="text-xl font-bold text-primary-900">
                 S/ {selectedFieldForReservation.pricePerHour}
               </span>

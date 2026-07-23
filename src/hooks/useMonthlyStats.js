@@ -1,69 +1,7 @@
 import { useMemo } from 'react'
-import { RESERVATION_STATUS, PAYMENT_STATUS, SCHEDULE_CONFIG, PAYMENT_CONFIG } from '../constants'
+import { RESERVATION_STATUS, SCHEDULE_CONFIG } from '../constants'
 import { parseLocalDate } from '../utils/dateFormatters'
-
-/**
- * Función auxiliar para calcular ingresos de una reserva
- * Incluye reservas completadas y confirmadas (asumiendo que fueron pagadas)
- */
-const calculateReservationIncome = (res, fields) => {
-  // Determinar si la reserva debe contar como ingreso
-  const isCompleted = res.status === RESERVATION_STATUS.COMPLETED || res.status === 'completed'
-  const isConfirmed = res.status === RESERVATION_STATUS.CONFIRMED || res.status === 'confirmed'
-  const isPaid =
-    res.paymentStatus === PAYMENT_STATUS.PAID ||
-    res.paymentStatus === PAYMENT_STATUS.FULLY_PAID ||
-    res.paymentStatus === PAYMENT_STATUS.VERIFIED
-  const isPartialPaid =
-    res.paymentStatus === PAYMENT_STATUS.PARTIAL ||
-    res.paymentStatus === PAYMENT_STATUS.PARTIALLY_PAID
-
-  // Helper para convertir a número (maneja strings y números)
-  const toNumber = (val) => {
-    if (typeof val === 'number') return val
-    if (typeof val === 'string') return parseFloat(val) || 0
-    return 0
-  }
-
-  // Obtener los valores como números
-  const totalPrice = toNumber(res.totalPrice) || toNumber(res.total_price)
-  const advancePayment = toNumber(res.advancePayment) || toNumber(res.advance_payment)
-
-  // Si tiene totalPrice, usar ese valor
-  if (totalPrice > 0) {
-    // Reservas completadas o pagadas: contar el total recibido
-    if (isCompleted || isPaid) {
-      // Preferir advancePayment si está disponible (dinero real recibido)
-      return advancePayment > 0 ? advancePayment : totalPrice
-    }
-    // Reservas confirmadas: asumir que tienen pago (al menos parcial)
-    if (isConfirmed) {
-      return advancePayment > 0 ? advancePayment : totalPrice
-    }
-    // Pagos parciales
-    if (isPartialPaid) {
-      return advancePayment > 0
-        ? advancePayment
-        : totalPrice * PAYMENT_CONFIG.PARTIAL_PAYMENT_PERCENTAGE
-    }
-    return 0
-  }
-
-  // Fallback: calcular basado en pricePerHour (solo si no hay totalPrice)
-  const field = fields.find((f) => f.id === (res.fieldId || res.field_id))
-  const hours = res.hours || res.timeSlots?.length || SCHEDULE_CONFIG.DEFAULT_SLOT_DURATION
-  const pricePerHour = field?.pricePerHour || 0
-
-  if (isCompleted || isPaid) {
-    return pricePerHour * hours
-  } else if (isConfirmed) {
-    return pricePerHour * hours
-  } else if (isPartialPaid) {
-    return pricePerHour * hours * PAYMENT_CONFIG.PARTIAL_PAYMENT_PERCENTAGE
-  }
-
-  return 0
-}
+import { calculateTotalRevenue } from '../utils/reports/calculators/revenueCalculator'
 
 /**
  * Función auxiliar para calcular horas de una reserva
@@ -195,10 +133,9 @@ export const useMonthlyStats = (
       (total, res) => total + calculateReservationHours(res),
       0
     )
-    const totalIncome = filteredReservations.reduce(
-      (total, res) => total + calculateReservationIncome(res, fields),
-      0
-    )
+    // Ingreso efectivo (base caja): fuente única en revenueCalculator.
+    // Cuenta solo dinero realmente recibido; 'confirmed' sin pagar = 0.
+    const totalIncome = calculateTotalRevenue(filteredReservations, fields)
     const totalReservations = filteredReservations.length
 
     // Tasa de ocupación (calculada según el período)

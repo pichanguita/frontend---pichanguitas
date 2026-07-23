@@ -9,6 +9,7 @@ import {
   Phone,
   Mail,
   Calendar,
+  Coins,
   DollarSign,
   Clock,
   Star,
@@ -83,7 +84,7 @@ const ClientCard = ({ client, onDelete, onViewDetails }) => {
             </div>
 
             <div className="flex items-center text-sm text-gray-600">
-              <DollarSign className="w-4 h-4 mr-2 text-gray-400" />
+              <Coins className="w-4 h-4 mr-2 text-gray-400" />
               <div>
                 <p className="font-medium text-primary-600">S/ {client.totalSpent.toFixed(2)}</p>
                 <p className="text-xs">Total gastado</p>

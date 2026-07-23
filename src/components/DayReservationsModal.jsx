@@ -7,6 +7,7 @@ import {
   User,
   Phone,
   Mail,
+  Coins,
   DollarSign,
   CheckCircle,
   XCircle,
@@ -639,7 +640,7 @@ const DayReservationsModal = ({
 
                             {(reservation.totalPrice || reservation.total_price) && (
                               <div className="flex items-center gap-2 text-sm font-semibold text-green-700">
-                                <DollarSign className="w-4 h-4 text-green-600" />
+                                <Coins className="w-4 h-4 text-green-600" />
                                 <span>
                                   S/{' '}
                                   {(reservation.totalPrice || reservation.total_price).toFixed(2)}

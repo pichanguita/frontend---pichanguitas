@@ -2,25 +2,20 @@ import React, { useMemo } from 'react'
 import useFieldStore from '../../store/modules/fieldStore'
 
 const InfoSection = () => {
-  const { fields } = useFieldStore()
+  // Fuente única de "canchas visibles" (activas, aprobadas y abiertas algún día):
+  // se reutiliza getVisibleFields del store en lugar de duplicar el filtro, para
+  // que el conteo y la grilla siempre coincidan.
+  const { fields, getVisibleFields } = useFieldStore()
 
   // Calcular estadísticas dinámicamente desde los datos reales
   const stats = useMemo(() => {
-    // Filtrar solo canchas visibles (aprobadas y activas)
-    const visibleFields = fields.filter(
-      (field) =>
-        field.status === 'available' &&
-        field.isActive !== false &&
-        (field.approvalStatus === 'approved' || !field.approvalStatus)
-    )
+    const visibleFields = getVisibleFields()
 
     // Contar canchas disponibles
     const totalCanchas = visibleFields.length
 
     // Contar distritos únicos
-    const distritosUnicos = new Set(
-      visibleFields.map((field) => field.distrito).filter(Boolean)
-    )
+    const distritosUnicos = new Set(visibleFields.map((field) => field.distrito).filter(Boolean))
     const totalDistritos = distritosUnicos.size
 
     // Calcular horas promedio de operación (7 horas por defecto si no hay datos)
@@ -31,6 +26,9 @@ const InfoSection = () => {
       distritos: totalDistritos || 0,
       horas: horasPromedio,
     }
+    // getVisibleFields() lee del store; `fields` es el disparador real de recálculo
+    // (las funciones del store son estables y no cambian de referencia).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fields])
 
   return (

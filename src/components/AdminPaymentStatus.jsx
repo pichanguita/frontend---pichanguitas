@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import {
-  DollarSign,
+  Coins,
   CheckCircle,
   AlertCircle,
   Clock,
@@ -332,7 +332,7 @@ const AdminPaymentStatus = () => {
                 {fieldPayment.payment && (
                   <div className="flex items-center gap-3 text-xs">
                     <div className="flex items-center gap-1 text-gray-600">
-                      <DollarSign className="w-3 h-3" />
+                      <Coins className="w-3 h-3" />
                       <span className={`font-bold ${statusColors.text}`}>
                         S/. {fieldPayment.payment.amount.toFixed(2)}
                       </span>

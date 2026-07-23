@@ -133,7 +133,7 @@ const Hero = ({ onOpenBooking }) => {
               variants={itemVariants}
               className="text-base sm:text-xl md:text-2xl text-white mb-6 sm:mb-10 max-w-3xl mx-auto px-2"
             >
-              Encuentra canchas libres en Abancay y todo Apurímac
+              Encuentra canchas libres en todo el Perú
             </motion.p>
 
             {/* CTA Buttons */}

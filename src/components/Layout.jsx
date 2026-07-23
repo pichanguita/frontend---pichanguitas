@@ -9,7 +9,7 @@ const Layout = ({ children, onOpenBooking }) => {
       {/* Espaciador para compensar el header fijo */}
       <div className="h-[72px] sm:h-[80px]" />
       <main className="flex-grow">{children}</main>
-      <Footer />
+      <Footer onOpenBooking={onOpenBooking} />
     </div>
   )
 }

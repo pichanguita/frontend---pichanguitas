@@ -140,6 +140,20 @@ export const useCalendar = (fieldFilter = 'all', filteredFieldIds = null) => {
     }
   }
 
+  // Cambiar de vista. Al entrar a la vista "Día" desde el botón del encabezado
+  // (sin haber hecho clic en una celda), inicializar selectedDate al día que se
+  // está mostrando (currentDate, hoy por defecto); de lo contrario DayView no
+  // tiene fecha que renderizar y queda en blanco.
+  const handleSetViewMode = (mode) => {
+    if (mode === 'day' && !selectedDate) {
+      setSelectedDate({
+        date: currentDate,
+        reservations: getReservationsForDate(currentDate),
+      })
+    }
+    setViewMode(mode)
+  }
+
   return {
     currentDate,
     selectedDate,
@@ -150,7 +164,7 @@ export const useCalendar = (fieldFilter = 'all', filteredFieldIds = null) => {
     fields,
     user,
     isLoading,
-    setViewMode,
+    setViewMode: handleSetViewMode,
     navigateMonth,
     goToToday,
     handleDateClick,

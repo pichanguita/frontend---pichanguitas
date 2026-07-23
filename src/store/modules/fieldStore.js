@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { parseLocalDate } from '../../utils/dateFormatters'
 import { isFieldReservableOnDate } from '../../utils/fieldMaintenance'
+import { isFieldOpenSomeday } from '../../utils/bookingHelpers'
 import {
   fetchFields,
   fetchFieldById,
@@ -105,12 +106,15 @@ const useFieldStore = create((set, get) => ({
     try {
       if (!Array.isArray(fields)) return []
 
-      // Retornar solo canchas disponibles
+      // Retornar solo canchas disponibles: activas, aprobadas y que abran al
+      // menos un día en su horario semanal. Una cancha con todos los días
+      // cerrados NO es reservable y no debe mostrarse como disponible.
       return fields.filter(
         (field) =>
           field.status === 'available' &&
           field.isActive !== false &&
-          (field.approvalStatus === 'approved' || !field.approvalStatus)
+          (field.approvalStatus === 'approved' || !field.approvalStatus) &&
+          isFieldOpenSomeday(field)
       )
     } catch (error) {
       console.error('Error in getVisibleFields:', error)

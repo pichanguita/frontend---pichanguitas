@@ -3,6 +3,8 @@
  */
 
 import { parseLocalDate } from '../dateFormatters'
+import { RESERVATION_STATUS } from '../../constants'
+import { calculateTotalRevenue } from '../reports/calculators/revenueCalculator'
 
 /**
  * Calcular estadísticas del mes
@@ -33,48 +35,13 @@ export const calculateMonthStats = (currentDate, filteredReservations, fields) =
     return total + 1
   }, 0)
 
-  // Calcular ingresos totales
-  const totalIncome = monthReservations.reduce((total, reservation) => {
-    // Priorizar totalPrice si existe y la reserva está pagada
-    if (reservation.totalPrice && typeof reservation.totalPrice === 'number') {
-      // Solo contar si está pagada (paid/fully_paid)
-      if (reservation.paymentStatus === 'paid' || reservation.paymentStatus === 'fully_paid') {
-        return total + reservation.totalPrice
-      }
-      // Para pagos parciales
-      if (
-        reservation.paymentStatus === 'partial' ||
-        reservation.paymentStatus === 'partially_paid'
-      ) {
-        // Usar advancePayment si existe, sino calcular 30%
-        const partialAmount = reservation.advancePayment || reservation.totalPrice * 0.3
-        return total + partialAmount
-      }
-      return total
-    }
-
-    // Fallback: calcular basado en field.pricePerHour
-    const field = fields.find((f) => f.id === reservation.fieldId)
-    if (field && field.pricePerHour) {
-      const hours =
-        reservation.hours ||
-        (reservation.time && reservation.time.includes('-')
-          ? reservation.time.split('-').map((t) => parseInt(t))[1] -
-            reservation.time.split('-').map((t) => parseInt(t))[0]
-          : 1)
-
-      if (reservation.paymentStatus === 'paid' || reservation.paymentStatus === 'fully_paid') {
-        return total + field.pricePerHour * hours
-      }
-      if (
-        reservation.paymentStatus === 'partial' ||
-        reservation.paymentStatus === 'partially_paid'
-      ) {
-        return total + field.pricePerHour * hours * 0.3
-      }
-    }
-    return total
-  }, 0)
+  // Calcular ingresos totales (base caja): fuente única en revenueCalculator.
+  // Se excluyen las canceladas para igualar la población del panel Estadísticas,
+  // garantizando que ALL_TIME == Σ de los meses.
+  const monthRevenueReservations = monthReservations.filter(
+    (r) => r.status !== RESERVATION_STATUS.CANCELLED
+  )
+  const totalIncome = calculateTotalRevenue(monthRevenueReservations, fields)
 
   // Calcular tasa de ocupación
   const daysInMonth = lastDay.getDate()
@@ -89,9 +56,10 @@ export const calculateMonthStats = (currentDate, filteredReservations, fields) =
     const resDate = parseLocalDate(reservation.date)
     return resDate >= prevMonth && resDate <= prevMonthEnd
   })
-  const prevMonthIncome = prevMonthReservations.reduce((total, reservation) => {
-    return total + (reservation.totalPrice || 0)
-  }, 0)
+  const prevMonthIncome = calculateTotalRevenue(
+    prevMonthReservations.filter((r) => r.status !== RESERVATION_STATUS.CANCELLED),
+    fields
+  )
 
   const incomeGrowth =
     prevMonthIncome > 0 ? Math.round(((totalIncome - prevMonthIncome) / prevMonthIncome) * 100) : 0

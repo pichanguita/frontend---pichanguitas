@@ -28,6 +28,7 @@ const PaymentControlModule = () => {
     payments,
     metrics,
     fieldsWithDebt,
+    isRefreshing,
 
     // Setters
     setSelectedYear,
@@ -114,6 +115,7 @@ const PaymentControlModule = () => {
         onMonthChange={setSelectedMonth}
         onYearChange={setSelectedYear}
         onRefresh={refreshAll}
+        isRefreshing={isRefreshing}
       />
 
       {/* Tabla de pagos */}
