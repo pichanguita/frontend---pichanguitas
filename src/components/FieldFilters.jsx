@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import useBookingStore from '../store/bookingStore'
 import useAmenitiesCatalog from '../hooks/useAmenitiesCatalog'
 import { getAmenityIconComponent } from '../utils/amenityIconRegistry'
+import SystemSelect from './common/SystemSelect'
 
 const FieldFilters = ({ onFiltersChange }) => {
   const { fields } = useBookingStore()
@@ -211,7 +212,7 @@ const FieldFilters = ({ onFiltersChange }) => {
                 <MapPin className="w-4 h-4" />
                 <span>Ubicación</span>
               </label>
-              <select
+              <SystemSelect
                 value={activeFilters.location}
                 onChange={(e) => handleFilterChange('location', e.target.value)}
                 className="w-full px-3 py-2 border-2 border-secondary-200 rounded-lg focus:outline-none focus:border-primary-500 transition-colors duration-200"
@@ -222,7 +223,7 @@ const FieldFilters = ({ onFiltersChange }) => {
                     {location}
                   </option>
                 ))}
-              </select>
+              </SystemSelect>
             </div>
 
             {/* Rango de precio */}
@@ -279,7 +280,7 @@ const FieldFilters = ({ onFiltersChange }) => {
                 <Users className="w-4 h-4" />
                 <span>Tipo de cancha</span>
               </label>
-              <select
+              <SystemSelect
                 value={activeFilters.fieldType}
                 onChange={(e) => handleFilterChange('fieldType', e.target.value)}
                 className="w-full px-3 py-2 border-2 border-secondary-200 rounded-lg focus:outline-none focus:border-primary-500 transition-colors duration-200"
@@ -290,7 +291,7 @@ const FieldFilters = ({ onFiltersChange }) => {
                     {type.label}
                   </option>
                 ))}
-              </select>
+              </SystemSelect>
             </div>
 
             {/* Horario preferido */}
@@ -299,7 +300,7 @@ const FieldFilters = ({ onFiltersChange }) => {
                 <Clock className="w-4 h-4" />
                 <span>Horario preferido</span>
               </label>
-              <select
+              <SystemSelect
                 value={activeFilters.timeSlot}
                 onChange={(e) => handleFilterChange('timeSlot', e.target.value)}
                 className="w-full px-3 py-2 border-2 border-secondary-200 rounded-lg focus:outline-none focus:border-primary-500 transition-colors duration-200"
@@ -310,7 +311,7 @@ const FieldFilters = ({ onFiltersChange }) => {
                     {slot.icon} {slot.label}
                   </option>
                 ))}
-              </select>
+              </SystemSelect>
             </div>
 
             {/* Amenidades */}
@@ -343,7 +344,7 @@ const FieldFilters = ({ onFiltersChange }) => {
             {/* Capacidad */}
             <div>
               <label className="text-sm font-medium text-secondary-700 mb-2 block">Capacidad</label>
-              <select
+              <SystemSelect
                 value={activeFilters.capacity}
                 onChange={(e) => handleFilterChange('capacity', e.target.value)}
                 className="w-full px-3 py-2 border-2 border-secondary-200 rounded-lg focus:outline-none focus:border-primary-500 transition-colors duration-200"
@@ -354,7 +355,7 @@ const FieldFilters = ({ onFiltersChange }) => {
                     {option.label}
                   </option>
                 ))}
-              </select>
+              </SystemSelect>
             </div>
           </motion.div>
         )}

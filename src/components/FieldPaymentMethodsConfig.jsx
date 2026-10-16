@@ -25,6 +25,7 @@ import {
 } from '../services/fieldPaymentMethods/fieldPaymentMethodsService'
 import { onlyApprovedFields } from '../utils/fields/adminFields'
 import { API_CONFIG } from '../config/api.config'
+import SystemSelect from './common/SystemSelect'
 
 const FieldPaymentMethodsConfig = () => {
   const { token, user } = useAuthStore()
@@ -346,7 +347,7 @@ const FieldPaymentMethodsConfig = () => {
           <label className="block text-sm font-medium text-secondary-700 mb-2">
             Seleccionar Cancha
           </label>
-          <select
+          <SystemSelect
             value={selectedFieldId || ''}
             onChange={(e) => setSelectedFieldId(parseInt(e.target.value))}
             className="w-full px-4 py-3 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -356,7 +357,7 @@ const FieldPaymentMethodsConfig = () => {
                 {field.name}
               </option>
             ))}
-          </select>
+          </SystemSelect>
         </div>
       )}
 

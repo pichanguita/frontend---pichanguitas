@@ -6,6 +6,7 @@ import {
   FIELD_APPROVAL_STATUS,
 } from '../../../../constants'
 import { pluralize } from '../../../../utils/stringHelpers'
+import SystemSelect from '../../../common/SystemSelect'
 
 /**
  * Componente de filtros para el tab de Canchas
@@ -44,7 +45,7 @@ export const FieldFilters = ({
         </div>
 
         {/* Filtro por deporte */}
-        <select
+        <SystemSelect
           value={filterSport}
           onChange={(e) => onFilterChange.setFilterSport(e.target.value)}
           className="px-4 py-2 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -55,10 +56,10 @@ export const FieldFilters = ({
               {sport.name}
             </option>
           ))}
-        </select>
+        </SystemSelect>
 
         {/* Filtro por estado */}
-        <select
+        <SystemSelect
           value={filterStatus}
           onChange={(e) => onFilterChange.setFilterStatus(e.target.value)}
           className="px-4 py-2 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -69,11 +70,11 @@ export const FieldFilters = ({
           <option value={FIELD_APPROVAL_STATUS.APPROVED}>Aprobada</option>
           <option value={FIELD_APPROVAL_STATUS.PENDING}>Pendiente</option>
           <option value={FIELD_APPROVAL_STATUS.REJECTED}>Rechazada</option>
-        </select>
+        </SystemSelect>
 
         {/* Filtro por propietario (solo para superadmin) */}
         {isSuperAdmin && (
-          <select
+          <SystemSelect
             value={filterOwner}
             onChange={(e) => onFilterChange.setFilterOwner(e.target.value)}
             className="px-4 py-2 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -90,7 +91,7 @@ export const FieldFilters = ({
                   {owner.name}
                 </option>
               ))}
-          </select>
+          </SystemSelect>
         )}
       </div>
 

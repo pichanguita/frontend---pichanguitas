@@ -1,5 +1,6 @@
 import React from 'react'
 import { Search } from 'lucide-react'
+import SystemSelect from '../common/SystemSelect'
 
 const RegistrationFilters = ({ searchTerm, setSearchTerm, filterStatus, setFilterStatus }) => {
   return (
@@ -18,7 +19,7 @@ const RegistrationFilters = ({ searchTerm, setSearchTerm, filterStatus, setFilte
           </div>
         </div>
 
-        <select
+        <SystemSelect
           value={filterStatus}
           onChange={(e) => setFilterStatus(e.target.value)}
           className="px-4 py-2 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -27,7 +28,7 @@ const RegistrationFilters = ({ searchTerm, setSearchTerm, filterStatus, setFilte
           <option value="pending">Pendientes</option>
           <option value="approved">Aprobadas</option>
           <option value="rejected">Rechazadas</option>
-        </select>
+        </SystemSelect>
       </div>
     </div>
   )

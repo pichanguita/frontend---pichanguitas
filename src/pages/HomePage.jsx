@@ -5,7 +5,7 @@ import BookingFlow from '../components/BookingFlow'
 import PaymentFlow from '../components/PaymentFlow'
 import VideoTutorials from '../components/VideoTutorials'
 import FieldsShowcase from '../components/FieldsShowcase'
-import { X } from 'lucide-react'
+import { X, Phone, Mail, MapPin } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import useFieldStore from '../store/modules/fieldStore'
 import useConfigStore from '../store/configStore'
@@ -53,7 +53,6 @@ const HomePage = () => {
           fieldStore.loadSportTypes(),
           fetchContactInfo(),
         ])
-
       } catch (error) {
         console.error('❌ Error cargando datos iniciales:', error)
       } finally {
@@ -77,26 +76,33 @@ const HomePage = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-secondary-900/60 backdrop-blur-sm sm:p-4 md:p-6"
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="bg-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-2xl w-full h-full sm:h-auto sm:max-h-[95vh] md:max-h-[90vh] flex flex-col relative"
+              className="relative flex flex-col w-full overflow-hidden bg-white shadow-2xl rounded-2xl sm:rounded-3xl h-[92vh] sm:h-[90vh]"
               style={{
                 maxWidth: 'min(1400px, 95vw)',
               }}
             >
               {/* Header con botón cerrar - sticky */}
-              <div className="sticky top-0 z-20 bg-white rounded-t-lg sm:rounded-t-xl md:rounded-t-2xl border-b border-gray-200 px-3 py-2 sm:px-4 sm:py-3 md:px-6 md:py-4 flex justify-between items-center shadow-sm">
-                <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">
-                  {currentView === 'booking' ? 'Reserva tu Cancha' : 'Confirmar Pago'}
-                </h2>
+              <div className="sticky top-0 z-20 flex items-start justify-between px-4 py-4 text-white sm:px-6 bg-primary-600">
+                <div>
+                  <h2 className="text-xl font-bold sm:text-2xl">
+                    {currentView === 'booking' ? 'Reserva tu Cancha' : 'Confirmar Pago'}
+                  </h2>
+                  <p className="mt-0.5 text-sm text-white/80">
+                    {currentView === 'booking'
+                      ? 'Encuentra y reserva tu cancha disponible'
+                      : 'Revisa el método de pago y confirma'}
+                  </p>
+                </div>
                 <button
                   onClick={closeBookingModal}
-                  className="bg-red-500 hover:bg-red-600 text-white p-1.5 sm:p-2 rounded-full shadow-lg transition-all hover:scale-110 flex-shrink-0"
+                  className="flex items-center justify-center flex-shrink-0 text-white transition-all rounded-full w-9 h-9 sm:w-10 sm:h-10 bg-white/15 hover:bg-white/25"
                   aria-label="Cerrar modal"
                 >
                   <X className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -104,7 +110,7 @@ const HomePage = () => {
               </div>
 
               {/* Contenido del modal - scrollable */}
-              <div className="flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-4 sm:py-5 md:px-6 md:py-6">
+              <div className="flex-1 overflow-y-auto overscroll-contain">
                 {isLoadingFields ? (
                   <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
                     <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mb-4"></div>
@@ -113,7 +119,11 @@ const HomePage = () => {
                 ) : (
                   <>
                     {currentView === 'booking' && (
-                      <BookingFlow onPaymentStep={handlePaymentStep} isAuthenticated={false} />
+                      <BookingFlow
+                        onPaymentStep={handlePaymentStep}
+                        onClose={closeBookingModal}
+                        isAuthenticated={false}
+                      />
                     )}
                     {currentView === 'payment' && (
                       <PaymentFlow
@@ -130,92 +140,53 @@ const HomePage = () => {
       </AnimatePresence>
 
       {/* Contact Section */}
-      <section id="contacto" className="py-8 bg-white sm:py-12 md:py-16">
+      <section id="contacto" className="py-16 sm:py-24 bg-secondary-50">
         <div className="px-4 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
-          <h2 className="mb-3 text-2xl font-bold sm:text-3xl md:text-4xl text-secondary-900">
-            ¿Necesitas ayuda?
-          </h2>
-          <p className="mb-6 text-base sm:text-lg md:text-xl text-secondary-600">
+          <span className="pg-eyebrow">Estamos aquí</span>
+          <h2 className="mt-3 mb-3 text-4xl pg-title sm:text-5xl">¿Necesitas ayuda?</h2>
+          <p className="mb-10 text-base sm:mb-14 sm:text-lg text-secondary-500">
             Contáctanos y te ayudamos con tu reserva
           </p>
 
-          <div className="flex flex-col items-center justify-center space-y-4 sm:flex-row sm:space-y-0 sm:space-x-6 md:space-x-8">
+          <div className="flex flex-col items-stretch justify-center max-w-5xl gap-4 mx-auto sm:flex-row sm:gap-6">
             {contactInfo.phone && (
-              <div className="flex items-center justify-center w-full space-x-3 sm:w-auto sm:justify-start">
-                <div className="flex items-center justify-center w-10 h-10 rounded-full sm:w-12 sm:h-12 bg-primary-100">
-                  <svg
-                    className="w-5 h-5 sm:w-6 sm:h-6 text-primary-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                    />
-                  </svg>
-                </div>
-                <div className="text-left">
-                  <p className="text-sm font-semibold sm:text-base text-secondary-900">Teléfono</p>
-                  <p className="text-sm sm:text-base text-secondary-600">{contactInfo.phone}</p>
-                </div>
+              <div className="flex flex-col items-center flex-1 px-6 py-8 bg-white border rounded-2xl border-secondary-100 shadow-soft">
+                <span className="flex items-center justify-center w-14 h-14 mb-4 text-primary-600 bg-primary-50 rounded-full">
+                  <Phone className="w-6 h-6" />
+                </span>
+                <p className="text-xs font-semibold tracking-[0.15em] uppercase text-secondary-400">
+                  Teléfono
+                </p>
+                <p className="mt-1 text-base font-bold break-all sm:text-lg text-secondary-900">
+                  {contactInfo.phone}
+                </p>
               </div>
             )}
 
             {contactInfo.email && (
-              <div className="flex items-center justify-center w-full space-x-3 sm:w-auto sm:justify-start">
-                <div className="flex items-center justify-center w-10 h-10 rounded-full sm:w-12 sm:h-12 bg-primary-100">
-                  <svg
-                    className="w-5 h-5 sm:w-6 sm:h-6 text-primary-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                    />
-                  </svg>
-                </div>
-                <div className="text-left">
-                  <p className="text-sm font-semibold sm:text-base text-secondary-900">Email</p>
-                  <p className="text-sm sm:text-base text-secondary-600">{contactInfo.email}</p>
-                </div>
+              <div className="flex flex-col items-center flex-1 px-6 py-8 bg-white border rounded-2xl border-secondary-100 shadow-soft">
+                <span className="flex items-center justify-center w-14 h-14 mb-4 text-blue-600 bg-blue-50 rounded-full">
+                  <Mail className="w-6 h-6" />
+                </span>
+                <p className="text-xs font-semibold tracking-[0.15em] uppercase text-secondary-400">
+                  Email
+                </p>
+                <p className="mt-1 text-base font-bold break-all sm:text-lg text-secondary-900">
+                  {contactInfo.email}
+                </p>
               </div>
             )}
 
-            <div className="flex items-center justify-center w-full space-x-3 sm:w-auto sm:justify-start">
-              <div className="flex items-center justify-center w-10 h-10 rounded-full sm:w-12 sm:h-12 bg-primary-100">
-                <svg
-                  className="w-5 h-5 sm:w-6 sm:h-6 text-primary-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
-              </div>
-              <div className="text-left">
-                <p className="text-sm font-semibold sm:text-base text-secondary-900">Ubicación</p>
-                <p className="text-sm sm:text-base text-secondary-600">
-                  {contactInfo.location || 'Perú'}
-                </p>
-              </div>
+            <div className="flex flex-col items-center flex-1 px-6 py-8 bg-white border rounded-2xl border-secondary-100 shadow-soft">
+              <span className="flex items-center justify-center w-14 h-14 mb-4 text-orange-500 bg-orange-50 rounded-full">
+                <MapPin className="w-6 h-6" />
+              </span>
+              <p className="text-xs font-semibold tracking-[0.15em] uppercase text-secondary-400">
+                Ubicación
+              </p>
+              <p className="mt-1 text-base font-bold sm:text-lg text-secondary-900">
+                {contactInfo.location || 'Perú'}
+              </p>
             </div>
           </div>
         </div>

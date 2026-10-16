@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
 import L from 'leaflet'
+import PrettySelect from '../common/PrettySelect'
 
 /**
  * ConfirmationPanel - Componente de Confirmación de Reserva (Paso 3)
@@ -92,8 +93,8 @@ const ConfirmationPanel = ({
   const hasMultipleImages = confirmationImages.length > 1
 
   return (
-    <div className="lg:col-span-12 p-6">
-      <div className="max-w-2xl mx-auto">
+    <div className="w-full lg:col-span-12">
+      <div className="w-full max-w-6xl px-4 py-5 mx-auto sm:px-6 sm:py-6 md:px-8">
         <h3 className="text-2xl font-bold text-secondary-900 mb-6 text-center">
           ✅ Confirmar Reserva
         </h3>
@@ -108,7 +109,7 @@ const ConfirmationPanel = ({
 
             {/* Precio por hora */}
             <div className="flex items-center gap-2 mb-3">
-              <Coins className="w-5 h-5" style={{ color: '#ffd500' }} />
+              <Coins className="w-5 h-5" style={{ color: '#facc15' }} />
               <span className="text-xl font-bold text-primary-900">
                 S/ {selectedFieldForReservation.pricePerHour}
               </span>
@@ -117,7 +118,7 @@ const ConfirmationPanel = ({
 
             {/* Rango de horarios (texto simple) */}
             <div className="flex items-center gap-2 mb-3">
-              <Clock className="w-5 h-5" style={{ color: '#ffd500' }} />
+              <Clock className="w-5 h-5" style={{ color: '#facc15' }} />
               <span className="text-lg font-medium text-secondary-900">
                 {(() => {
                   if (selectedTimeRanges.length === 0) return 'Sin horarios'
@@ -136,7 +137,7 @@ const ConfirmationPanel = ({
 
             {/* Dirección */}
             <div className="flex items-start gap-2 mb-4">
-              <MapPin className="w-5 h-5 mt-0.5" style={{ color: '#ffd500' }} />
+              <MapPin className="w-5 h-5 mt-0.5" style={{ color: '#facc15' }} />
               <span className="text-secondary-700">{selectedFieldForReservation.address}</span>
             </div>
 
@@ -258,7 +259,7 @@ const ConfirmationPanel = ({
                           style={{
                             backgroundColor:
                               idx === confirmationImageIndex
-                                ? '#ffd500'
+                                ? '#facc15'
                                 : 'rgba(255, 255, 255, 0.6)',
                           }}
                         />
@@ -268,7 +269,7 @@ const ConfirmationPanel = ({
                     {/* Contador de imágenes */}
                     <div
                       className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-sm font-bold shadow-lg"
-                      style={{ backgroundColor: 'rgba(10, 36, 36, 0.9)', color: '#ffd500' }}
+                      style={{ backgroundColor: 'rgba(10, 36, 36, 0.9)', color: '#facc15' }}
                     >
                       <Image className="w-4 h-4 inline mr-1" />
                       {confirmationImageIndex + 1}/{confirmationImages.length}
@@ -303,7 +304,7 @@ const ConfirmationPanel = ({
             {getFieldAmenities(selectedFieldForReservation).length > 0 && (
               <div className="mb-4 pb-4 border-b border-secondary-200">
                 <h5 className="text-sm font-bold text-secondary-900 mb-3 flex items-center gap-2">
-                  <Star className="w-4 h-4" style={{ color: '#ffd500' }} />
+                  <Star className="w-4 h-4" style={{ color: '#facc15' }} />
                   Beneficios Incluidos
                 </h5>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -438,7 +439,7 @@ const ConfirmationPanel = ({
                   <div>
                     {/* Banner cuando se aplican horas gratis */}
                     {freeHoursToApply > 0 && (
-                      <div className="bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-lg p-3 mb-3 flex items-center gap-3">
+                      <div className="flex items-center gap-3 p-3 mb-3 text-white bg-orange-500 rounded-xl">
                         <Gift className="w-6 h-6" />
                         <div>
                           <p className="font-bold">
@@ -492,21 +493,22 @@ const ConfirmationPanel = ({
             {user && user.role === 'admin' && adminCustomers.length > 0 && (
               <div className="mb-4">
                 <label className="text-sm font-bold text-secondary-900 mb-2 block flex items-center gap-2">
-                  <UserCircle className="w-4 h-4" style={{ color: '#ffd500' }} />
+                  <UserCircle className="w-4 h-4" style={{ color: '#facc15' }} />
                   Seleccionar cliente:
                 </label>
-                <select
+                <PrettySelect
+                  ariaLabel="Seleccionar cliente"
                   value={selectedCustomer}
-                  onChange={(e) => onCustomerSelect(e.target.value)}
-                  className="w-full px-4 py-3 text-lg border-2 border-secondary-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
-                >
-                  <option value="">Nuevo cliente</option>
-                  {adminCustomers.map((customer) => (
-                    <option key={customer.id} value={customer.id}>
-                      {customer.name} - {customer.phoneNumber}
-                    </option>
-                  ))}
-                </select>
+                  placeholder="Nuevo cliente"
+                  onChange={onCustomerSelect}
+                  options={[
+                    { value: '', label: 'Nuevo cliente' },
+                    ...adminCustomers.map((customer) => ({
+                      value: customer.id,
+                      label: `${customer.name} - ${customer.phoneNumber}`,
+                    })),
+                  ]}
+                />
                 <p className="text-xs text-secondary-500 mt-1">
                   {selectedCustomer
                     ? 'Cliente seleccionado. Puedes modificar el teléfono si es necesario.'
@@ -519,23 +521,21 @@ const ConfirmationPanel = ({
             {showSportSelector && (
               <div className="mb-4">
                 <label className="text-sm font-bold text-secondary-900 mb-2 block flex items-center gap-2">
-                  <Trophy className="w-4 h-4" style={{ color: '#ffd500' }} />
+                  <Trophy className="w-4 h-4" style={{ color: '#facc15' }} />
                   Deporte que jugarás en esta reserva:
                 </label>
-                <select
+                <PrettySelect
+                  ariaLabel="Deporte de la reserva"
                   value={selectedReservationSport ?? ''}
-                  onChange={(e) =>
-                    onReservationSportChange &&
-                    onReservationSportChange(Number(e.target.value))
+                  placeholder="Elige un deporte"
+                  onChange={(next) =>
+                    onReservationSportChange && onReservationSportChange(Number(next))
                   }
-                  className="w-full px-4 py-3 text-lg border-2 border-secondary-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
-                >
-                  {fieldSports.map((sport) => (
-                    <option key={sport.id} value={sport.id}>
-                      {sport.name}
-                    </option>
-                  ))}
-                </select>
+                  options={fieldSports.map((sport) => ({
+                    value: sport.id,
+                    label: sport.name,
+                  }))}
+                />
                 <p className="text-xs text-secondary-500 mt-1">
                   Esta cancha ofrece varios deportes. Indica cuál realizarás.
                 </p>
@@ -545,7 +545,7 @@ const ConfirmationPanel = ({
             {/* Input de teléfono */}
             <div className="mb-4">
               <label className="text-sm font-bold text-secondary-900 mb-2 block flex items-center gap-2">
-                <Phone className="w-4 h-4" style={{ color: '#ffd500' }} />
+                <Phone className="w-4 h-4" style={{ color: '#facc15' }} />
                 {user && user.role === 'admin'
                   ? 'Número de teléfono del cliente:'
                   : 'Tu número de teléfono:'}
@@ -585,18 +585,18 @@ const ConfirmationPanel = ({
               disabled={!canConfirmReservation}
               className="w-full py-5 rounded-3xl font-bold text-xl transition-all shadow-lg"
               style={{
-                backgroundColor: canConfirmReservation ? '#ffd500' : '#d1d5db',
-                color: canConfirmReservation ? '#0a2424' : '#9ca3af',
+                backgroundColor: canConfirmReservation ? '#facc15' : '#e2e8f0',
+                color: canConfirmReservation ? '#0f172a' : '#475569',
                 cursor: canConfirmReservation ? 'pointer' : 'not-allowed',
               }}
               onMouseEnter={(e) => {
                 if (canConfirmReservation) {
-                  e.currentTarget.style.backgroundColor = '#ffc107'
+                  e.currentTarget.style.backgroundColor = '#eab308'
                 }
               }}
               onMouseLeave={(e) => {
                 if (canConfirmReservation) {
-                  e.currentTarget.style.backgroundColor = '#ffd500'
+                  e.currentTarget.style.backgroundColor = '#facc15'
                 }
               }}
             >

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
+import Icon3D from '../common/Icon3D'
 import { fetchDepartments } from '../../services/locations/locationsService'
 import { getToken } from '../../config/api.config'
+import SystemSelect from '../common/SystemSelect'
 
 /**
  * Paso 1: Información Personal
@@ -35,38 +37,35 @@ const PersonalInfoStep = ({
     loadDepartments()
   }, [])
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <h2 className="mb-3 sm:mb-4 text-lg sm:text-xl font-semibold text-secondary-900">
-        Información Personal
+    <div className="space-y-5">
+      <h2 className="pg-section-head">
+        <Icon3D name="bust_in_silhouette" size={26} />
+        <span>Información Personal</span>
       </h2>
 
       {/* Nombre y Apellido */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         <div>
-          <label className="block mb-2 text-sm font-medium text-secondary-700">Nombre</label>
+          <label className="pg-label">Nombre</label>
           <input
             type="text"
             name="firstName"
             value={formData.firstName}
             onChange={onInputChange}
-            className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 ${
-              errors.firstName ? 'border-red-500' : 'border-secondary-300'
-            }`}
+            className={`pg-input ${errors.firstName ? 'border-red-500' : ''}`}
             placeholder="Juan"
           />
           {errors.firstName && <p className="mt-1 text-sm text-red-600">{errors.firstName}</p>}
         </div>
 
         <div>
-          <label className="block mb-2 text-sm font-medium text-secondary-700">Apellido</label>
+          <label className="pg-label">Apellido</label>
           <input
             type="text"
             name="lastName"
             value={formData.lastName}
             onChange={onInputChange}
-            className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 ${
-              errors.lastName ? 'border-red-500' : 'border-secondary-300'
-            }`}
+            className={`pg-input ${errors.lastName ? 'border-red-500' : ''}`}
             placeholder="Pérez García"
           />
           {errors.lastName && <p className="mt-1 text-sm text-red-600">{errors.lastName}</p>}
@@ -75,26 +74,22 @@ const PersonalInfoStep = ({
 
       {/* Email */}
       <div>
-        <label className="block mb-2 text-sm font-medium text-secondary-700">
-          Correo Electrónico
-        </label>
+        <label className="pg-label">Correo Electrónico</label>
         <input
           type="email"
           name="email"
           value={formData.email}
           onChange={onInputChange}
-          className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 ${
-            errors.email ? 'border-red-500' : 'border-secondary-300'
-          }`}
+          className={`pg-input ${errors.email ? 'border-red-500' : ''}`}
           placeholder="juan@ejemplo.com"
         />
         {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
       </div>
 
       {/* Teléfono y DNI */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 xs:grid-cols-2">
         <div>
-          <label className="block mb-2 text-sm font-medium text-secondary-700">Teléfono</label>
+          <label className="pg-label">Teléfono</label>
           <input
             type="tel"
             name="phone"
@@ -106,16 +101,14 @@ const PersonalInfoStep = ({
             }}
             maxLength="9"
             pattern="[0-9]{9}"
-            className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 ${
-              errors.phone ? 'border-red-500' : 'border-secondary-300'
-            }`}
+            className={`pg-input ${errors.phone ? 'border-red-500' : ''}`}
             placeholder="999888777"
           />
           {errors.phone && <p className="mt-1 text-sm text-red-600">{errors.phone}</p>}
         </div>
 
         <div>
-          <label className="block mb-2 text-sm font-medium text-secondary-700">DNI</label>
+          <label className="pg-label">DNI</label>
           <input
             type="text"
             name="dni"
@@ -127,9 +120,7 @@ const PersonalInfoStep = ({
             }}
             maxLength="8"
             pattern="[0-9]{8}"
-            className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 ${
-              errors.dni ? 'border-red-500' : 'border-secondary-300'
-            }`}
+            className={`pg-input ${errors.dni ? 'border-red-500' : ''}`}
             placeholder="12345678"
           />
           {errors.dni && <p className="mt-1 text-sm text-red-600">{errors.dni}</p>}
@@ -137,22 +128,21 @@ const PersonalInfoStep = ({
       </div>
 
       {/* Dirección del Propietario */}
-      <div className="mt-6">
-        <h3 className="pb-2 mb-4 text-lg font-medium border-b text-secondary-800 border-secondary-200">
-          Dirección del Propietario
+      <div className="p-4 mt-6 border sm:p-5 rounded-2xl bg-orange-50/50 border-orange-100">
+        <h3 className="pg-section-head">
+          <Icon3D name="round_pushpin" size={24} />
+          <span>Dirección del Propietario</span>
         </h3>
 
         <div className="space-y-4">
           <div>
-            <label className="block mb-2 text-sm font-medium text-secondary-700">Dirección</label>
+            <label className="pg-label">Dirección</label>
             <input
               type="text"
               name="ownerAddress"
               value={formData.ownerAddress}
               onChange={onInputChange}
-              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 ${
-                errors.ownerAddress ? 'border-red-500' : 'border-secondary-300'
-              }`}
+              className={`pg-input ${errors.ownerAddress ? 'border-red-500' : ''}`}
               placeholder="Jr. Los Libertadores 123"
             />
             {errors.ownerAddress && (
@@ -161,18 +151,16 @@ const PersonalInfoStep = ({
           </div>
 
           {/* Cascada de ubicación */}
-          <div className="grid grid-cols-3 gap-4 items-end">
+          <div className="grid items-end grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label className="block mb-2 text-sm font-medium text-secondary-700">
-                Departamento *
-              </label>
-              <select
+              <label className="pg-label">Departamento *</label>
+              <SystemSelect
                 name="department"
                 value={formData.department}
                 onChange={onInputChange}
                 disabled={loadingDepartments}
-                className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 bg-white text-sm ${
-                  errors.department ? 'border-red-500' : 'border-secondary-300'
+                className={`pg-input ${
+                  errors.department ? 'border-red-500' : ''
                 } ${loadingDepartments ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
                 <option value="">{loadingDepartments ? 'Cargando...' : 'Selecciona...'}</option>
@@ -181,23 +169,21 @@ const PersonalInfoStep = ({
                     {dept.name}
                   </option>
                 ))}
-              </select>
+              </SystemSelect>
               {errors.department && (
                 <p className="mt-1 text-sm text-red-600">{errors.department}</p>
               )}
             </div>
 
             <div>
-              <label className="block mb-2 text-sm font-medium text-secondary-700">
-                Provincia *
-              </label>
-              <select
+              <label className="pg-label">Provincia *</label>
+              <SystemSelect
                 name="city"
                 value={formData.city}
                 onChange={onInputChange}
                 disabled={!formData.department || availableProvincias.length === 0}
-                className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 bg-white text-sm ${
-                  errors.city ? 'border-red-500' : 'border-secondary-300'
+                className={`pg-input ${
+                  errors.city ? 'border-red-500' : ''
                 } ${!formData.department || availableProvincias.length === 0 ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
                 <option value="">Selecciona...</option>
@@ -206,21 +192,19 @@ const PersonalInfoStep = ({
                     {prov.name}
                   </option>
                 ))}
-              </select>
+              </SystemSelect>
               {errors.city && <p className="mt-1 text-sm text-red-600">{errors.city}</p>}
             </div>
 
             <div>
-              <label className="block mb-2 text-sm font-medium text-secondary-700">
-                Distrito *
-              </label>
-              <select
+              <label className="pg-label">Distrito *</label>
+              <SystemSelect
                 name="district"
                 value={formData.district}
                 onChange={onInputChange}
                 disabled={!formData.city || availableDistritos.length === 0}
-                className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 bg-white text-sm ${
-                  errors.district ? 'border-red-500' : 'border-secondary-300'
+                className={`pg-input ${
+                  errors.district ? 'border-red-500' : ''
                 } ${!formData.city || availableDistritos.length === 0 ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
                 <option value="">Selecciona...</option>
@@ -229,22 +213,20 @@ const PersonalInfoStep = ({
                     {dist.name}
                   </option>
                 ))}
-              </select>
+              </SystemSelect>
               {errors.district && <p className="mt-1 text-sm text-red-600">{errors.district}</p>}
             </div>
           </div>
 
           {/* Referencias */}
           <div>
-            <label className="block mb-2 text-sm font-medium text-secondary-700">
-              Referencias (Opcional)
-            </label>
+            <label className="pg-label">Referencias (Opcional)</label>
             <textarea
               name="addressReferences"
               value={formData.addressReferences}
               onChange={onInputChange}
               rows="2"
-              className="w-full px-4 py-2 border rounded-lg border-secondary-300 focus:ring-2 focus:ring-primary-500"
+              className="pg-input"
               placeholder="Frente al parque central, al lado de la farmacia..."
             />
           </div>

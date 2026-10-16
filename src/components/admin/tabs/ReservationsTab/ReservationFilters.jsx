@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Filter, Search } from 'lucide-react'
 import { DEFAULT_VALUES, BUTTON_TEXTS, FILTER_TEXTS } from '../../../../constants'
+import SystemSelect from '../../../common/SystemSelect'
 
 /**
  * Componente de filtros para el tab de Reservas
@@ -86,7 +87,7 @@ export const ReservationFilters = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         {/* Filtro por cancha */}
-        <select
+        <SystemSelect
           value={selectedFieldFilter}
           onChange={(e) => onFilterChange.setSelectedFieldFilter(e.target.value)}
           className="px-4 py-2 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -97,10 +98,10 @@ export const ReservationFilters = ({
               {field.name}
             </option>
           ))}
-        </select>
+        </SystemSelect>
 
         {/* Filtro por departamento */}
-        <select
+        <SystemSelect
           value={filterDepartment}
           onChange={(e) => {
             onFilterChange.setFilterDepartment(e.target.value)
@@ -116,10 +117,10 @@ export const ReservationFilters = ({
               {dept.name} ({dept.fields_count})
             </option>
           ))}
-        </select>
+        </SystemSelect>
 
         {/* Filtro por provincia */}
-        <select
+        <SystemSelect
           value={filterProvince}
           onChange={(e) => {
             onFilterChange.setFilterProvince(e.target.value)
@@ -134,10 +135,10 @@ export const ReservationFilters = ({
               {prov.name} ({prov.fields_count})
             </option>
           ))}
-        </select>
+        </SystemSelect>
 
         {/* Filtro por distrito */}
-        <select
+        <SystemSelect
           value={filterDistrict}
           onChange={(e) => onFilterChange.setFilterDistrict(e.target.value)}
           disabled={filterProvince === DEFAULT_VALUES.ALL || districts.length === 0}
@@ -149,7 +150,7 @@ export const ReservationFilters = ({
               {dist.name} ({dist.fields_count})
             </option>
           ))}
-        </select>
+        </SystemSelect>
 
         {/* Búsqueda por teléfono */}
         <div className="relative">

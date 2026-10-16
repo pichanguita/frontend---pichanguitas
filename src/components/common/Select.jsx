@@ -1,21 +1,10 @@
-import React, { forwardRef } from 'react'
-import { AlertCircle, ChevronDown } from 'lucide-react'
+import { forwardRef } from 'react'
+import { AlertCircle } from 'lucide-react'
 import PropTypes from 'prop-types'
+import PrettySelect from './PrettySelect'
 
 /**
- * Componente Select reutilizable
- *
- * @example
- * <Select
- *   label="País"
- *   value={country}
- *   onChange={(e) => setCountry(e.target.value)}
- *   options={[
- *     { value: 'pe', label: 'Perú' },
- *     { value: 'cl', label: 'Chile' }
- *   ]}
- *   error="Campo requerido"
- * />
+ * Select de formularios. onChange sigue recibiendo un evento con target.value.
  */
 const Select = forwardRef(
   (
@@ -23,94 +12,51 @@ const Select = forwardRef(
       label,
       value,
       onChange,
-      onBlur,
-      onFocus,
       options = [],
       placeholder = 'Selecciona una opción',
       error = '',
       helperText = '',
       disabled = false,
       required = false,
-      size = 'md',
       className = '',
-      selectClassName = '',
-      ...props
+      name,
+      id,
     },
-    ref
+    _ref
   ) => {
-    // Clases de tamaño
-    const sizeClasses = {
-      sm: 'px-3 py-2 text-sm',
-      md: 'px-4 py-2.5 text-base',
-      lg: 'px-5 py-3 text-lg',
-    }
-
-    // Clases base del select
-    const baseClasses = `
-    w-full rounded-lg border transition-all duration-200
-    focus:outline-none focus:ring-2
-    disabled:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-500
-    appearance-none pr-10
-    ${sizeClasses[size]}
-  `
-
-    // Clases según estado (normal, error, disabled)
-    const stateClasses = error
-      ? 'border-red-300 focus:border-red-500 focus:ring-red-200'
-      : 'border-gray-300 focus:border-primary-500 focus:ring-primary-200'
-
     return (
       <div className={`w-full ${className}`}>
-        {/* Label */}
         {label && (
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">
+          <label className="block mb-1.5 text-sm font-medium text-secondary-700">
             {label}
-            {required && <span className="text-red-500 ml-1">*</span>}
+            {required && <span className="ml-1 text-red-500">*</span>}
           </label>
         )}
 
-        {/* Select Container */}
-        <div className="relative">
-          {/* Select */}
-          <select
-            ref={ref}
-            value={value}
-            onChange={onChange}
-            onBlur={onBlur}
-            onFocus={onFocus}
-            disabled={disabled}
-            className={`${baseClasses} ${stateClasses} ${selectClassName}`}
-            {...props}
-          >
-            {placeholder && (
-              <option value="" disabled>
-                {placeholder}
-              </option>
-            )}
-            {options.map((option, index) => (
-              <option key={option.value || index} value={option.value} disabled={option.disabled}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+        <PrettySelect
+          value={value ?? ''}
+          disabled={disabled}
+          error={Boolean(error)}
+          ariaLabel={label || name}
+          placeholder={placeholder}
+          options={options}
+          onChange={(next) => {
+            const stringValue = next == null ? '' : String(next)
+            onChange?.({
+              target: { name, id, value: stringValue },
+              currentTarget: { name, id, value: stringValue },
+            })
+          }}
+        />
 
-          {/* Ícono de flecha o error */}
-          <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none flex items-center gap-1">
-            {error && (
-              <AlertCircle
-                className={`${size === 'sm' ? 'w-4 h-4' : size === 'lg' ? 'w-6 h-6' : 'w-5 h-5'} text-red-400`}
-              />
-            )}
-            <ChevronDown
-              className={`${size === 'sm' ? 'w-4 h-4' : size === 'lg' ? 'w-6 h-6' : 'w-5 h-5'} ${error ? 'text-red-400' : 'text-gray-400'}`}
-            />
-          </div>
-        </div>
+        {error && (
+          <p className="flex items-center gap-1 mt-1.5 text-sm text-red-600">
+            <AlertCircle className="w-4 h-4" />
+            {error}
+          </p>
+        )}
 
-        {/* Error o Helper Text */}
-        {error && <p className="mt-1.5 text-sm text-red-600 flex items-center gap-1">{error}</p>}
-
-        {!error && helperText && <p className="mt-1.5 text-sm text-gray-500">{helperText}</p>}
+        {!error && helperText && <p className="mt-1.5 text-sm text-secondary-500">{helperText}</p>}
       </div>
     )
   }
@@ -122,12 +68,10 @@ Select.propTypes = {
   label: PropTypes.string,
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   onChange: PropTypes.func,
-  onBlur: PropTypes.func,
-  onFocus: PropTypes.func,
   options: PropTypes.arrayOf(
     PropTypes.shape({
-      value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
-      label: PropTypes.string.isRequired,
+      value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+      label: PropTypes.node.isRequired,
       disabled: PropTypes.bool,
     })
   ).isRequired,
@@ -136,9 +80,9 @@ Select.propTypes = {
   helperText: PropTypes.string,
   disabled: PropTypes.bool,
   required: PropTypes.bool,
-  size: PropTypes.oneOf(['sm', 'md', 'lg']),
   className: PropTypes.string,
-  selectClassName: PropTypes.string,
+  name: PropTypes.string,
+  id: PropTypes.string,
 }
 
 export default Select

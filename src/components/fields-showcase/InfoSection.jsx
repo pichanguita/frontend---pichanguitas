@@ -1,5 +1,16 @@
 import React, { useMemo } from 'react'
+import { Search } from 'lucide-react'
 import useFieldStore from '../../store/modules/fieldStore'
+import Icon3D from '../common/Icon3D'
+
+// Ventajas mostradas en la sección (solo presentación)
+const ADVANTAGES = [
+  { icon: 'seedling', text: 'Césped sintético de última generación' },
+  { icon: 'light_bulb', text: 'Iluminación LED para partidos nocturnos' },
+  { icon: 'shower', text: 'Vestuarios y duchas disponibles' },
+  { icon: 'automobile', text: 'Estacionamiento gratuito' },
+  { icon: 'round_pushpin', text: 'Ubicaciones estratégicas en Apurímac' },
+]
 
 const InfoSection = () => {
   // Fuente única de "canchas visibles" (activas, aprobadas y abiertas algún día):
@@ -18,8 +29,28 @@ const InfoSection = () => {
     const distritosUnicos = new Set(visibleFields.map((field) => field.distrito).filter(Boolean))
     const totalDistritos = distritosUnicos.size
 
-    // Calcular horas promedio de operación (7 horas por defecto si no hay datos)
-    const horasPromedio = 7
+    const dayHours = (day) => {
+      if (!day?.isOpen || !day.openTime || !day.closeTime) return null
+      const [openH, openM] = String(day.openTime).slice(0, 5).split(':').map(Number)
+      const [closeH, closeM] = String(day.closeTime).slice(0, 5).split(':').map(Number)
+      if ([openH, openM, closeH, closeM].some((n) => Number.isNaN(n))) return null
+      const minutes = closeH * 60 + closeM - (openH * 60 + openM)
+      return minutes > 0 ? minutes / 60 : null
+    }
+
+    const averages = visibleFields
+      .map((field) => {
+        const schedule = field?.schedule
+        if (!schedule || typeof schedule !== 'object') return null
+        const days = Object.values(schedule).map(dayHours).filter((hours) => hours != null)
+        if (!days.length) return null
+        return days.reduce((sum, hours) => sum + hours, 0) / days.length
+      })
+      .filter((hours) => hours != null)
+
+    const horasPromedio = averages.length
+      ? Math.round(averages.reduce((sum, hours) => sum + hours, 0) / averages.length)
+      : 7
 
     return {
       canchas: totalCanchas || 0,
@@ -32,56 +63,55 @@ const InfoSection = () => {
   }, [fields])
 
   return (
-    <div className="mt-8 sm:mt-12 md:mt-16 bg-white rounded-xl sm:rounded-2xl shadow-2xl p-4 sm:p-6 md:p-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
-        <div>
-          <h3 className="text-2xl font-bold text-secondary-900 mb-4">
-            ¿Por qué elegir nuestras canchas?
-          </h3>
-          <ul className="space-y-3 text-secondary-700">
-            <li className="flex items-start space-x-3">
-              <div className="w-2 h-2 bg-primary-500 rounded-full mt-2 flex-shrink-0"></div>
-              <span>Césped sintético de última generación</span>
+    <div className="grid overflow-hidden bg-white border md:grid-cols-2 rounded-[2rem] shadow-card border-secondary-100">
+      <div className="p-7 sm:p-10 lg:p-12">
+        <span className="pg-eyebrow">Nuestras ventajas</span>
+        <h3 className="mt-3 mb-8 text-3xl pg-title sm:text-4xl">
+          ¿Por qué elegir
+          <br className="hidden sm:block" /> nuestras canchas?
+        </h3>
+        <ul className="m-0 space-y-2 list-none text-secondary-700">
+          {ADVANTAGES.map((item) => (
+            <li
+              key={item.text}
+              className="flex items-center gap-4 px-3 py-2.5 rounded-2xl bg-secondary-50/80"
+            >
+              <span className="flex items-center justify-center flex-shrink-0 bg-white w-11 h-11 rounded-xl ring-1 ring-primary-100">
+                <Icon3D name={item.icon} size={26} />
+              </span>
+              <span className="text-base font-medium leading-snug">{item.text}</span>
             </li>
-            <li className="flex items-start space-x-3">
-              <div className="w-2 h-2 bg-primary-500 rounded-full mt-2 flex-shrink-0"></div>
-              <span>Iluminación LED para partidos nocturnos</span>
-            </li>
-            <li className="flex items-start space-x-3">
-              <div className="w-2 h-2 bg-primary-500 rounded-full mt-2 flex-shrink-0"></div>
-              <span>Vestuarios y duchas disponibles</span>
-            </li>
-            <li className="flex items-start space-x-3">
-              <div className="w-2 h-2 bg-primary-500 rounded-full mt-2 flex-shrink-0"></div>
-              <span>Estacionamiento gratuito</span>
-            </li>
-            <li className="flex items-start space-x-3">
-              <div className="w-2 h-2 bg-primary-500 rounded-full mt-2 flex-shrink-0"></div>
-              <span>Ubicaciones estratégicas en Apurímac</span>
-            </li>
-          </ul>
-        </div>
+          ))}
+        </ul>
+      </div>
 
-        <div className="text-center">
-          <div className="bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl p-8 text-white">
-            <h4 className="text-3xl font-bold mb-2">{stats.canchas}</h4>
-            <p className="text-primary-100 mb-4">
-              {stats.canchas === 1 ? 'Cancha Disponible' : 'Canchas Disponibles'}
-            </p>
+      <div className="relative flex flex-col justify-center p-8 overflow-hidden text-center text-white sm:p-10 lg:p-12 bg-primary-600">
+        <div className="relative">
+          <h4 className="text-7xl font-black leading-none sm:text-8xl">{stats.canchas}</h4>
+          <p className="mt-2 text-lg font-semibold text-white">
+            {stats.canchas === 1 ? 'Cancha Disponible' : 'Canchas Disponibles'}
+          </p>
 
-            <div className="grid grid-cols-2 gap-4 text-center">
-              <div>
-                <div className="text-2xl font-bold">{stats.distritos}</div>
-                <div className="text-sm text-primary-100">
-                  {stats.distritos === 1 ? 'Distrito' : 'Distritos'}
-                </div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold">{stats.horas}hrs</div>
-                <div className="text-sm text-primary-100">Por día</div>
+          <div className="grid grid-cols-2 gap-4 pt-8 mt-8 text-center border-t border-white/20">
+            <div>
+              <div className="text-4xl font-black leading-none">{stats.distritos}</div>
+              <div className="mt-1 text-sm font-medium text-white/90">
+                {stats.distritos === 1 ? 'Distrito' : 'Distritos'}
               </div>
             </div>
+            <div>
+              <div className="text-4xl font-black leading-none">{stats.horas}hrs</div>
+              <div className="mt-1 text-sm font-medium text-white/90">Por día</div>
+            </div>
           </div>
+
+          <a
+            href="#canchas"
+            className="flex items-center justify-center w-full gap-2 min-h-12 py-3.5 mt-8 text-sm font-bold text-primary-700 bg-white sm:text-base rounded-full hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-600"
+          >
+            <Search className="w-4 h-4" />
+            Ver canchas ahora
+          </a>
         </div>
       </div>
     </div>

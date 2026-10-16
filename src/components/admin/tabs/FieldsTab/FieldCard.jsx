@@ -1,4 +1,6 @@
-import { MapPin, Coins, UserCheck, Eye, Edit3, Cog, Trash2 } from 'lucide-react'
+import { useState } from 'react'
+import { MapPin, Coins, UserCheck, Eye, Edit3, Cog, Trash2, QrCode } from 'lucide-react'
+import FieldQrModal from '../../../fields/FieldQrModal'
 import {
   FIELD_STATUS,
   FIELD_STATUS_LABELS,
@@ -22,6 +24,7 @@ export const FieldCard = ({
   onConfig,
   onDelete,
 }) => {
+  const [qrOpen, setQrOpen] = useState(false)
   // Clase CSS para el badge de disponibilidad
   const statusBadgeClass =
     {
@@ -135,6 +138,16 @@ export const FieldCard = ({
         {/* Botones de acción - Compactos en una fila a la derecha */}
         <div className="flex items-center gap-2">
           <button
+            type="button"
+            onClick={() => setQrOpen(true)}
+            className="flex items-center justify-center px-3 py-2 text-sm text-white transition-colors rounded-lg bg-primary-600 hover:bg-primary-700"
+            title="Código QR"
+          >
+            <QrCode className="w-4 h-4 mr-1" />
+            <span className="hidden sm:inline">QR</span>
+          </button>
+
+          <button
             onClick={() => onView(field)}
             className="flex items-center justify-center px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
             title="Ver"
@@ -171,6 +184,7 @@ export const FieldCard = ({
           </button>
         </div>
       </div>
+      {qrOpen && <FieldQrModal field={field} onClose={() => setQrOpen(false)} />}
     </div>
   )
 }

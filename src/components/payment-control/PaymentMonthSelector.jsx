@@ -1,6 +1,7 @@
 import React from 'react'
 import { Calendar, RefreshCw } from 'lucide-react'
 import { getMonthName } from '../../utils/payment/paymentUtils'
+import SystemSelect from '../common/SystemSelect'
 
 const PaymentMonthSelector = ({
   selectedMonth,
@@ -16,7 +17,7 @@ const PaymentMonthSelector = ({
         <Calendar className="w-5 h-5 text-gray-500" />
         <div className="flex items-center gap-2">
           <label className="text-sm font-medium text-gray-700">Mes:</label>
-          <select
+          <SystemSelect
             value={selectedMonth}
             onChange={(e) => onMonthChange(parseInt(e.target.value))}
             className="px-3 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
@@ -26,11 +27,11 @@ const PaymentMonthSelector = ({
                 {getMonthName(month)}
               </option>
             ))}
-          </select>
+          </SystemSelect>
         </div>
         <div className="flex items-center gap-2">
           <label className="text-sm font-medium text-gray-700">Año:</label>
-          <select
+          <SystemSelect
             value={selectedYear}
             onChange={(e) => onYearChange(parseInt(e.target.value))}
             className="px-3 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
@@ -40,7 +41,7 @@ const PaymentMonthSelector = ({
                 {year}
               </option>
             ))}
-          </select>
+          </SystemSelect>
         </div>
         <button
           onClick={onRefresh}

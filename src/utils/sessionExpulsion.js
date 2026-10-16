@@ -9,7 +9,7 @@
 import useAuthStore from '@/store/authStore'
 
 // Rutas del FE donde NO se debe redirigir al login (evitar bucle / vistas públicas).
-const PUBLIC_ROUTES = ['/login', '/forgot-password', '/reset-password']
+const PUBLIC_ROUTES = ['/login', '/forgot-password', '/reset-password', '/reservar']
 
 export const isPublicRoute = () => {
   const pathname = (typeof window !== 'undefined' && window.location.pathname) || ''

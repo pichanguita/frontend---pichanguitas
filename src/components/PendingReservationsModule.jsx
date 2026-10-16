@@ -22,6 +22,7 @@ import { CASH_PAYMENT_LABEL } from '../constants/paymentStatus'
 import Swal from 'sweetalert2'
 import { parseLocalDate } from '../utils/dateFormatters'
 import { resolveMediaUrl } from '../utils/mediaUrl'
+import SystemSelect from './common/SystemSelect'
 
 /**
  * Formatea una fecha de reserva de manera segura para evitar desfase de zona horaria
@@ -549,14 +550,14 @@ const PendingReservationsModule = () => {
           {/* Ordenamiento */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Ordenar por</label>
-            <select
+            <SystemSelect
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
             >
               <option value="newest">Más recientes primero</option>
               <option value="oldest">Más antiguas primero</option>
-            </select>
+            </SystemSelect>
           </div>
         </div>
 

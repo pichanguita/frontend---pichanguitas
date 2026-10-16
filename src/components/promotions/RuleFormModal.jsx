@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { AlertTriangle, XCircle } from 'lucide-react'
+import SystemSelect from '../common/SystemSelect'
 
 /**
  * Modal para crear/editar reglas de promoción
@@ -193,7 +194,7 @@ const RuleFormModal = ({
 
           <div>
             <label className="block text-sm font-medium text-secondary-700 mb-1">Aplica a</label>
-            <select
+            <SystemSelect
               name="appliesTo"
               value={appliesTo}
               onChange={(e) => handleAppliesToChange(e.target.value)}
@@ -203,7 +204,7 @@ const RuleFormModal = ({
               <option value="all">Todas las canchas</option>
               <option value="specific_fields">Canchas específicas</option>
               <option value="specific_sports">Deportes específicos</option>
-            </select>
+            </SystemSelect>
           </div>
 
           {/* Alerta cuando se selecciona "all" y hay reglas específicas */}

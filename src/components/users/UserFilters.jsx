@@ -1,5 +1,6 @@
 import React from 'react'
 import { Search, X, Filter } from 'lucide-react'
+import SystemSelect from '../common/SystemSelect'
 
 /**
  * Componente para filtros de usuarios
@@ -120,7 +121,7 @@ const UserFilters = ({
         <label className="block text-sm font-medium text-gray-700 mb-2">
           Antigüedad (meses desde registro)
         </label>
-        <select
+        <SystemSelect
           value={filterMonths}
           onChange={(e) => onMonthsChange(e.target.value)}
           className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all cursor-pointer"
@@ -130,7 +131,7 @@ const UserFilters = ({
               {option.label}
             </option>
           ))}
-        </select>
+        </SystemSelect>
       </div>
     </div>
   )

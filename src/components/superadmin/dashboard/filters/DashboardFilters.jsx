@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react'
 import { Filter, Map, BarChart3, Grid, FileText, Calendar } from 'lucide-react'
+import SystemSelect from '../../../common/SystemSelect'
 
 const DashboardFilters = ({
   selectedDepartment,
@@ -42,7 +43,7 @@ const DashboardFilters = ({
             <span className="text-sm font-medium text-gray-600 hidden sm:inline">Filtros:</span>
           </div>
 
-          <select
+          <SystemSelect
             value={selectedDepartment}
             onChange={(e) => {
               setSelectedDepartment(e.target.value)
@@ -56,9 +57,9 @@ const DashboardFilters = ({
                 {dep}
               </option>
             ))}
-          </select>
+          </SystemSelect>
 
-          <select
+          <SystemSelect
             value={selectedDistrict}
             onChange={(e) => handleDistrictClick(e.target.value)}
             className="w-full sm:w-auto px-3 py-2 sm:px-4 text-sm sm:text-base border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
@@ -70,12 +71,12 @@ const DashboardFilters = ({
                 {dist}
               </option>
             ))}
-          </select>
+          </SystemSelect>
 
           {/* Selector de período para reportes */}
           <div className="flex items-center gap-2">
             <Calendar className="w-5 h-5 text-gray-600 hidden sm:block" />
-            <select
+            <SystemSelect
               value={dateRange}
               onChange={(e) => setDateRange(e.target.value)}
               className="w-full sm:w-auto px-3 py-2 sm:px-4 text-sm sm:text-base border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
@@ -85,7 +86,7 @@ const DashboardFilters = ({
               <option value="quarter">Último trimestre</option>
               <option value="year">Último año</option>
               <option value="all">Todo el historial</option>
-            </select>
+            </SystemSelect>
           </div>
         </div>
 

@@ -425,7 +425,7 @@ export const INITIAL_FORM_DATA = {
   paymentStatus: 'pending',
   paymentMethod: '',
   totalAmount: 0,
-  advanceAmount: 0,
+  advanceAmount: '',
   remainingAmount: 0,
   adminNotes: '',
   // ✅ Campos para precios especiales (specialPricing)

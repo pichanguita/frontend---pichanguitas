@@ -2,6 +2,7 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { X, User, MapPin, DollarSign, Save } from 'lucide-react'
 import { PAYMENT_STATUS } from '@/constants'
+import SystemSelect from '../common/SystemSelect'
 
 const EditReservationModal = ({ isOpen, reservation, fields, onSave, onClose, onChange }) => {
   if (!isOpen || !reservation) return null
@@ -70,7 +71,7 @@ const EditReservationModal = ({ isOpen, reservation, fields, onSave, onClose, on
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Cancha *</label>
-                <select
+                <SystemSelect
                   value={reservation.fieldId}
                   onChange={(e) => onChange({ fieldId: e.target.value })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
@@ -82,7 +83,7 @@ const EditReservationModal = ({ isOpen, reservation, fields, onSave, onClose, on
                       {field.name}
                     </option>
                   ))}
-                </select>
+                </SystemSelect>
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Fecha *</label>
@@ -146,7 +147,7 @@ const EditReservationModal = ({ isOpen, reservation, fields, onSave, onClose, on
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Estado del Pago
                 </label>
-                <select
+                <SystemSelect
                   value={reservation.paymentStatus}
                   onChange={(e) => onChange({ paymentStatus: e.target.value })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
@@ -154,7 +155,7 @@ const EditReservationModal = ({ isOpen, reservation, fields, onSave, onClose, on
                   <option value={PAYMENT_STATUS.PENDING}>Pendiente</option>
                   <option value={PAYMENT_STATUS.PAID}>Pagado</option>
                   <option value={PAYMENT_STATUS.PARTIAL}>Parcial</option>
-                </select>
+                </SystemSelect>
               </div>
             </div>
           </div>

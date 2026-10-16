@@ -1,6 +1,7 @@
 import React from 'react'
 import { Search } from 'lucide-react'
 import { onlyApprovedFields } from '../../utils/fields/adminFields'
+import SystemSelect from '../common/SystemSelect'
 
 /**
  * Componente de filtros, búsqueda y tabs para gestión de pagos
@@ -35,7 +36,7 @@ const PaymentFilters = ({
         </div>
 
         {/* Filtro por campo */}
-        <select
+        <SystemSelect
           value={selectedField}
           onChange={(e) => setSelectedField(e.target.value)}
           className="px-4 py-2 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -46,10 +47,10 @@ const PaymentFilters = ({
               {field.name}
             </option>
           ))}
-        </select>
+        </SystemSelect>
 
         {/* Filtro por fecha */}
-        <select
+        <SystemSelect
           value={selectedDateRange}
           onChange={(e) => setSelectedDateRange(e.target.value)}
           className="px-4 py-2 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -58,7 +59,7 @@ const PaymentFilters = ({
           <option value="today">Hoy</option>
           <option value="week">Última semana</option>
           <option value="month">Este mes</option>
-        </select>
+        </SystemSelect>
       </div>
 
       {/* Tabs */}

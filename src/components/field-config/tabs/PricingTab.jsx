@@ -1,5 +1,6 @@
 import React from 'react'
 import { Plus, Trash2, DollarSign, Clock, Check } from 'lucide-react'
+import SystemSelect from '../../common/SystemSelect'
 
 const PricingTab = ({ specialPricing, timeRanges, daysOfWeek, onAdd, onUpdate, onRemove }) => {
   return (
@@ -60,14 +61,14 @@ const PricingTab = ({ specialPricing, timeRanges, daysOfWeek, onAdd, onUpdate, o
                   <label className="block text-sm font-medium text-secondary-700 mb-1">
                     Tipo de Descuento
                   </label>
-                  <select
+                  <SystemSelect
                     value={pricing.discountType || 'percentage'}
                     onChange={(e) => onUpdate(pricing.id, 'discountType', e.target.value)}
                     className="w-full px-3 py-2 border border-secondary-300 rounded-lg focus:outline-none focus:border-primary-500"
                   >
                     <option value="percentage">Porcentaje (%)</option>
                     <option value="amount">Monto Fijo (S/)</option>
-                  </select>
+                  </SystemSelect>
                 </div>
 
                 <div>

@@ -1,4 +1,5 @@
 import React from 'react'
+import Icon3D from '../common/Icon3D'
 import { Eye, EyeOff } from 'lucide-react'
 
 /**
@@ -14,39 +15,41 @@ const CredentialsStep = ({
   onToggleConfirmPassword,
 }) => {
   return (
-    <div className="space-y-6">
-      <h2 className="mb-4 text-xl font-semibold text-secondary-900">Credenciales de Acceso</h2>
+    <div className="space-y-5">
+      <h2 className="pg-section-head">
+        <Icon3D name="key" size={26} />
+        <span>Credenciales de Acceso</span>
+      </h2>
 
       {/* Nombre de Usuario */}
       <div>
-        <label className="block mb-2 text-sm font-medium text-secondary-700">
-          Nombre de Usuario
-        </label>
+        <label className="pg-label">Nombre de Usuario</label>
         <input
           type="text"
           name="username"
           value={formData.username}
-          onChange={onInputChange}
-          className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 ${
-            errors.username ? 'border-red-500' : 'border-secondary-300'
-          }`}
+          onChange={(e) => {
+            const value = e.target.value.replace(/[^A-Za-z0-9]/g, '')
+            onInputChange({ target: { name: 'username', value } })
+          }}
+          className={`pg-input ${errors.username ? 'border-red-500' : ''}`}
           placeholder="juanperez"
+          autoComplete="off"
         />
         {errors.username && <p className="mt-1 text-sm text-red-600">{errors.username}</p>}
+        <p className="mt-1 text-xs text-secondary-500">Solo letras y números, sin espacios</p>
       </div>
 
       {/* Contraseña */}
       <div>
-        <label className="block mb-2 text-sm font-medium text-secondary-700">Contraseña</label>
+        <label className="pg-label">Contraseña</label>
         <div className="relative">
           <input
             type={showPassword ? 'text' : 'password'}
             name="password"
             value={formData.password}
             onChange={onInputChange}
-            className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 pr-10 ${
-              errors.password ? 'border-red-500' : 'border-secondary-300'
-            }`}
+            className={`pg-input pr-12 ${errors.password ? 'border-red-500' : ''}`}
             placeholder="••••••••"
           />
           <button
@@ -65,18 +68,14 @@ const CredentialsStep = ({
 
       {/* Confirmar Contraseña */}
       <div>
-        <label className="block mb-2 text-sm font-medium text-secondary-700">
-          Confirmar Contraseña
-        </label>
+        <label className="pg-label">Confirmar Contraseña</label>
         <div className="relative">
           <input
             type={showConfirmPassword ? 'text' : 'password'}
             name="confirmPassword"
             value={formData.confirmPassword}
             onChange={onInputChange}
-            className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 pr-10 ${
-              errors.confirmPassword ? 'border-red-500' : 'border-secondary-300'
-            }`}
+            className={`pg-input pr-12 ${errors.confirmPassword ? 'border-red-500' : ''}`}
             placeholder="••••••••"
           />
           <button

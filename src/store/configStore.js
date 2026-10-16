@@ -15,7 +15,7 @@ const defaultImages = {
     category: 'header',
   },
   heroBackground: {
-    url: '',
+    url: '/CampoFutbol.png',
     alt: 'Fondo Hero',
     type: 'url',
     category: 'hero',

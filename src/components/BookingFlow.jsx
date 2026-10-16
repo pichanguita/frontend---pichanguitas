@@ -3,7 +3,6 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import Swal from 'sweetalert2'
 import useBookingStore from '../store/bookingStore'
-import useThemeStore from '../store/themeStore'
 import useCustomerStore from '../store/customerStore'
 import useAuthStore from '../store/authStore'
 import useFieldStore from '../store/modules/fieldStore'
@@ -25,7 +24,13 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
 })
 
-const BookingFlow = ({ onPaymentStep, isAuthenticated = false }) => {
+const BookingFlow = ({
+  onPaymentStep,
+  onClose,
+  isAuthenticated = false,
+  focusField = null,
+  stickyClass = 'top-0',
+}) => {
   // Estados locales
   const [startTime, setStartTime] = useState('')
   const [endTime, setEndTime] = useState('')
@@ -46,9 +51,10 @@ const BookingFlow = ({ onPaymentStep, isAuthenticated = false }) => {
   const [showCancellationPolicies, setShowCancellationPolicies] = useState(false)
   const [fieldDetailsModalOpen, setFieldDetailsModalOpen] = useState(false)
   const [selectedFieldForDetails, setSelectedFieldForDetails] = useState(null)
+  const [pinnedField, setPinnedField] = useState(focusField)
+  const appliedFocusId = useRef(null)
 
   // Stores
-  const { isDarkMode } = useThemeStore()
   const { user, isAuthenticated: userIsAuthenticated, isCustomer } = useAuthStore()
   const { getCustomersByAdmin, getAllCustomers } = useCustomerStore()
 
@@ -82,6 +88,7 @@ const BookingFlow = ({ onPaymentStep, isAuthenticated = false }) => {
     setSelectedDate,
     toggleTimeRange,
     setSelectedSportType,
+    setSelectedSportTypes,
     setPhoneNumber,
     updateAvailableFields,
     calculatePriceWithDiscount,
@@ -283,11 +290,53 @@ const BookingFlow = ({ onPaymentStep, isAuthenticated = false }) => {
 
   // Inicialización
   useEffect(() => {
+    if (focusField?.id) return
     if (!selectedDate) {
       const today = new Date().toISOString().split('T')[0]
       setSelectedDate(today)
     }
   }, [])
+
+  useEffect(() => {
+    if (!focusField?.id) return
+    if (appliedFocusId.current === focusField.id) return
+    const rawSports = Array.isArray(focusField.sportTypes) ? focusField.sportTypes : []
+    if (rawSports.length > 0 && sportTypes.length === 0) return
+
+    appliedFocusId.current = focusField.id
+    setPinnedField(focusField)
+    const now = new Date()
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+    setSelectedDate(today)
+
+    const applyFocus = async () => {
+      const department = focusField.departamento || focusField.department || ''
+      const province = focusField.provincia || focusField.province || ''
+      const district = focusField.distrito || focusField.district || ''
+      if (department) await setSelectedDepartment(department)
+      if (province) await setSelectedProvince(province)
+      if (district) await setSelectedDistrict(district)
+      const sportIds = rawSports
+        .map((id) => sportTypes.find((sport) => Number(sport.id) === Number(id))?.id)
+        .filter((id) => id != null)
+      if (sportIds.length > 0) setSelectedSportTypes(sportIds)
+    }
+
+    applyFocus()
+  }, [
+    focusField,
+    sportTypes,
+    setSelectedDepartment,
+    setSelectedProvince,
+    setSelectedDistrict,
+    setSelectedSportTypes,
+    setSelectedDate,
+  ])
+
+  const handleBrowseMore = () => {
+    setPinnedField(null)
+    updateAvailableFields()
+  }
 
   // Auto-completar teléfono para clientes autenticados (solo una vez)
   useEffect(() => {
@@ -349,48 +398,39 @@ const BookingFlow = ({ onPaymentStep, isAuthenticated = false }) => {
 
   // Configuración de pasos
   const steps = [
-    {
-      label: currentStep === 1 ? 'Paso 1' : 'Filtros de Búsqueda',
-      description: 'Ubicación, deporte, fecha',
-    },
-    { label: currentStep === 2 ? 'Paso 2' : 'Elegir Cancha', description: 'Selecciona y reserva' },
-    { label: currentStep === 3 ? 'Paso 3' : 'Confirmar Reserva', description: 'Datos y pago' },
+    { label: 'Filtros de Búsqueda', description: 'Ubicación, deporte, fecha' },
+    { label: 'Elegir Cancha', description: 'Selecciona y reserva' },
+    { label: 'Confirmar Reserva', description: 'Datos y pago' },
   ]
 
   return (
-    <section
-      id="reservar"
-      className="py-8 sm:py-12 md:py-16 transition-colors duration-300"
-      style={{ backgroundColor: isDarkMode ? '#0a2424' : '#f8fafc' }}
-    >
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
-        <Stepper currentStep={currentStep} steps={steps} />
-
-        <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
-          {/* Encabezado del paso actual */}
-          <div className="border-b border-secondary-200 p-3 sm:p-4 bg-secondary-50">
-            <div className="flex justify-between items-center gap-2">
-              {currentStep > 1 && (
-                <button
-                  onClick={goToPreviousStep}
-                  className="px-3 py-2 sm:px-4 sm:py-2 rounded-lg transition-all bg-secondary-600 text-white hover:bg-secondary-700 text-sm sm:text-base"
-                >
-                  ← Anterior
-                </button>
-              )}
-
-              <div className="text-center flex-1">
-                <h4 className="text-sm sm:text-base md:text-lg font-bold text-secondary-900">
-                  {currentStep === 1 && '🔍 Paso 1: Filtros'}
-                  {currentStep === 2 && '🏟️ Paso 2: Elegir Cancha'}
-                  {currentStep === 3 && '✅ Paso 3: Confirmar Reserva'}
-                </h4>
-              </div>
-
-              {currentStep > 1 && <div className="w-[72px] sm:w-[88px]"></div>}
-            </div>
+    <section id="reservar" className="bg-white">
+      <div className={`sticky ${stickyClass} z-10`}>
+        <div className="bg-primary-600">
+          <Stepper currentStep={currentStep} steps={steps} />
+        </div>
+        <div className="bg-white border-b border-secondary-100">
+          <div className="flex items-center justify-between w-full max-w-6xl px-4 py-2.5 mx-auto sm:px-6 md:px-8">
+            {currentStep === 1 && !onClose ? (
+              <span />
+            ) : (
+              <button
+                type="button"
+                onClick={currentStep === 1 ? onClose : goToPreviousStep}
+                disabled={currentStep === 1 && !onClose}
+                className="inline-flex items-center gap-1.5 py-1.5 pr-2 text-sm font-semibold rounded-full text-secondary-800 hover:text-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 disabled:opacity-40"
+              >
+                ← {currentStep === 1 ? 'Cerrar' : `Paso ${currentStep - 1}`}
+              </button>
+            )}
+            <span className="text-xs font-semibold tracking-wide uppercase text-secondary-400">
+              Paso {currentStep} de 3
+            </span>
           </div>
+        </div>
+      </div>
 
+      <div className="overflow-hidden bg-white">
           <div className="grid lg:grid-cols-12 gap-0">
             {/* PASO 1: FILTROS */}
             {currentStep === 1 && (
@@ -423,14 +463,30 @@ const BookingFlow = ({ onPaymentStep, isAuthenticated = false }) => {
                 weekDays={calendar.weekDays}
                 canSearch={canGoToStep2()}
                 onSearch={goToNextStep}
-                visibleFieldsCount={fieldAvailability.visibleFields.length}
+                pinnedField={pinnedField}
+                onBrowseMore={handleBrowseMore}
+                visibleFieldsCount={
+                  pinnedField
+                    ? fieldAvailability.visibleFields.filter(
+                        (field) => String(field.id) === String(pinnedField.id)
+                      ).length
+                    : fieldAvailability.visibleFields.length
+                }
               />
             )}
 
             {/* PASO 2: CANCHAS Y HORARIOS */}
             {currentStep === 2 && (
               <FieldSelectionPanel
-                visibleFields={fieldAvailability.visibleFields}
+                visibleFields={
+                  pinnedField
+                    ? fieldAvailability.visibleFields.filter(
+                        (field) => String(field.id) === String(pinnedField.id)
+                      )
+                    : fieldAvailability.visibleFields
+                }
+                pinnedField={pinnedField}
+                onBrowseMore={handleBrowseMore}
                 selectedFieldForReservation={selectedFieldForReservation}
                 showCancellationPolicies={showCancellationPolicies}
                 currentImageIndex={currentImageIndex}
@@ -485,7 +541,7 @@ const BookingFlow = ({ onPaymentStep, isAuthenticated = false }) => {
               />
             )}
           </div>
-        </div>
+
       </div>
 
       {/* Modal de Detalles de Cancha */}

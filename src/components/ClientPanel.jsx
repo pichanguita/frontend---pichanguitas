@@ -183,7 +183,7 @@ const ClientPanel = () => {
                   className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain rounded-lg flex-shrink-0"
                 />
               ) : (
-                <div className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center shadow-lg flex-shrink-0">
+                <div className="flex items-center justify-center flex-shrink-0 rounded-full w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-primary-600">
                   <span className="text-xl sm:text-3xl md:text-4xl">⚽</span>
                 </div>
               )}
@@ -250,20 +250,20 @@ const ClientPanel = () => {
             className="space-y-4 sm:space-y-6"
           >
             {/* Hero Banner */}
-            <div className="bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 rounded-xl sm:rounded-2xl p-4 sm:p-8 text-white shadow-lg">
+            <div className="p-4 text-white bg-primary-600 rounded-xl sm:rounded-2xl sm:p-8">
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
                 <div className="text-left">
                   <h2 className="text-lg sm:text-3xl font-bold mb-1 sm:mb-2 leading-tight">
                     Hola {user?.name?.split(' ')[0]}, ¿jugamos hoy?
                   </h2>
-                  <p className="text-green-100 text-xs sm:text-base">
+                  <p className="text-sm text-white/90 sm:text-base">
                     Reserva tu cancha favorita en segundos
                   </p>
                 </div>
                 <div className="flex">
                   <button
                     onClick={() => setIsBookingModalOpen(true)}
-                    className="w-full sm:w-auto bg-white text-green-600 font-bold py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg sm:rounded-xl shadow-lg transition-all duration-200 inline-flex items-center justify-center gap-2 hover:shadow-xl hover:scale-105 text-sm sm:text-base"
+                    className="inline-flex items-center justify-center w-full gap-2 px-4 py-3 text-sm font-bold text-primary-700 bg-white sm:w-auto sm:px-6 rounded-full hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-600 sm:text-base"
                   >
                     <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
                     <span>Reservar</span>
@@ -392,16 +392,21 @@ const ClientPanel = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full sm:max-w-6xl h-[95vh] sm:h-auto sm:max-h-[90vh] overflow-y-auto"
+              className="flex flex-col overflow-hidden bg-white shadow-2xl rounded-t-2xl sm:rounded-2xl w-full sm:max-w-6xl h-[92vh] sm:h-[90vh]"
             >
               {/* Header del Modal */}
-              <div className="sticky top-0 bg-white border-b border-gray-200 px-3 sm:px-6 py-3 sm:py-4 flex justify-between items-start gap-2 rounded-t-2xl z-10">
-                <div className="min-w-0 flex-1">
-                  <h2 className="text-base sm:text-xl md:text-2xl font-bold text-gray-900 truncate">
-                    {bookingView === 'booking' ? 'Reservar Cancha' : 'Completar Pago'}
+              <div className="sticky top-0 z-10 flex items-start justify-between gap-2 px-3 py-3 text-white sm:px-6 sm:py-4 bg-primary-600 rounded-t-2xl">
+                <div className="flex-1 min-w-0">
+                  <h2 className="text-base font-bold truncate sm:text-xl md:text-2xl">
+                    {bookingView === 'booking' ? 'Reserva tu Cancha' : 'Completar Pago'}
                   </h2>
+                  {bookingView === 'booking' && (
+                    <p className="mt-0.5 text-xs sm:text-sm text-white/80">
+                      Encuentra y reserva tu cancha disponible
+                    </p>
+                  )}
                   {freeHoursToUse > 0 && bookingView === 'booking' && (
-                    <p className="text-xs sm:text-sm text-amber-600 font-medium flex items-center gap-1 mt-0.5">
+                    <p className="flex items-center gap-1 mt-0.5 text-xs font-medium sm:text-sm text-yellow-200">
                       <Gift className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
                       <span className="truncate">
                         Usando {freeHoursToUse} hora{freeHoursToUse > 1 ? 's' : ''} gratis
@@ -415,17 +420,22 @@ const ClientPanel = () => {
                     setBookingView('booking')
                     setFreeHoursToUse(0)
                   }}
-                  className="text-gray-400 hover:text-gray-600 transition-colors p-1.5 sm:p-2 hover:bg-gray-100 rounded-lg flex-shrink-0"
+                  className="flex-shrink-0 p-1.5 text-white transition-colors rounded-full sm:p-2 bg-white/15 hover:bg-white/25"
                 >
                   <X className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>
               </div>
 
               {/* Contenido del Modal */}
-              <div className="p-3 sm:p-6">
+              <div className="flex-1 overflow-y-auto">
                 {bookingView === 'booking' ? (
                   <BookingFlow
                     onPaymentStep={() => setBookingView('payment')}
+                    onClose={() => {
+                      setIsBookingModalOpen(false)
+                      setBookingView('booking')
+                      setFreeHoursToUse(0)
+                    }}
                     isAuthenticated={true}
                   />
                 ) : (

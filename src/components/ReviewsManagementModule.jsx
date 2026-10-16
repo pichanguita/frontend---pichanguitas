@@ -14,6 +14,7 @@ import useAuthStore from '../store/authStore'
 import { fetchUsers } from '../services/users/usersService'
 import StarRating from './common/StarRating'
 import Swal from 'sweetalert2'
+import SystemSelect from './common/SystemSelect'
 
 const ReviewsManagementModule = () => {
   // ✅ CORREGIDO: Usar reviewStore para reviews (después de refactorización)
@@ -104,7 +105,7 @@ const ReviewsManagementModule = () => {
     return scopedReviews
       .filter((review) => {
         // Filtro por cancha seleccionada.
-        // `selectedField` viene como string desde el <select>; `review.fieldId`
+        // `selectedField` viene como string desde el <SystemSelect>; `review.fieldId`
         // llega como number (FK integer transformado en reviewsService).
         // Sin la coerción a String la comparación siempre era distinta y el
         // filtro escondía TODAS las reseñas al elegir una cancha.
@@ -319,7 +320,7 @@ const ReviewsManagementModule = () => {
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Admin de Cancha
               </label>
-              <select
+              <SystemSelect
                 value={selectedAdmin}
                 onChange={(e) => {
                   setSelectedAdmin(e.target.value)
@@ -333,7 +334,7 @@ const ReviewsManagementModule = () => {
                     {admin.name || admin.fullName || admin.email}
                   </option>
                 ))}
-              </select>
+              </SystemSelect>
             </div>
           )}
 
@@ -342,7 +343,7 @@ const ReviewsManagementModule = () => {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Filtrar por Cancha
             </label>
-            <select
+            <SystemSelect
               value={selectedField}
               onChange={(e) => setSelectedField(e.target.value)}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
@@ -353,7 +354,7 @@ const ReviewsManagementModule = () => {
                   {field.name}
                 </option>
               ))}
-            </select>
+            </SystemSelect>
           </div>
 
           {/* Filtro por visibilidad */}
@@ -361,7 +362,7 @@ const ReviewsManagementModule = () => {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Estado de Visibilidad
             </label>
-            <select
+            <SystemSelect
               value={filterVisibility}
               onChange={(e) => setFilterVisibility(e.target.value)}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
@@ -369,7 +370,7 @@ const ReviewsManagementModule = () => {
               <option value="all">Todas</option>
               <option value="visible">Visibles</option>
               <option value="hidden">Ocultas</option>
-            </select>
+            </SystemSelect>
           </div>
         </div>
       </div>

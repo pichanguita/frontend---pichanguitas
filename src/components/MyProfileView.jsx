@@ -43,6 +43,10 @@ const MyProfileView = () => {
       newErrors.email = 'El correo electrónico no es válido'
     }
 
+    if (!/^\d{9}$/.test(profileData.phone.trim())) {
+      newErrors.phone = 'El teléfono debe tener 9 dígitos'
+    }
+
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors)
       return
@@ -52,6 +56,7 @@ const MyProfileView = () => {
       await updateUserProfile({
         name: profileData.name.trim(),
         email: profileData.email || null,
+        phone: profileData.phone.trim(),
       })
 
       Swal.fire({
@@ -206,18 +211,28 @@ const MyProfileView = () => {
               )}
             </div>
 
-            {/* Teléfono (solo lectura) */}
             <div>
               <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">
                 Teléfono
               </label>
               <input
                 type="tel"
+                inputMode="numeric"
                 value={profileData.phone}
-                disabled
-                className="w-full px-3 py-2 sm:px-4 sm:py-3 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed text-sm sm:text-base"
+                onChange={(e) =>
+                  setProfileData({ ...profileData, phone: e.target.value.replace(/\D/g, '').slice(0, 9) })
+                }
+                className={`w-full px-3 py-2 sm:px-4 sm:py-3 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm sm:text-base ${
+                  errors.phone ? 'border-red-500' : 'border-gray-300'
+                }`}
+                placeholder="999888777"
               />
-              <p className="text-xs text-gray-500 mt-1">El teléfono no se puede modificar</p>
+              {errors.phone && (
+                <p className="text-red-500 text-xs sm:text-sm mt-1 flex items-center gap-1">
+                  <AlertCircle className="w-3 h-3 sm:w-4 sm:h-4" />
+                  {errors.phone}
+                </p>
+              )}
             </div>
 
             {/* Botones */}

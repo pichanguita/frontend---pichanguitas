@@ -7,6 +7,7 @@ import AdminRegistration from './components/AdminRegistration'
 import ClientPanel from './components/ClientPanel'
 import MyReservations from './components/MyReservations'
 import ResetPasswordPage from './pages/ResetPasswordPage'
+import ReserveByQrPage from './pages/ReserveByQrPage'
 import ToastNotification from './components/ToastNotification'
 import BadgeUnlockedNotification from './components/BadgeUnlockedNotification'
 import { APP_CONFIG } from '@/config/app.config'
@@ -23,14 +24,23 @@ function App() {
   // expulsa al login en el instante exacto en que vence el JWT.
   useSessionWatcher()
 
-  // Limpiar localStorage una sola vez al cargar
+  // Migrar localStorage solo cuando la versión guardada es distinta y válida.
+  // No recargar en la primera visita: no hay nada que migrar y un reload
+  // con versión undefined entra en bucle (la página nunca se queda quieta).
   useEffect(() => {
-    const currentVersion = localStorage.getItem('app-version')
+    const storageVersion = APP_CONFIG.STORAGE_VERSION
+    if (!storageVersion) return
 
-    if (currentVersion !== APP_CONFIG.STORAGE_VERSION) {
-      console.log('🔄 Limpiando localStorage y actualizando versión...')
-      localStorage.clear()
-      localStorage.setItem('app-version', APP_CONFIG.STORAGE_VERSION)
+    const currentVersion = localStorage.getItem('app-version')
+    if (currentVersion === storageVersion) return
+
+    const hadStoredVersion =
+      currentVersion != null && currentVersion !== 'undefined' && currentVersion !== 'null'
+
+    localStorage.clear()
+    localStorage.setItem('app-version', storageVersion)
+
+    if (hadStoredVersion) {
       window.location.reload()
     }
   }, [])
@@ -46,6 +56,8 @@ function App() {
         <Route path="/admin/register" element={<AdminRegistration />} />
         <Route path="/cliente" element={<ClientPanel />} />
         <Route path="/mis-reservas" element={<MyReservations />} />
+        <Route path="/reservar/:ownerSlug/:fieldSlug" element={<ReserveByQrPage />} />
+        <Route path="/reservar/:fieldId" element={<ReserveByQrPage />} />
         <Route path="/forgot-password" element={<ResetPasswordPage />} />
         <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

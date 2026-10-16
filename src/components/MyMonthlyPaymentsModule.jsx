@@ -21,6 +21,7 @@ import useAuthStore from '../store/authStore'
 import { API_CONFIG } from '../config/api.config'
 import { resolveMediaUrl } from '../utils/mediaUrl'
 import { usePaymentReport } from '../hooks/usePaymentReport.jsx'
+import SystemSelect from './common/SystemSelect'
 
 const MyMonthlyPaymentsModule = () => {
   const { user, token } = useAuthStore()
@@ -412,7 +413,7 @@ const MyMonthlyPaymentsModule = () => {
             <span className="text-sm font-medium text-gray-700">Filtros:</span>
           </div>
 
-          <select
+          <SystemSelect
             value={selectedYear}
             onChange={(e) => setSelectedYear(parseInt(e.target.value))}
             className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -422,9 +423,9 @@ const MyMonthlyPaymentsModule = () => {
                 {year}
               </option>
             ))}
-          </select>
+          </SystemSelect>
 
-          <select
+          <SystemSelect
             value={selectedField}
             onChange={(e) => setSelectedField(e.target.value)}
             className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -435,9 +436,9 @@ const MyMonthlyPaymentsModule = () => {
                 {field.name}
               </option>
             ))}
-          </select>
+          </SystemSelect>
 
-          <select
+          <SystemSelect
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
             className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -447,7 +448,7 @@ const MyMonthlyPaymentsModule = () => {
             <option value="reported">Reportado</option>
             <option value="paid">Pagado</option>
             <option value="overdue">Vencido</option>
-          </select>
+          </SystemSelect>
         </div>
       </div>
 
@@ -684,7 +685,7 @@ const MyMonthlyPaymentsModule = () => {
                     </label>
                     {platformPaymentMethods.length > 0 ? (
                       <>
-                        <select
+                        <SystemSelect
                           value={reportForm.payment_method}
                           onChange={(e) => updateReportForm('payment_method', e.target.value)}
                           className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -695,7 +696,7 @@ const MyMonthlyPaymentsModule = () => {
                               {method.name}
                             </option>
                           ))}
-                        </select>
+                        </SystemSelect>
                         {/* Mostrar datos del método seleccionado */}
                         {reportForm.payment_method &&
                           (() => {

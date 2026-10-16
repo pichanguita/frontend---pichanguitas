@@ -1,4 +1,5 @@
 import React from 'react'
+import Icon3D from '../common/Icon3D'
 import { Upload, X, AlertCircle } from 'lucide-react'
 import {
   validateFileSize,
@@ -46,7 +47,8 @@ const FileUploader = ({ formData, errors, onAddFile, onRemoveFile }) => {
 
   return (
     <div className="space-y-4">
-      <h3 className="text-lg font-semibold text-secondary-900">
+      <h3 className="flex items-center gap-2 text-base font-bold sm:text-lg text-secondary-900">
+        <Icon3D name="page_facing_up" size={24} />
         Documentos de Acreditación{' '}
         <span className="text-sm font-normal text-secondary-500">(Opcional)</span>
       </h3>
@@ -59,7 +61,7 @@ const FileUploader = ({ formData, errors, onAddFile, onRemoveFile }) => {
         {/* Carga de documentos */}
         <div className="space-y-3">
           <label className="block">
-            <span className="block mb-2 text-sm font-medium text-secondary-700">
+            <span className="pg-label">
               Documentos (PDF, Word, etc.){' '}
               <span className="text-xs text-secondary-500">- Opcional</span>
             </span>
@@ -118,7 +120,7 @@ const FileUploader = ({ formData, errors, onAddFile, onRemoveFile }) => {
         {/* Carga de fotos */}
         <div className="space-y-3">
           <label className="block">
-            <span className="block mb-2 text-sm font-medium text-secondary-700">
+            <span className="pg-label">
               Fotos (JPG, PNG, etc.) <span className="text-xs text-secondary-500">- Opcional</span>
             </span>
             <div className="relative">

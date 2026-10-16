@@ -37,30 +37,33 @@ const FeaturedReviews = () => {
   if (isLoading || reviews.length === 0) return null
 
   return (
-    <div className="mt-12 sm:mt-16">
-      <div className="text-center mb-8">
-        <h3 className="text-2xl sm:text-3xl font-bold text-secondary-900 mb-2">
-          Lo que dicen <span className="text-gradient">nuestros jugadores</span>
-        </h3>
-        <p className="text-base text-secondary-600 max-w-2xl mx-auto px-4">
-          Reseñas reales de clientes que ya reservaron sus canchas
-        </p>
-      </div>
+    <section className="py-16 bg-white sm:py-24">
+      <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="mb-10 text-center sm:mb-14">
+          <span className="pg-eyebrow">Opiniones reales</span>
+          <h3 className="mt-3 mb-3 text-4xl pg-title sm:text-5xl">
+            Lo que dicen <span className="text-primary-600">nuestros jugadores</span>
+          </h3>
+          <p className="max-w-2xl px-4 mx-auto text-base text-secondary-500">
+            Reseñas reales de clientes que ya reservaron sus canchas
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {reviews.map((review, index) => (
-          <motion.div
-            key={review.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.05 }}
-          >
-            <ReviewItem review={review} showFieldName />
-          </motion.div>
-        ))}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+          {reviews.map((review, index) => (
+            <motion.div
+              key={review.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.05 }}
+            >
+              <ReviewItem review={review} showFieldName variant="featured" />
+            </motion.div>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   )
 }
 

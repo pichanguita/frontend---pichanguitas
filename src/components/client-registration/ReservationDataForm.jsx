@@ -9,6 +9,7 @@ import {
 import { isFieldUnderMaintenanceOnDate } from '../../utils/fieldMaintenance'
 import { getToday } from '../../utils/dateFormatters'
 import { CASH_PAYMENT_LABEL } from '../../constants/paymentStatus'
+import SystemSelect from '../common/SystemSelect'
 
 const ReservationDataForm = ({
   formData,
@@ -101,7 +102,7 @@ const ReservationDataForm = ({
       <div className="space-y-3 sm:space-y-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Cancha *</label>
-          <select
+          <SystemSelect
             name="fieldId"
             value={formData.fieldId}
             onChange={onChange}
@@ -116,7 +117,7 @@ const ReservationDataForm = ({
                 {field.name} - S/ {field.pricePerHour}/hora
               </option>
             ))}
-          </select>
+          </SystemSelect>
           {errors.fieldId && (
             <p className="text-red-500 text-sm mt-1 flex items-center">
               <AlertCircle className="w-4 h-4 mr-1" />
@@ -210,7 +211,7 @@ const ReservationDataForm = ({
             <label className="block text-sm font-medium text-gray-700 mb-2">Hora de Inicio *</label>
             <div className="relative">
               <Clock className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" />
-              <select
+              <SystemSelect
                 name="startTime"
                 value={formData.startTime}
                 onChange={onChange}
@@ -233,7 +234,7 @@ const ReservationDataForm = ({
                     {disabled ? ` (${reason})` : ''}
                   </option>
                 ))}
-              </select>
+              </SystemSelect>
             </div>
             {errors.startTime && (
               <p className="text-red-500 text-sm mt-1 flex items-center">
@@ -245,7 +246,7 @@ const ReservationDataForm = ({
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Hora de Fin *</label>
-            <select
+            <SystemSelect
               name="endTime"
               value={formData.endTime}
               onChange={onChange}
@@ -268,7 +269,7 @@ const ReservationDataForm = ({
                   {disabled ? ` (${reason})` : ''}
                 </option>
               ))}
-            </select>
+            </SystemSelect>
             {errors.endTime && (
               <p className="text-red-500 text-sm mt-1 flex items-center">
                 <AlertCircle className="w-4 h-4 mr-1" />
@@ -303,7 +304,7 @@ const ReservationDataForm = ({
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Estado del Pago</label>
-          <select
+          <SystemSelect
             name="paymentStatus"
             value={formData.paymentStatus}
             onChange={onChange}
@@ -313,13 +314,13 @@ const ReservationDataForm = ({
             <option value="pending">Pendiente</option>
             <option value="paid">Pagado</option>
             <option value="advance">Adelanto</option>
-          </select>
+          </SystemSelect>
         </div>
 
         {(formData.paymentStatus === 'paid' || formData.paymentStatus === 'advance') && (
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Método de Pago *</label>
-            <select
+            <SystemSelect
               name="paymentMethod"
               value={formData.paymentMethod}
               onChange={onChange}
@@ -334,7 +335,7 @@ const ReservationDataForm = ({
               <option value="plin">Plin</option>
               <option value="transfer">Transferencia</option>
               <option value="card">Tarjeta</option>
-            </select>
+            </SystemSelect>
             {errors.paymentMethod && (
               <p className="text-red-500 text-sm mt-1 flex items-center">
                 <AlertCircle className="w-4 h-4 mr-1" />
@@ -350,13 +351,11 @@ const ReservationDataForm = ({
               Monto del Adelanto (S/)
             </label>
             <input
-              type="number"
+              type="text"
+              inputMode="decimal"
               name="advanceAmount"
               value={formData.advanceAmount}
               onChange={onChange}
-              min="1"
-              max={formData.totalAmount - 1}
-              step="0.01"
               className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
                 errors.advanceAmount ? 'border-red-300' : 'border-gray-300'
               }`}

@@ -11,7 +11,7 @@ const AlertCard = ({ alert, onMarkAsRead, onDelete, onEdit }) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
-      className={`border-l-4 p-4 rounded-r-lg shadow-sm mb-3 ${getPriorityColor(alert.priority)} ${
+      className={`border-l-4 p-4 rounded-r-lg shadow-sm mb-3 ${getPriorityColor(alert.priority, alert.type)} ${
         alert.status === ALERT_STATUS.UNREAD ? 'ring-2 ring-blue-200' : ''
       }`}
     >

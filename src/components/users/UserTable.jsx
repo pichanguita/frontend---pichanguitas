@@ -31,6 +31,7 @@ import {
   generateSimplePassword,
 } from '../../utils/userManagementHelpers'
 import { getToken } from '../../config/api.config'
+import SystemSelect from '../common/SystemSelect'
 
 /**
  * Componente de tabla de usuarios con funcionalidad expandible
@@ -604,7 +605,7 @@ const UserTable = ({
                                 Historial de Actividad - {user.name}
                               </h4>
                               <div className="flex items-center space-x-2">
-                                <select
+                                <SystemSelect
                                   value={activityTab}
                                   onChange={(e) => setActivityTab(e.target.value)}
                                   className="text-sm px-3 py-1 border border-secondary-200 rounded-lg"
@@ -613,7 +614,7 @@ const UserTable = ({
                                   <option value="login">Solo accesos</option>
                                   <option value="field">Solo canchas</option>
                                   <option value="reservation">Solo reservas</option>
-                                </select>
+                                </SystemSelect>
                                 <button
                                   onClick={() => handleExportActivity(user)}
                                   className="text-sm px-3 py-1 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors flex items-center"

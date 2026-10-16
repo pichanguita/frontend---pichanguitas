@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { Settings, AlertCircle, Loader } from 'lucide-react'
 import { fetchDepartments } from '../../services/locations/locationsService'
 import { getToken } from '../../config/api.config'
+import SystemSelect from '../common/SystemSelect'
 
 const BasicInfoSection = ({
   formData,
@@ -86,7 +87,7 @@ const BasicInfoSection = ({
               <span className="ml-2 text-sm text-secondary-600">Cargando...</span>
             </div>
           ) : (
-            <select
+            <SystemSelect
               name="departamento"
               value={formData.departamento}
               onChange={handleInputChange}
@@ -105,7 +106,7 @@ const BasicInfoSection = ({
                   {dept.name}
                 </option>
               ))}
-            </select>
+            </SystemSelect>
           )}
           {errors.departamento && (
             <p className="text-xs text-red-600 mt-1 flex items-center">
@@ -126,7 +127,7 @@ const BasicInfoSection = ({
           <label className="block text-sm font-medium text-secondary-700 mb-1">
             Provincia <span className="text-red-500">*</span>
           </label>
-          <select
+          <SystemSelect
             name="provincia"
             value={formData.provincia}
             onChange={handleInputChange}
@@ -149,7 +150,7 @@ const BasicInfoSection = ({
                 {prov.name}
               </option>
             ))}
-          </select>
+          </SystemSelect>
           {errors.provincia && (
             <p className="text-xs text-red-600 mt-1 flex items-center">
               <AlertCircle className="w-3 h-3 mr-1" />
@@ -169,7 +170,7 @@ const BasicInfoSection = ({
           <label className="block text-sm font-medium text-secondary-700 mb-1">
             Distrito <span className="text-red-500">*</span>
           </label>
-          <select
+          <SystemSelect
             name="distrito"
             value={formData.distrito}
             onChange={handleInputChange}
@@ -192,7 +193,7 @@ const BasicInfoSection = ({
                 {dist.name}
               </option>
             ))}
-          </select>
+          </SystemSelect>
           {errors.distrito && (
             <p className="text-xs text-red-600 mt-1 flex items-center">
               <AlertCircle className="w-3 h-3 mr-1" />

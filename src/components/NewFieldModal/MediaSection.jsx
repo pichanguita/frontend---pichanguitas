@@ -1,6 +1,7 @@
 import React from 'react'
 import { Camera, X, Upload } from 'lucide-react'
 import { IMAGE_CATEGORIES } from './utils/fieldConstants'
+import SystemSelect from '../common/SystemSelect'
 
 /**
  * Sección de medios (imágenes y videos)
@@ -74,7 +75,7 @@ const MediaSection = ({
                 </button>
 
                 {/* Selector de categoría */}
-                <select
+                <SystemSelect
                   value={image.category}
                   onChange={(e) => onUpdateImageCategory(image.id, e.target.value)}
                   className="absolute bottom-2 left-2 right-2 text-xs p-1 bg-white bg-opacity-90 rounded border border-secondary-300"
@@ -85,7 +86,7 @@ const MediaSection = ({
                       {cat.label}
                     </option>
                   ))}
-                </select>
+                </SystemSelect>
               </div>
             ))}
           </div>

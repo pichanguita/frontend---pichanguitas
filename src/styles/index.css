@@ -62,6 +62,7 @@
 
 body {
   font-family:
+    'DM Sans',
     'Inter',
     system-ui,
     -apple-system,
@@ -102,6 +103,7 @@ html {
 /* Leaflet Custom Styles */
 .leaflet-container {
   font-family:
+    'DM Sans',
     'Inter',
     system-ui,
     -apple-system,
@@ -231,4 +233,88 @@ html {
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none; /* Chrome, Safari and Opera */
+}
+
+/* ==========================================================================
+   Pichanguitas UI kit — clases visuales compartidas (solo estilos)
+   ========================================================================== */
+@layer components {
+  /* Íconos 3D (Fluent 3D) con sombra suave para dar volumen */
+  .icon-3d {
+    display: inline-block;
+    flex-shrink: 0;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.14));
+  }
+
+  /* Etiqueta tipo "eyebrow" sobre los títulos de sección */
+  .pg-eyebrow {
+    @apply inline-block text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-primary-600;
+  }
+
+  /* Títulos de sección con tipografía display */
+  .pg-title {
+    @apply font-sans font-black text-secondary-900 leading-[1.05] tracking-tight;
+  }
+
+  /* Labels de formulario: mayúsculas, compactas */
+  .pg-label {
+    @apply flex items-center gap-1 mb-2 text-xs font-semibold uppercase tracking-wider text-secondary-600;
+  }
+
+  /* Inputs: fondo gris suave, borde fino y foco verde */
+  .pg-input {
+    @apply block w-full px-4 py-3 text-sm sm:text-base text-secondary-900 bg-secondary-50 border border-secondary-200 rounded-xl
+      placeholder:text-secondary-400 transition-all duration-200
+      hover:border-secondary-300
+      focus:outline-none focus:bg-white focus:border-primary-500 focus:ring-4 focus:ring-primary-500/15
+      disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .pg-input.pg-input-error,
+  .pg-input.border-red-500 {
+    border-color: #f87171;
+    background-color: rgba(254, 242, 242, 0.7);
+  }
+  .pg-input.pg-input-error:focus,
+  .pg-input.border-red-500:focus {
+    border-color: #ef4444;
+    --tw-ring-color: rgba(239, 68, 68, 0.15);
+  }
+
+  /* Tarjeta blanca estándar */
+  .pg-card {
+    @apply bg-white border border-secondary-100 rounded-2xl;
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.04),
+      0 8px 24px -6px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Encabezado de subsección dentro de formularios (icono + título + línea) */
+  .pg-section-head {
+    @apply flex items-center gap-3 mb-5 text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-secondary-600;
+  }
+  .pg-section-head::after {
+    content: '';
+    @apply flex-1 h-px bg-secondary-200;
+  }
+}
+
+.uppercase-none {
+  text-transform: none;
+}
+
+/* Pequeña animación para el indicador "Descubre más" */
+@keyframes pgFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+.animate-pg-float {
+  animation: pgFloat 1.8s ease-in-out infinite;
 }

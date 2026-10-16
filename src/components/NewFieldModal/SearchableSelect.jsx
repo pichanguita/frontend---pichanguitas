@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { ChevronDown, Search, AlertCircle, Check } from 'lucide-react'
 
 /**
@@ -20,7 +21,9 @@ const SearchableSelect = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
+  const [menuStyle, setMenuStyle] = useState(null)
   const containerRef = useRef(null)
+  const menuRef = useRef(null)
   const inputRef = useRef(null)
 
   // Normalizar opciones a formato {value, label}
@@ -46,7 +49,9 @@ const SearchableSelect = ({
   // Cerrar dropdown al hacer click fuera
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (containerRef.current && !containerRef.current.contains(event.target)) {
+      const insideTrigger = containerRef.current?.contains(event.target)
+      const insideMenu = menuRef.current?.contains(event.target)
+      if (!insideTrigger && !insideMenu) {
         setIsOpen(false)
         setSearchTerm('')
       }
@@ -83,12 +88,24 @@ const SearchableSelect = ({
     setSearchTerm('')
   }
 
+  const placeMenu = () => {
+    const node = containerRef.current
+    if (!node) return
+    const rect = node.getBoundingClientRect()
+    setMenuStyle({
+      position: 'fixed',
+      left: rect.left,
+      width: rect.width,
+      top: rect.bottom + 6,
+      zIndex: 10000,
+    })
+  }
+
   const handleToggle = () => {
     if (!disabled) {
+      if (!isOpen) placeMenu()
       setIsOpen(!isOpen)
-      if (!isOpen) {
-        setSearchTerm('')
-      }
+      if (!isOpen) setSearchTerm('')
     }
   }
 
@@ -104,21 +121,23 @@ const SearchableSelect = ({
         type="button"
         onClick={handleToggle}
         disabled={disabled}
-        className={`w-full px-4 py-3 border-2 rounded-xl text-left flex items-center justify-between transition-colors duration-200 ${
-          error ? 'border-red-300' : isOpen ? 'border-primary-500' : 'border-secondary-200'
-        } ${disabled ? 'bg-secondary-100 cursor-not-allowed text-secondary-500' : 'bg-white hover:border-secondary-300'} ${customClassName}`}
+        className={`flex items-center justify-between w-full gap-3 px-4 text-sm font-semibold text-left border shadow-sm min-h-12 rounded-xl ${
+          error ? 'border-red-400' : isOpen ? 'border-primary-500' : 'border-secondary-200'
+        } ${disabled ? 'bg-secondary-100 cursor-not-allowed text-secondary-400 shadow-none' : 'bg-white hover:border-primary-400'} ${customClassName}`}
       >
         <span className={selectedLabel ? 'text-secondary-900' : 'text-secondary-400'}>
           {selectedLabel || placeholder}
         </span>
         <ChevronDown
-          className={`w-5 h-5 text-secondary-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+          className={`flex-shrink-0 w-4 h-4 text-primary-600 transition-transform ${isOpen ? 'rotate-180' : ''}`}
         />
       </button>
 
       {/* Dropdown */}
-      {isOpen && (
-        <div className="absolute z-50 w-full mt-1 bg-white border-2 border-secondary-200 rounded-xl shadow-lg overflow-hidden">
+      {isOpen &&
+        menuStyle &&
+        createPortal(
+        <div ref={menuRef} style={menuStyle} className="overflow-hidden bg-white border shadow-lift rounded-xl border-secondary-100">
           {/* Campo de busqueda */}
           {normalizedOptions.length > 5 && (
             <div className="p-2 border-b border-secondary-100">
@@ -137,31 +156,35 @@ const SearchableSelect = ({
           )}
 
           {/* Lista de opciones */}
-          <ul className="max-h-48 overflow-y-auto">
+          <ul className="p-1.5 m-0 overflow-y-auto list-none max-h-60">
             {filteredOptions.length === 0 ? (
-              <li className="px-4 py-3 text-secondary-500 text-sm text-center">
+              <li className="px-3 py-2.5 text-sm text-center list-none text-secondary-400">
                 No se encontraron resultados
               </li>
             ) : (
-              filteredOptions.map((option) => (
-                <li
-                  key={option.value}
-                  onClick={() => handleSelect(option.value)}
-                  className={`px-4 py-2.5 cursor-pointer flex items-center justify-between transition-colors duration-150 ${
-                    String(option.value) === String(value)
-                      ? 'bg-primary-50 text-primary-700'
-                      : 'hover:bg-secondary-50 text-secondary-700'
-                  }`}
-                >
-                  <span>{option.label}</span>
-                  {String(option.value) === String(value) && (
-                    <Check className="w-4 h-4 text-primary-600" />
-                  )}
-                </li>
-              ))
+              filteredOptions.map((option) => {
+                const isSelected = String(option.value) === String(value)
+                return (
+                  <li key={option.value} className="list-none">
+                    <button
+                      type="button"
+                      onClick={() => handleSelect(option.value)}
+                      className={`flex items-center justify-between w-full px-3 py-2.5 text-sm text-left rounded-lg ${
+                        isSelected
+                          ? 'font-bold text-white bg-primary-600'
+                          : 'font-medium text-secondary-800 hover:bg-primary-50 hover:text-primary-700'
+                      }`}
+                    >
+                      <span>{option.label}</span>
+                      {isSelected && <Check className="w-4 h-4" />}
+                    </button>
+                  </li>
+                )
+              })
             )}
           </ul>
-        </div>
+        </div>,
+        document.body
       )}
 
       {error && (

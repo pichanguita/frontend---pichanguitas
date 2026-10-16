@@ -19,6 +19,42 @@ const isRailway =
   (window.location.hostname.includes('railway.app') ||
     window.location.hostname.includes('up.railway.app'))
 
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1'])
+
+const trimOrigin = (value) => String(value || '').trim().replace(/\/+$/, '')
+
+/**
+ * Origen público para enlaces que se comparten (QR de cancha, copiar link).
+ * No hay localhost fijo: en pruebas usa la URL con la que está abierto el sitio
+ * y en producción usa VITE_PUBLIC_SITE_URL si existe, o si no esa misma URL.
+ */
+export const resolvePublicSiteOrigin = ({
+  configuredUrl = '',
+  browserOrigin = '',
+  hostname = '',
+  mode = 'production',
+} = {}) => {
+  const configured = trimOrigin(configuredUrl)
+  const onLocalHost = LOCAL_HOSTS.has(hostname)
+  const isTest = onLocalHost || mode === 'development'
+  if (isTest) return browserOrigin || configured
+  return configured || browserOrigin
+}
+
+export const getSiteEnvironment = () => {
+  const hostname = typeof window !== 'undefined' ? window.location.hostname : ''
+  const onLocalHost = LOCAL_HOSTS.has(hostname)
+  return onLocalHost || isDevelopment ? 'pruebas' : 'produccion'
+}
+
+export const getPublicSiteOrigin = () =>
+  resolvePublicSiteOrigin({
+    configuredUrl: import.meta.env.VITE_PUBLIC_SITE_URL,
+    browserOrigin: typeof window !== 'undefined' ? window.location.origin : '',
+    hostname: typeof window !== 'undefined' ? window.location.hostname : '',
+    mode: import.meta.env.MODE,
+  })
+
 /**
  * Obtener la URL base del API
  *

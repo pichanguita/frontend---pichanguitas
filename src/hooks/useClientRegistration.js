@@ -3,6 +3,7 @@ import Swal from 'sweetalert2'
 import useAuthStore from '../store/authStore'
 import useBookingStore from '../store/bookingStore'
 import useCustomerStore from '../store/customerStore'
+import useFieldStore from '../store/modules/fieldStore'
 import usePricingStore from '../store/modules/pricingStore'
 import {
   INITIAL_FORM_DATA,
@@ -22,6 +23,7 @@ import { toISODateString } from '../utils/dateFormatters'
 export const useClientRegistration = (selectedDate, isOpen, onSave, onClose) => {
   const { user } = useAuthStore()
   const { getVisibleFields } = useBookingStore()
+  const fields = useFieldStore((state) => state.fields)
   const { customers, loadCustomers } = useCustomerStore()
 
   const [formData, setFormData] = useState(INITIAL_FORM_DATA)
@@ -34,40 +36,22 @@ export const useClientRegistration = (selectedDate, isOpen, onSave, onClose) => 
   const visibleFields = useMemo(() => {
     try {
       const allFields = getVisibleFields()
-      if (!Array.isArray(allFields)) {
-        console.warn('⚠️ allFields no es un array:', allFields)
-        return []
-      }
+      if (!Array.isArray(allFields)) return []
 
-      // Super admin o admin general: ve todas las canchas
-      if (
-        user?.role === 'super_admin' ||
-        (user?.role === 'admin' && user?.adminType === 'general')
-      ) {
-        return allFields
-      }
+      const sameId = (left, right) =>
+        left != null && right != null && String(left) === String(right)
 
-      // Admin de cancha: filtrar por adminId (canchas creadas/asignadas al admin actual)
-      // o por managedFields (sistema legacy, poblado en login)
-      const isFieldAdmin =
-        user?.role === 'admin' &&
-        (['field', 'field_owner', 'field_admin'].includes(user?.adminType) ||
-          user?.id_rol === 2)
+      // Solo el super admin ve todas las canchas del sistema.
+      if (user?.role === 'super_admin' || user?.id_rol === 1) return allFields
 
-      if (isFieldAdmin) {
-        const managedFieldIds = user?.managedFields || []
-        return allFields.filter(
-          (field) => field.adminId === user.id || managedFieldIds.includes(field.id)
-        )
-      }
-
-      return []
+      return allFields.filter((field) =>
+        sameId(field.adminId ?? field.admin_id ?? field.createdBy, user?.id)
+      )
     } catch (error) {
       console.error('❌ Error obteniendo canchas visibles:', error)
       return []
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, user?.id, user?.role, user?.adminType, user?.id_rol, user?.managedFields])
+  }, [fields, isOpen, user?.id, user?.role, user?.id_rol, getVisibleFields])
 
   // ✅ Cancha actualmente seleccionada (con normalización de tipo: el <select>
   // devuelve string, mientras `field.id` viene como número del backend).
@@ -137,28 +121,21 @@ export const useClientRegistration = (selectedDate, isOpen, onSave, onClose) => 
             ? Math.min(fieldAdvancePerHour * duration, pricing.finalPrice)
             : 0
 
-          // Calcular montos según estado de pago
-          let advanceAmount = 0
-          let remainingAmount = pricing.finalPrice
-
-          if (formData.paymentStatus === 'advance') {
-            // Si el admin seleccionó "advance", usar el monto que ingresó
-            // pero si no ingresó nada, usar el calculado de la cancha
-            advanceAmount = parseFloat(formData.advanceAmount) || calculatedAdvanceFromField
-            remainingAmount = pricing.finalPrice - advanceAmount
-          } else if (formData.paymentStatus === 'pending' && fieldRequiresAdvance) {
-            // ✅ FIX: Si está pendiente pero la cancha requiere adelanto,
-            // guardar el adelanto calculado para que se envíe al backend
-            advanceAmount = calculatedAdvanceFromField
-            remainingAmount = pricing.finalPrice - advanceAmount
-          }
+          const typedAdvance = parseFloat(formData.advanceAmount)
+          const advanceForRemaining =
+            formData.paymentStatus === 'advance'
+              ? Number.isFinite(typedAdvance)
+                ? typedAdvance
+                : 0
+              : formData.paymentStatus === 'pending' && fieldRequiresAdvance
+                ? calculatedAdvanceFromField
+                : 0
 
           setFormData((prev) => ({
             ...prev,
             duration,
             totalAmount: pricing.finalPrice,
-            advanceAmount: advanceAmount,
-            remainingAmount: remainingAmount,
+            remainingAmount: Math.max(pricing.finalPrice - advanceForRemaining, 0),
             // Guardar info de descuentos para mostrar en UI si es necesario
             originalAmount: pricing.originalPrice,
             discountAmount: pricing.discount,
@@ -188,6 +165,17 @@ export const useClientRegistration = (selectedDate, isOpen, onSave, onClose) => 
         ...prev,
         [name]: '',
       }))
+    }
+
+    if (name === 'advanceAmount') {
+      const cleaned = String(value).replace(/[^\d.]/g, '')
+      const [whole, ...decimals] = cleaned.split('.')
+      const next = decimals.length ? `${whole}.${decimals.join('').slice(0, 2)}` : whole
+      setFormData((prev) => ({
+        ...prev,
+        advanceAmount: next,
+      }))
+      return
     }
 
     // ✅ Lógica inteligente de reseteo de horarios

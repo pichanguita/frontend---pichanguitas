@@ -52,6 +52,9 @@ export const validateCredentials = (formData) => {
 
   if (!formData.username.trim()) {
     errors.username = 'El nombre de usuario es requerido'
+  } else if (!/^[A-Za-z0-9]+$/.test(formData.username)) {
+    errors.username =
+      'El nombre de usuario solo puede contener letras y números, sin espacios ni caracteres especiales'
   } else if (formData.username.length < 4) {
     errors.username = 'El usuario debe tener al menos 4 caracteres'
   }

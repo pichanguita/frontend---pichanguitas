@@ -1,5 +1,6 @@
 import React from 'react'
 import { AlertCircle } from 'lucide-react'
+import SystemSelect from '../common/SystemSelect'
 
 /**
  * Componente reutilizable para selects en formularios
@@ -29,18 +30,16 @@ const FormSelect = ({
   placeholder = 'Selecciona...',
 }) => {
   return (
-    <div>
+    <div className={customClassName}>
       <label className="block text-sm font-medium text-secondary-700 mb-2">
         {label} {required && '*'}
         {hint && <span className="text-xs text-green-600 ml-2">{hint}</span>}
       </label>
-      <select
+      <SystemSelect
         name={name}
         value={value}
         onChange={onChange}
-        className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:border-primary-500 transition-colors duration-200 ${
-          error ? 'border-red-300' : 'border-secondary-200'
-        } ${customClassName}`}
+        error={Boolean(error)}
         disabled={disabled}
       >
         <option value="">{placeholder}</option>
@@ -69,7 +68,7 @@ const FormSelect = ({
             </option>
           )
         })}
-      </select>
+      </SystemSelect>
       {error && (
         <p className="mt-1 text-sm text-red-600 flex items-center">
           <AlertCircle className="w-4 h-4 mr-1" />

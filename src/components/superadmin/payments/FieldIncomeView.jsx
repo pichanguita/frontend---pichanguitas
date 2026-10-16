@@ -17,6 +17,7 @@ import {
   getReservationRevenue,
   getReservationPending,
 } from '../../../utils/reports/calculators/revenueCalculator'
+import SystemSelect from '../../common/SystemSelect'
 
 /**
  * Vista de Ingresos por Cancha
@@ -239,7 +240,7 @@ const FieldIncomeView = () => {
           {/* Filtro por Administrador */}
           <div className="flex items-center gap-2">
             <Users className="w-4 h-4 text-secondary-400" />
-            <select
+            <SystemSelect
               value={selectedAdmin}
               onChange={(e) => setSelectedAdmin(e.target.value)}
               className="border border-secondary-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent"
@@ -250,13 +251,13 @@ const FieldIncomeView = () => {
                   {admin.name}
                 </option>
               ))}
-            </select>
+            </SystemSelect>
           </div>
 
           {/* Filtro de fecha */}
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-secondary-400" />
-            <select
+            <SystemSelect
               value={selectedDateRange}
               onChange={(e) => setSelectedDateRange(e.target.value)}
               className="border border-secondary-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent"
@@ -265,7 +266,7 @@ const FieldIncomeView = () => {
               <option value="month">Este mes</option>
               <option value="year">Este año</option>
               <option value="all">Todo el tiempo</option>
-            </select>
+            </SystemSelect>
           </div>
         </div>
       </div>

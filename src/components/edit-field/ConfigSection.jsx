@@ -1,5 +1,6 @@
 import React from 'react'
 import { DollarSign, AlertCircle } from 'lucide-react'
+import SystemSelect from '../common/SystemSelect'
 
 const ConfigSection = ({ formData, errors, isLoading, handleInputChange }) => {
   return (
@@ -42,7 +43,7 @@ const ConfigSection = ({ formData, errors, isLoading, handleInputChange }) => {
         <label className="block text-sm font-medium text-secondary-700 mb-2">
           Estado de la Cancha
         </label>
-        <select
+        <SystemSelect
           name="status"
           value={formData.status}
           onChange={handleInputChange}
@@ -52,7 +53,7 @@ const ConfigSection = ({ formData, errors, isLoading, handleInputChange }) => {
           <option value="available">Disponible</option>
           <option value="maintenance">En Mantenimiento</option>
           <option value="inactive">Inactivo (No visible para clientes)</option>
-        </select>
+        </SystemSelect>
       </div>
 
       {/* Adelanto requerido */}

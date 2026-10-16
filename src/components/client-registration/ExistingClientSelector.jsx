@@ -1,4 +1,5 @@
 import React from 'react'
+import SystemSelect from '../common/SystemSelect'
 
 const ExistingClientSelector = ({ customers, selectedCustomerId, onSelectCustomer, isLoading }) => {
   // ✅ Verificar si customers es array o objeto
@@ -12,7 +13,7 @@ const ExistingClientSelector = ({ customers, selectedCustomerId, onSelectCustome
   return (
     <div>
       <label className="block text-sm font-medium text-gray-700 mb-2">Seleccionar Cliente *</label>
-      <select
+      <SystemSelect
         value={selectedCustomerId}
         onChange={(e) => onSelectCustomer(e.target.value)}
         className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
@@ -24,7 +25,7 @@ const ExistingClientSelector = ({ customers, selectedCustomerId, onSelectCustome
             {customer.name} - {customer.phoneNumber || customer.phone_number || ''}
           </option>
         ))}
-      </select>
+      </SystemSelect>
       {selectedCustomerId && selectedCustomer && (
         <div className="mt-2 p-3 bg-blue-50 border border-blue-200 rounded-lg">
           <p className="text-sm text-blue-900">

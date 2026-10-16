@@ -1,5 +1,5 @@
 import React from 'react'
-import { Phone, Lock } from 'lucide-react'
+import { Phone, Lock, UserCircle, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import InputField from './InputField'
 
@@ -13,7 +13,7 @@ const LoginForm = ({
   onSubmit,
 }) => {
   return (
-    <form onSubmit={onSubmit} className="space-y-3 sm:space-y-4">
+    <form onSubmit={onSubmit} className="space-y-5">
       <InputField
         label="Teléfono"
         type="tel"
@@ -28,6 +28,10 @@ const LoginForm = ({
         Icon={Phone}
         error={errors.phone}
         maxLength={9}
+        required
+        badge="Tu usuario"
+        badgeIcon={UserCircle}
+        badgeClassName="bg-blue-50 text-blue-700"
       />
 
       <InputField
@@ -40,10 +44,14 @@ const LoginForm = ({
         showPasswordToggle
         showPassword={showPassword}
         onTogglePassword={() => setShowPassword(!showPassword)}
+        required
       />
 
-      <div className="text-right">
-        <Link to="/forgot-password" className="text-xs sm:text-sm text-green-600 hover:text-green-700 font-medium">
+      <div className="-mt-1 text-right">
+        <Link
+          to="/forgot-password"
+          className="text-xs font-medium underline sm:text-sm text-primary-600 hover:text-primary-700 underline-offset-2"
+        >
           ¿Olvidaste tu contraseña?
         </Link>
       </div>
@@ -51,9 +59,15 @@ const LoginForm = ({
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 sm:py-3 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
+        className="flex items-center justify-center w-full gap-1.5 min-h-12 py-3.5 text-sm font-bold text-white transition-colors duration-200 rounded-full sm:text-base bg-primary-600 hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 disabled:bg-secondary-300 disabled:text-secondary-600 disabled:cursor-not-allowed"
       >
-        {isLoading ? 'Iniciando sesión...' : 'Iniciar Sesión'}
+        {isLoading ? (
+          'Iniciando sesión...'
+        ) : (
+          <>
+            Ingresar <ChevronRight className="w-4 h-4" />
+          </>
+        )}
       </button>
     </form>
   )

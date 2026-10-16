@@ -1,15 +1,11 @@
 import React, { useEffect } from 'react'
-import { MapPin, Phone, Mail } from 'lucide-react'
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaWhatsapp,
-  FaYoutube,
-  FaTiktok,
-} from 'react-icons/fa'
+import { MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { FaFacebookF, FaInstagram, FaWhatsapp, FaYoutube, FaTiktok } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
 import { HiLink } from 'react-icons/hi'
 import useConfigStore from '../store/configStore'
+import Icon3D from './common/Icon3D'
+import { isWhatsappSocial } from './WhatsAppFloat'
 
 // Map de iconos disponibles - íconos oficiales de redes sociales
 const iconMap = {
@@ -57,7 +53,7 @@ const Footer = ({ onOpenBooking }) => {
   const currentYear = new Date().getFullYear()
   const { getEnabledSocialMedia, getContactInfo, fetchContactInfo, fetchEnabledSocialMedia } =
     useConfigStore()
-  const socialMedia = getEnabledSocialMedia()
+  const socialMedia = getEnabledSocialMedia().filter((social) => !isWhatsappSocial(social))
   const contactInfo = getContactInfo()
 
   // Cargar información de contacto y redes sociales al montar
@@ -73,48 +69,42 @@ const Footer = ({ onOpenBooking }) => {
     return social.url
   }
 
+  const linkClass =
+    'block w-full py-1.5 text-left rounded-lg text-secondary-300 transition-colors duration-200 hover:text-primary-400 disabled:cursor-not-allowed'
+  const headingClass = 'text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-secondary-300'
+
   return (
-    <footer className="text-white" style={{ backgroundColor: '#1a3a3a' }}>
-      <div className="px-4 py-8 mx-auto max-w-7xl sm:px-6 sm:py-12 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="relative text-white bg-[#0b1220]">
+
+      <div className="px-4 pt-14 pb-8 mx-auto max-w-7xl sm:px-6 sm:pt-16 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
-          <div className="space-y-3 sm:space-y-4">
-            <div className="flex items-center space-x-2 sm:space-x-3">
-              <img
-                src="/LOGO.png"
-                alt="Pichanguita Logo"
-                className="object-contain w-12 h-12 sm:w-14 sm:h-14"
-              />
-              <div>
-                <h3 className="text-xl font-bold tracking-tight text-white uppercase sm:text-2xl">
+          <div className="space-y-5">
+            <div className="flex items-center gap-3">
+              <span className="flex items-center justify-center w-11 h-11 rounded-full bg-primary-600">
+                <Icon3D name="soccer_ball" size={30} />
+              </span>
+              <div className="leading-none">
+                <h3 className="text-xl font-extrabold tracking-tight text-white uppercase">
                   PICHANGUITAS
                 </h3>
-                <p
-                  className="text-xs tracking-wide uppercase sm:text-sm"
-                  style={{ color: '#ffd500' }}
-                >
+                <p className="mt-1 text-[11px] font-bold tracking-[0.18em] uppercase text-primary-400">
                   Reserva de Cancha
                 </p>
               </div>
             </div>
-            <p className="max-w-xs text-sm sm:text-base" style={{ color: '#9ca3af' }}>
+            <p className="max-w-xs text-sm leading-relaxed sm:text-base text-secondary-400">
               La forma más rápida y sencilla de reservar canchas deportivas en Apurímac. Sin
               complicaciones, solo diversión.
             </p>
           </div>
 
           {/* Quick Links */}
-          <div className="space-y-3 sm:space-y-4">
-            <h4 className="text-base font-semibold text-white sm:text-lg">Enlaces Rápidos</h4>
-            <ul className="space-y-2 text-sm sm:text-base">
+          <div className="space-y-5">
+            <h4 className={headingClass}>Enlaces Rápidos</h4>
+            <ul className="m-0 space-y-1 text-sm list-none sm:text-base">
               <li>
-                <a
-                  href="#inicio"
-                  className="transition-colors duration-200"
-                  style={{ color: '#9ca3af' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#ffd500')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = '#9ca3af')}
-                >
+                <a href="#inicio" className={linkClass}>
                   Inicio
                 </a>
               </li>
@@ -126,33 +116,18 @@ const Footer = ({ onOpenBooking }) => {
                   type="button"
                   onClick={onOpenBooking}
                   disabled={!onOpenBooking}
-                  className="text-left transition-colors duration-200 disabled:cursor-not-allowed"
-                  style={{ color: '#9ca3af' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#ffd500')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = '#9ca3af')}
+                  className={linkClass}
                 >
                   Reservar Cancha
                 </button>
               </li>
               <li>
-                <a
-                  href="#canchas"
-                  className="transition-colors duration-200"
-                  style={{ color: '#9ca3af' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#ffd500')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = '#9ca3af')}
-                >
+                <a href="#canchas" className={linkClass}>
                   Nuestras Canchas
                 </a>
               </li>
               <li>
-                <a
-                  href="#contacto"
-                  className="transition-colors duration-200"
-                  style={{ color: '#9ca3af' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#ffd500')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = '#9ca3af')}
-                >
+                <a href="#contacto" className={linkClass}>
                   Contacto
                 </a>
               </li>
@@ -160,36 +135,38 @@ const Footer = ({ onOpenBooking }) => {
           </div>
 
           {/* Contact Info */}
-          <div className="space-y-3 sm:space-y-4">
-            <h4 className="text-base font-semibold text-white sm:text-lg">Contacto</h4>
-            <ul className="space-y-3 text-sm sm:text-base">
+          <div className="space-y-5">
+            <h4 className={headingClass}>Contacto</h4>
+            <ul className="m-0 space-y-2 text-sm list-none sm:text-base">
               {contactInfo.phone && (
-                <li className="flex items-center space-x-3">
-                  <Phone className="flex-shrink-0 w-5 h-5" style={{ color: '#ffd500' }} />
-                  <span style={{ color: '#9ca3af' }}>{contactInfo.phone}</span>
+                <li className="flex items-center gap-3">
+                  <Phone className="flex-shrink-0 w-4 h-4 text-primary-400" />
+                  <span className="text-secondary-300">{contactInfo.phone}</span>
                 </li>
               )}
               {contactInfo.email && (
-                <li className="flex items-center space-x-3">
-                  <Mail className="flex-shrink-0 w-5 h-5" style={{ color: '#ffd500' }} />
-                  <span style={{ color: '#9ca3af' }}>{contactInfo.email}</span>
+                <li className="flex items-center gap-3">
+                  <Mail className="flex-shrink-0 w-4 h-4 text-primary-400" />
+                  <span className="break-all text-secondary-300">{contactInfo.email}</span>
                 </li>
               )}
-              <li className="flex items-start space-x-3">
-                <MapPin className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: '#ffd500' }} />
-                <div style={{ color: '#9ca3af' }}>
+              <li className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 flex-shrink-0 mt-1 text-primary-400" />
+                <div className="text-secondary-300">
                   <p>{contactInfo.location || 'Perú'}</p>
-                  {contactInfo.address && <p className="text-xs">{contactInfo.address}</p>}
+                  {contactInfo.address && (
+                    <p className="text-xs text-secondary-400">{contactInfo.address}</p>
+                  )}
                 </div>
               </li>
             </ul>
           </div>
 
           {/* Social Media & Hours */}
-          <div className="space-y-3 sm:space-y-4">
-            <h4 className="text-base font-semibold text-white sm:text-lg">Síguenos</h4>
+          <div className="space-y-5">
+            <h4 className={headingClass}>Síguenos</h4>
             {socialMedia.length > 0 ? (
-              <div className="flex flex-wrap gap-2 sm:gap-3">
+              <div className="flex flex-wrap gap-2.5">
                 {socialMedia.map((social) => {
                   const Icon = getIcon(social)
                   return (
@@ -198,10 +175,8 @@ const Footer = ({ onOpenBooking }) => {
                       href={getHref(social)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center w-10 h-10 transition-all duration-200 rounded-lg"
-                      style={{ backgroundColor: '#0a2424' }}
-                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = social.color)}
-                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#0a2424')}
+                      className="flex items-center justify-center text-white transition-all duration-200 shadow-lg w-11 h-11 rounded-xl hover:-translate-y-1 hover:brightness-110"
+                      style={{ backgroundColor: social.color || '#16a34a' }}
                       aria-label={social.name}
                       title={social.name}
                     >
@@ -211,31 +186,34 @@ const Footer = ({ onOpenBooking }) => {
                 })}
               </div>
             ) : (
-              <p className="text-sm" style={{ color: '#9ca3af' }}>
+              <p className="text-sm text-secondary-400">
                 Configura tus redes sociales desde el panel de administración
               </p>
             )}
 
-            <div className="mt-4 sm:mt-6">
-              <h5 className="mb-2 text-sm font-medium text-white sm:text-base">
-                Horarios de Atención
-              </h5>
-              <p className="text-xs sm:text-sm" style={{ color: '#9ca3af' }}>
-                {contactInfo.scheduleWeekdays || 'Lunes - Domingo'}
-                <br />
-                {contactInfo.scheduleHours || '5:00 PM - 12:00 AM'}
-              </p>
+            <div className="pt-2">
+              <h5 className={`${headingClass} mb-3`}>Horarios de Atención</h5>
+              <div className="flex items-start gap-3">
+                <Clock className="w-4 h-4 flex-shrink-0 mt-0.5 text-primary-400" />
+                <p className="text-sm leading-snug text-secondary-400">
+                  {contactInfo.scheduleWeekdays || 'Lunes - Domingo'}
+                  <br />
+                  <span className="font-bold text-white">
+                    {contactInfo.scheduleHours || '5:00 PM - 12:00 AM'}
+                  </span>
+                </p>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div
-          className="flex flex-col items-center justify-between pt-6 mt-8 border-t sm:pt-8 sm:mt-12 sm:flex-row"
-          style={{ borderColor: '#0a2424' }}
-        >
-          <p className="text-xs text-center sm:text-sm sm:text-left" style={{ color: '#6b7280' }}>
+        <div className="flex flex-col items-center justify-between gap-3 pt-8 mt-12 border-t sm:flex-row border-white/10">
+          <p className="text-xs text-center sm:text-sm sm:text-left text-secondary-500">
             © {currentYear} PICHANGUITA. Todos los derechos reservados.
+          </p>
+          <p className="text-xs sm:text-sm text-secondary-500">
+            Hecho con <span className="text-red-500">♥</span> para los deportistas de Apurímac
           </p>
           {/* Enlaces legales - descomentar cuando existan las páginas
           <div className="flex mt-3 space-x-4 sm:mt-0 sm:space-x-6">

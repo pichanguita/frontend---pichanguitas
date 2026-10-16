@@ -3,6 +3,20 @@ import { X, Bell, CheckCircle, AlertTriangle, Info, XCircle, Calendar } from 'lu
 import { motion, AnimatePresence } from 'framer-motion'
 import useAlertStore from '../store/alertStore'
 
+const GRAVE_TYPES = new Set([
+  'error',
+  'field_rejected',
+  'reservation_cancelled',
+  'cancellation',
+  'reservation_no_show',
+  'no_show',
+])
+
+const isGraveAlert = (alert) => GRAVE_TYPES.has(alert?.type)
+
+const TOAST_MS = 4500
+const GRAVE_TOAST_MS = 6000
+
 const ToastNotification = () => {
   const { alerts, markAsRead, markAsReadAPI } = useAlertStore()
   const [visibleToasts, setVisibleToasts] = useState([])
@@ -76,15 +90,11 @@ const ToastNotification = () => {
 
     // Crear nuevos timers solo para toasts que no tienen uno
     visibleToasts.forEach((alert) => {
-      if (
-        alert.priority !== 'high' &&
-        !dismissedIdsRef.current.has(alert.id) &&
-        !timersRef.current[alert.id]
-      ) {
-        timersRef.current[alert.id] = setTimeout(() => {
-          handleCloseNotification(alert.id)
-        }, 8000)
-      }
+      if (dismissedIdsRef.current.has(alert.id) || timersRef.current[alert.id]) return
+      const duration = isGraveAlert(alert) ? GRAVE_TOAST_MS : TOAST_MS
+      timersRef.current[alert.id] = setTimeout(() => {
+        handleCloseNotification(alert.id)
+      }, duration)
     })
 
     return () => {
@@ -113,60 +123,36 @@ const ToastNotification = () => {
     }
   }
 
-  const getColorClasses = (type, priority) => {
-    if (priority === 'high') {
+  const getColorClasses = (type) => {
+    if (GRAVE_TYPES.has(type)) {
       return {
         bg: 'bg-red-50 border-red-200',
         icon: 'text-red-600 bg-red-100',
         title: 'text-red-900',
         text: 'text-red-700',
         button: 'text-red-600 hover:bg-red-100',
+        bar: 'bg-red-500',
       }
     }
 
-    switch (type) {
-      case 'new_reservation':
-        return {
-          bg: 'bg-blue-50 border-blue-200',
-          icon: 'text-blue-600 bg-blue-100',
-          title: 'text-blue-900',
-          text: 'text-blue-700',
-          button: 'text-blue-600 hover:bg-blue-100',
-        }
-      case 'field_approved':
-      case 'success':
-        return {
-          bg: 'bg-green-50 border-green-200',
-          icon: 'text-green-600 bg-green-100',
-          title: 'text-green-900',
-          text: 'text-green-700',
-          button: 'text-green-600 hover:bg-green-100',
-        }
-      case 'field_rejected':
-      case 'error':
-        return {
-          bg: 'bg-red-50 border-red-200',
-          icon: 'text-red-600 bg-red-100',
-          title: 'text-red-900',
-          text: 'text-red-700',
-          button: 'text-red-600 hover:bg-red-100',
-        }
-      case 'warning':
-        return {
-          bg: 'bg-amber-50 border-amber-200',
-          icon: 'text-amber-600 bg-amber-100',
-          title: 'text-amber-900',
-          text: 'text-amber-700',
-          button: 'text-amber-600 hover:bg-amber-100',
-        }
-      default:
-        return {
-          bg: 'bg-gray-50 border-gray-200',
-          icon: 'text-gray-600 bg-gray-100',
-          title: 'text-gray-900',
-          text: 'text-gray-700',
-          button: 'text-gray-600 hover:bg-gray-100',
-        }
+    if (type === 'warning' || type === 'maintenance') {
+      return {
+        bg: 'bg-amber-50 border-amber-200',
+        icon: 'text-amber-700 bg-amber-100',
+        title: 'text-amber-900',
+        text: 'text-amber-800',
+        button: 'text-amber-700 hover:bg-amber-100',
+        bar: 'bg-amber-500',
+      }
+    }
+
+    return {
+      bg: 'bg-primary-50 border-primary-200',
+      icon: 'text-primary-700 bg-primary-100',
+      title: 'text-primary-900',
+      text: 'text-primary-800',
+      button: 'text-primary-700 hover:bg-primary-100',
+      bar: 'bg-primary-600',
     }
   }
 
@@ -220,7 +206,9 @@ const ToastNotification = () => {
       <AnimatePresence>
         {visibleToasts.map((alert) => {
           const Icon = getIcon(alert.type, alert.priority)
-          const colors = getColorClasses(alert.type, alert.priority)
+          const colors = getColorClasses(alert.type)
+          const grave = isGraveAlert(alert)
+          const dismissSeconds = (grave ? GRAVE_TOAST_MS : TOAST_MS) / 1000
 
           return (
             <motion.div
@@ -270,7 +258,7 @@ const ToastNotification = () => {
                     <span className={`text-xs ${colors.text} opacity-75`}>
                       {formatTime(alert.createdAt || alert.date_time_registration)}
                     </span>
-                    {alert.priority === 'high' && (
+                    {grave && (
                       <span className="flex items-center gap-1">
                         <Bell className="w-3 h-3 text-red-600 animate-pulse" />
                         <span className="text-xs font-semibold text-red-600">Importante</span>
@@ -306,14 +294,12 @@ const ToastNotification = () => {
               </div>
 
               {/* Barra de progreso para auto-dismiss */}
-              {alert.priority !== 'high' && (
-                <motion.div
-                  className="absolute bottom-0 left-0 h-1 bg-current opacity-20 rounded-b-xl"
-                  initial={{ width: '100%' }}
-                  animate={{ width: '0%' }}
-                  transition={{ duration: 8, ease: 'linear' }}
-                />
-              )}
+              <motion.div
+                className={`absolute bottom-0 left-0 h-1 rounded-b-xl ${colors.bar}`}
+                initial={{ width: '100%' }}
+                animate={{ width: '0%' }}
+                transition={{ duration: dismissSeconds, ease: 'linear' }}
+              />
             </motion.div>
           )
         })}

@@ -1,6 +1,7 @@
 import React from 'react'
 import { Filter } from 'lucide-react'
 import { ALERT_STATUS } from '@/constants'
+import SystemSelect from '../common/SystemSelect'
 
 const AlertFilters = ({ filters, onFiltersChange, unreadCount }) => {
   return (
@@ -20,7 +21,7 @@ const AlertFilters = ({ filters, onFiltersChange, unreadCount }) => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Estado</label>
-          <select
+          <SystemSelect
             value={filters.status}
             onChange={(e) => onFiltersChange({ status: e.target.value })}
             className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
@@ -28,12 +29,12 @@ const AlertFilters = ({ filters, onFiltersChange, unreadCount }) => {
             <option value="all">Todas</option>
             <option value={ALERT_STATUS.UNREAD}>Sin leer</option>
             <option value={ALERT_STATUS.READ}>Leídas</option>
-          </select>
+          </SystemSelect>
         </div>
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Fecha</label>
-          <select
+          <SystemSelect
             value={filters.dateRange}
             onChange={(e) => onFiltersChange({ dateRange: e.target.value })}
             className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
@@ -42,7 +43,7 @@ const AlertFilters = ({ filters, onFiltersChange, unreadCount }) => {
             <option value="today">Hoy</option>
             <option value="week">Última semana</option>
             <option value="month">Último mes</option>
-          </select>
+          </SystemSelect>
         </div>
       </div>
     </div>

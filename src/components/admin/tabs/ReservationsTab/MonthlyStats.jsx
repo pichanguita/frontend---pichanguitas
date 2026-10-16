@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { formatCurrency } from '../../../../utils/stringHelpers'
 import { TIME_PERIOD_LABELS } from '../../../../hooks/useMonthlyStats'
+import SystemSelect from '../../../common/SystemSelect'
 
 /**
  * Componente de estadísticas con filtro de tiempo
@@ -44,7 +45,7 @@ export const MonthlyStats = ({ stats, selectedFieldName, timePeriod, onTimePerio
         {/* Selector de período */}
         <div className="flex items-center gap-2">
           <Filter className="w-4 h-4 text-secondary-400" />
-          <select
+          <SystemSelect
             value={timePeriod}
             onChange={(e) => onTimePeriodChange(e.target.value)}
             className="px-3 py-2 border border-secondary-300 rounded-lg text-sm font-medium text-secondary-700 bg-white hover:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 cursor-pointer"
@@ -54,7 +55,7 @@ export const MonthlyStats = ({ stats, selectedFieldName, timePeriod, onTimePerio
                 {label}
               </option>
             ))}
-          </select>
+          </SystemSelect>
         </div>
       </div>
 

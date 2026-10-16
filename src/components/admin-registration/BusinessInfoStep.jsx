@@ -1,4 +1,5 @@
 import React from 'react'
+import Icon3D from '../common/Icon3D'
 import LocationMap from './LocationMap'
 import SportCard from './SportCard'
 import SportsErrorBoundary from './SportsErrorBoundary'
@@ -17,22 +18,21 @@ const BusinessInfoStep = ({
   loadingSportTypes = false,
 }) => {
   return (
-    <div className="space-y-6">
-      <h2 className="mb-4 text-xl font-semibold text-secondary-900">Información del Negocio</h2>
+    <div className="space-y-5">
+      <h2 className="pg-section-head">
+        <Icon3D name="office_building" size={26} />
+        <span>Información del Negocio</span>
+      </h2>
 
       {/* Nombre del Negocio */}
       <div>
-        <label className="block mb-2 text-sm font-medium text-secondary-700">
-          Nombre del Negocio/Complejo
-        </label>
+        <label className="pg-label">Nombre del Negocio/Complejo</label>
         <input
           type="text"
           name="businessName"
           value={formData.businessName}
           onChange={onInputChange}
-          className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 ${
-            errors.businessName ? 'border-red-500' : 'border-secondary-300'
-          }`}
+          className={`pg-input ${errors.businessName ? 'border-red-500' : ''}`}
           placeholder="Complejo Deportivo Los Campeones"
         />
         {errors.businessName && <p className="mt-1 text-sm text-red-600">{errors.businessName}</p>}
@@ -40,23 +40,21 @@ const BusinessInfoStep = ({
 
       {/* RUC */}
       <div>
-        <label className="block mb-2 text-sm font-medium text-secondary-700">RUC (Opcional)</label>
+        <label className="pg-label">RUC (Opcional)</label>
         <input
           type="text"
           name="businessRuc"
           value={formData.businessRuc}
           onChange={onInputChange}
           maxLength="11"
-          className="w-full px-4 py-2 border rounded-lg border-secondary-300 focus:ring-2 focus:ring-primary-500"
+          className="pg-input"
           placeholder="20123456789"
         />
       </div>
 
       {/* Selector de tipos de deporte */}
       <div>
-        <label className="block mb-3 text-sm font-medium text-secondary-700">
-          ¿Qué tipo de canchas vas a registrar? *
-        </label>
+        <label className="pg-label mb-3">¿Qué tipo de canchas vas a registrar? *</label>
         <p className="mb-3 text-xs text-secondary-500">
           Selecciona todos los tipos de deporte que ofreces en tu complejo
         </p>
@@ -122,17 +120,13 @@ const BusinessInfoStep = ({
 
       {/* Dirección del Negocio */}
       <div>
-        <label className="block mb-2 text-sm font-medium text-secondary-700">
-          Dirección del Negocio
-        </label>
+        <label className="pg-label">Dirección del Negocio</label>
         <input
           type="text"
           name="businessAddress"
           value={formData.businessAddress}
           onChange={onInputChange}
-          className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 ${
-            errors.businessAddress ? 'border-red-500' : 'border-secondary-300'
-          }`}
+          className={`pg-input ${errors.businessAddress ? 'border-red-500' : ''}`}
           placeholder="Av. Los Deportistas 123, Abancay"
         />
         {errors.businessAddress && (
@@ -145,30 +139,26 @@ const BusinessInfoStep = ({
 
       {/* Teléfono del Negocio */}
       <div>
-        <label className="block mb-2 text-sm font-medium text-secondary-700">
-          Teléfono del Negocio (Opcional)
-        </label>
+        <label className="pg-label">Teléfono del Negocio (Opcional)</label>
         <input
           type="tel"
           name="businessPhone"
           value={formData.businessPhone}
           onChange={onInputChange}
-          className="w-full px-4 py-2 border rounded-lg border-secondary-300 focus:ring-2 focus:ring-primary-500"
+          className="pg-input"
           placeholder="083-321123 o 999888777"
         />
       </div>
 
       {/* Referencia de Ubicación */}
       <div>
-        <label className="block mb-2 text-sm font-medium text-secondary-700">
-          Referencia de Ubicación (Opcional)
-        </label>
+        <label className="pg-label">Referencia de Ubicación (Opcional)</label>
         <textarea
           name="businessReference"
           value={formData.businessReference}
           onChange={onInputChange}
           rows="2"
-          className="w-full px-4 py-2 border rounded-lg border-secondary-300 focus:ring-2 focus:ring-primary-500"
+          className="pg-input"
           placeholder="Frente al parque central, al lado del banco, cerca del mercado..."
         />
         <p className="mt-1 text-xs text-secondary-500">

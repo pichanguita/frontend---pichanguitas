@@ -18,37 +18,40 @@ const InputField = ({
   badge,
   badgeIcon: BadgeIcon,
   badgeClassName = 'bg-green-100 text-green-700',
+  required = false,
 }) => {
-  const inputClasses = isResponsive
-    ? 'w-full pl-9 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-3 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm sm:text-base'
-    : 'w-full pl-10 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent'
+  // isResponsive se mantiene por compatibilidad; el estilo visual es unificado
+  const inputClasses = `pg-input ${Icon ? 'pl-11' : ''} ${showPasswordToggle ? 'pr-12' : ''}`
 
-  const iconSizeClasses = isResponsive ? 'w-4 h-4 sm:w-5 sm:h-5' : 'w-5 h-5'
+  const iconSizeClasses = 'w-4 h-4'
 
   return (
     <div>
-      <label className="flex items-center flex-wrap gap-2 text-sm font-medium text-gray-700 mb-2">
-        <span>{label}</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <label className="mb-0 pg-label">
+          <span>{label}</span>
+          {required && <span className="text-orange-500">*</span>}
+        </label>
         {badge && (
           <span
-            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${badgeClassName}`}
+            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeClassName}`}
           >
             {BadgeIcon && <BadgeIcon className="w-3 h-3" />}
             {badge}
           </span>
         )}
-      </label>
+      </div>
       <div className="relative">
         {Icon && (
           <Icon
-            className={`absolute left-3 top-1/2 transform -translate-y-1/2 ${iconSizeClasses} text-gray-400`}
+            className={`absolute left-4 top-1/2 transform -translate-y-1/2 ${iconSizeClasses} text-secondary-400 pointer-events-none`}
           />
         )}
         <input
           type={showPasswordToggle ? (showPassword ? 'text' : 'password') : type}
           value={value}
           onChange={onChange}
-          className={`${inputClasses} ${error ? 'border-red-500' : 'border-gray-300'}`}
+          className={`${inputClasses} ${error ? 'pg-input-error' : ''}`}
           placeholder={placeholder}
           maxLength={maxLength}
         />
@@ -56,7 +59,7 @@ const InputField = ({
           <button
             type="button"
             onClick={onTogglePassword}
-            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+            className="absolute transform -translate-y-1/2 right-4 top-1/2 text-secondary-400 hover:text-secondary-600"
           >
             {showPassword ? (
               <EyeOff className={iconSizeClasses} />
@@ -74,7 +77,7 @@ const InputField = ({
           {error}
         </p>
       )}
-      {helpText && <p className="text-xs text-gray-500 mt-1">{helpText}</p>}
+      {helpText && <p className="mt-1.5 text-xs text-secondary-400">{helpText}</p>}
     </div>
   )
 }

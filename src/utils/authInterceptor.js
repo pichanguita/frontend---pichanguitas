@@ -53,14 +53,32 @@ export const installAuthInterceptor = () => {
 
   const originalFetch = window.fetch.bind(window)
 
-  window.fetch = async (input, init) => {
-    const response = await originalFetch(input, init)
+  window.fetch = async (input, init = {}) => {
+    const apiCall = isApiRequest(input)
+    const isUpload = typeof FormData !== 'undefined' && init?.body instanceof FormData
+    let timeoutId
+    let nextInit = init
 
-    if (isApiRequest(input) && (await isAuthFailure(response))) {
-      expelToLogin()
+    // Si el backend no responde, la petición no puede quedar colgada: los
+    // estados "Cargando..." nunca se apagan. Las subidas de archivos conservan
+    // su propia duración.
+    if (apiCall && !isUpload && !init?.signal) {
+      const controller = new AbortController()
+      timeoutId = setTimeout(() => controller.abort(), API_CONFIG.TIMEOUT)
+      nextInit = { ...init, signal: controller.signal }
     }
 
-    return response
+    try {
+      const response = await originalFetch(input, nextInit)
+
+      if (apiCall && (await isAuthFailure(response))) {
+        expelToLogin()
+      }
+
+      return response
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId)
+    }
   }
 
   window[INSTALLED_FLAG] = true

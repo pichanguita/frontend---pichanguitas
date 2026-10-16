@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { UserPlus, ArrowLeft, CheckCircle } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import L from 'leaflet'
@@ -21,8 +21,13 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
 })
 
-const AdminRegistration = () => {
+/**
+ * @param {'page'|'modal'} [variant='page'] - Presentación visual (página completa o dentro de un modal).
+ * @param {Function} [onCancel] - Si se pasa, el botón del paso 1 lo usa en lugar de navegar al login.
+ */
+const AdminRegistration = ({ variant = 'page', onCancel } = {}) => {
   const navigate = useNavigate()
+  const isModal = variant === 'modal'
 
   // Estados para gestión de deportes
   const { sportTypes, loadSportTypes } = useFieldStore()
@@ -72,137 +77,169 @@ const AdminRegistration = () => {
     loadSports()
   }, [loadSportTypes])
 
-  return (
-    <div className="max-w-4xl mx-auto px-4">
+  const card = (
+    <div
+      className={`flex flex-col w-full overflow-hidden bg-white shadow-2xl rounded-3xl ${
+        isModal ? 'max-h-[94vh]' : ''
+      }`}
+    >
       {/* Header */}
-      <div className="mb-6 sm:mb-8 text-center">
-        <motion.div
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 mb-3 sm:mb-4 rounded-full bg-primary-100"
-        >
-          <UserPlus className="w-6 h-6 sm:w-8 sm:h-8 text-primary-600" />
-        </motion.div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-secondary-900">Inscripción de Cancha</h1>
-        <p className="mt-2 text-sm sm:text-base text-secondary-600">
-          Completa el formulario para inscribir tu cancha en nuestra plataforma
-        </p>
+      <div className="relative flex-shrink-0 px-5 pt-6 pb-5 overflow-hidden text-white sm:px-8 sm:pt-7 bg-orange-500">
+        <div className="relative pr-12">
+          <motion.h1
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-xl font-bold sm:text-2xl"
+          >
+            Inscripción de Cancha
+          </motion.h1>
+          <p className="mt-1 text-sm text-orange-50/90">
+            Completa el formulario para inscribir tu cancha en nuestra plataforma
+          </p>
+        </div>
+
+        {/* Progress Steps */}
+        <div className="relative mt-6">
+          <StepIndicator currentStep={currentStep} />
+        </div>
       </div>
 
-      {/* Progress Steps */}
-      <StepIndicator currentStep={currentStep} />
-
       {/* Form */}
-      <motion.div
-        key={currentStep}
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        className="p-3 sm:p-4 md:p-6 bg-white shadow-lg rounded-xl"
-      >
-        <form onSubmit={handleSubmit}>
-          {/* Step 1: Información Personal */}
-          {currentStep === 1 && (
-            <PersonalInfoStep
-              formData={formData}
-              errors={errors}
-              availableProvincias={availableProvincias}
-              availableDistritos={availableDistritos}
-              onInputChange={handleInputChange}
-            />
+      <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0">
+        <div className="flex items-center flex-shrink-0 px-5 py-3 border-b sm:px-8 border-secondary-100 bg-white">
+          {currentStep > 1 ? (
+            <button
+              type="button"
+              onClick={handlePrevious}
+              className="inline-flex items-center gap-1.5 -ml-1 px-1 py-1 text-sm font-semibold rounded-full text-secondary-800 hover:bg-secondary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Paso {currentStep - 1}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => (onCancel ? onCancel() : navigate('/admin'))}
+              className="inline-flex items-center gap-1.5 -ml-1 px-1 py-1 text-sm font-semibold rounded-full text-secondary-800 hover:bg-secondary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              {onCancel ? 'Cancelar' : 'Volver'}
+            </button>
           )}
-
-          {/* Step 2: Credenciales */}
-          {currentStep === 2 && (
-            <CredentialsStep
-              formData={formData}
-              errors={errors}
-              showPassword={showPassword}
-              showConfirmPassword={showConfirmPassword}
-              onInputChange={handleInputChange}
-              onTogglePassword={() => setShowPassword(!showPassword)}
-              onToggleConfirmPassword={() => setShowConfirmPassword(!showConfirmPassword)}
-            />
-          )}
-
-          {/* Step 3: Información del Negocio */}
-          {currentStep === 3 && (
-            <BusinessInfoStep
-              formData={formData}
-              errors={errors}
-              onInputChange={handleInputChange}
-              onLocationUpdate={updateBusinessLocation}
-              availableSportTypes={sportTypes}
-              loadingSportTypes={loadingSportTypes}
-            />
-          )}
-
-          {/* Step 4: Detalles y Confirmación */}
-          {currentStep === 4 && (
-            <DetailsStep
-              formData={formData}
-              errors={errors}
-              onInputChange={handleInputChange}
-              onFileChange={handleFileChange}
-              onRemoveFile={removeFile}
-              onAddFile={addFile}
-            />
-          )}
-
-          {/* Navigation Buttons */}
-          <div className="flex justify-between mt-6 sm:mt-8 gap-2">
-            {currentStep > 1 ? (
-              <button
-                type="button"
-                onClick={handlePrevious}
-                className="flex items-center px-3 py-2 sm:px-4 sm:py-2 transition-colors rounded-lg text-secondary-700 bg-secondary-100 hover:bg-secondary-200 text-sm sm:text-base"
-              >
-                <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-                Anterior
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => navigate('/admin')}
-                className="flex items-center px-3 py-2 sm:px-4 sm:py-2 transition-colors rounded-lg text-secondary-700 bg-secondary-100 hover:bg-secondary-200 text-sm sm:text-base"
-              >
-                <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-                <span className="hidden sm:inline">Volver al Login</span>
-                <span className="sm:hidden">Volver</span>
-              </button>
+        </div>
+        <div className="flex-1 min-h-0 px-5 py-6 overflow-y-auto sm:px-8 sm:py-7 overscroll-contain">
+          <motion.div
+            key={currentStep}
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+          >
+            {/* Step 1: Información Personal */}
+            {currentStep === 1 && (
+              <PersonalInfoStep
+                formData={formData}
+                errors={errors}
+                availableProvincias={availableProvincias}
+                availableDistritos={availableDistritos}
+                onInputChange={handleInputChange}
+              />
             )}
 
-            {currentStep < 4 ? (
-              <button
-                type="button"
-                onClick={handleNext}
-                className="flex items-center px-4 py-2 sm:px-6 sm:py-2 text-white transition-colors rounded-lg bg-primary-600 hover:bg-primary-700 text-sm sm:text-base"
-              >
-                Siguiente
-                <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4 ml-1 sm:ml-2 rotate-180" />
-              </button>
-            ) : (
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="flex items-center px-4 py-2 sm:px-6 sm:py-2 text-white transition-colors rounded-lg bg-primary-600 hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
-              >
-                {isLoading ? (
-                  <>
-                    <div className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2 border-b-2 border-white rounded-full animate-spin" />
-                    Enviando...
-                  </>
-                ) : (
-                  <>
-                    <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-                    <span className="hidden sm:inline">Enviar Solicitud</span>
-                    <span className="sm:hidden">Enviar</span>
-                  </>
-                )}
-              </button>
+            {/* Step 2: Credenciales */}
+            {currentStep === 2 && (
+              <CredentialsStep
+                formData={formData}
+                errors={errors}
+                showPassword={showPassword}
+                showConfirmPassword={showConfirmPassword}
+                onInputChange={handleInputChange}
+                onTogglePassword={() => setShowPassword(!showPassword)}
+                onToggleConfirmPassword={() => setShowConfirmPassword(!showConfirmPassword)}
+              />
             )}
+
+            {/* Step 3: Información del Negocio */}
+            {currentStep === 3 && (
+              <BusinessInfoStep
+                formData={formData}
+                errors={errors}
+                onInputChange={handleInputChange}
+                onLocationUpdate={updateBusinessLocation}
+                availableSportTypes={sportTypes}
+                loadingSportTypes={loadingSportTypes}
+              />
+            )}
+
+            {/* Step 4: Detalles y Confirmación */}
+            {currentStep === 4 && (
+              <DetailsStep
+                formData={formData}
+                errors={errors}
+                onInputChange={handleInputChange}
+                onFileChange={handleFileChange}
+                onRemoveFile={removeFile}
+                onAddFile={addFile}
+              />
+            )}
+          </motion.div>
+        </div>
+
+        {/* Navigation Buttons */}
+        <div className="flex items-center justify-end flex-shrink-0 gap-3 px-5 py-4 border-t sm:px-8 border-secondary-100 bg-secondary-50/80">
+          {/* Indicador de progreso */}
+          <div className="items-center hidden gap-1.5 mr-auto xs:flex">
+            {[1, 2, 3, 4].map((n) => (
+              <span
+                key={n}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  n === currentStep
+                    ? 'w-7 bg-orange-500'
+                    : n < currentStep
+                      ? 'w-2 bg-orange-300'
+                      : 'w-2 bg-secondary-200'
+                }`}
+              />
+            ))}
           </div>
-        </form>
-      </motion.div>
+
+          {currentStep < 4 ? (
+            <button
+              type="button"
+              onClick={handleNext}
+              className="flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 sm:px-6 text-sm font-bold text-white transition-colors sm:text-base rounded-full bg-orange-500 hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+            >
+              Siguiente
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          ) : (
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 sm:px-6 text-sm font-bold text-white transition-colors sm:text-base rounded-full bg-primary-600 hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 disabled:bg-secondary-200 disabled:text-secondary-600 disabled:cursor-not-allowed"
+            >
+              {isLoading ? (
+                <>
+                  <div className="w-4 h-4 border-b-2 border-white rounded-full animate-spin" />
+                  Enviando...
+                </>
+              ) : (
+                <>
+                  <CheckCircle className="w-4 h-4" />
+                  <span className="hidden sm:inline">Enviar Solicitud</span>
+                  <span className="sm:hidden">Enviar</span>
+                </>
+              )}
+            </button>
+          )}
+        </div>
+      </form>
+    </div>
+  )
+
+  if (isModal) return card
+
+  return (
+    <div className="min-h-screen px-3 py-6 sm:px-4 sm:py-10 bg-orange-50">
+      <div className="max-w-3xl mx-auto">{card}</div>
     </div>
   )
 }

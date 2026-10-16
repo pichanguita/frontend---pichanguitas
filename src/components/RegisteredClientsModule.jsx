@@ -17,6 +17,7 @@ import useAuthStore from '../store/authStore'
 import Swal from 'sweetalert2'
 import * as XLSX from 'xlsx'
 import { fetchUsers, resetPasswordAPI } from '../services/users/usersService'
+import SystemSelect from './common/SystemSelect'
 
 const RegisteredClientsModule = () => {
   const { token } = useAuthStore()
@@ -340,7 +341,7 @@ const RegisteredClientsModule = () => {
           {/* Status Filter */}
           <div className="flex items-center gap-2">
             <Filter className="w-5 h-5 text-secondary-400" />
-            <select
+            <SystemSelect
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
               className="px-4 py-2.5 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -348,7 +349,7 @@ const RegisteredClientsModule = () => {
               <option value="all">Todos los estados</option>
               <option value="active">Activos</option>
               <option value="inactive">Inactivos</option>
-            </select>
+            </SystemSelect>
           </div>
         </div>
 

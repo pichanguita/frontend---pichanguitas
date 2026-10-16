@@ -12,6 +12,7 @@ import { HiLink } from 'react-icons/hi'
 import { motion } from 'framer-motion'
 import useConfigStore from '../store/configStore'
 import Swal from 'sweetalert2'
+import SystemSelect from './common/SystemSelect'
 
 // Map de iconos disponibles - íconos oficiales de redes sociales
 const iconMap = {
@@ -263,7 +264,7 @@ const SocialMediaManager = () => {
 
             <div>
               <label className="block text-sm font-medium text-secondary-700 mb-2">Ícono</label>
-              <select
+              <SystemSelect
                 value={addForm.icon}
                 onChange={(e) => setAddForm({ ...addForm, icon: e.target.value })}
                 className="w-full px-4 py-2 border-2 border-secondary-200 rounded-lg focus:border-primary-500 focus:outline-none"
@@ -273,7 +274,7 @@ const SocialMediaManager = () => {
                     {opt.label}
                   </option>
                 ))}
-              </select>
+              </SystemSelect>
             </div>
 
             <div>
@@ -378,7 +379,7 @@ const SocialMediaManager = () => {
                       <label className="block text-sm font-medium text-secondary-700 mb-2">
                         Ícono
                       </label>
-                      <select
+                      <SystemSelect
                         value={editForm.icon}
                         onChange={(e) => setEditForm({ ...editForm, icon: e.target.value })}
                         className="w-full px-4 py-2 border-2 border-secondary-200 rounded-lg focus:border-primary-500 focus:outline-none"
@@ -388,7 +389,7 @@ const SocialMediaManager = () => {
                             {opt.label}
                           </option>
                         ))}
-                      </select>
+                      </SystemSelect>
                     </div>
 
                     <div>

@@ -5,6 +5,7 @@ import { API_CONFIG } from '@/config/api.config'
 import usePaymentStore from '@/store/paymentStore'
 import useAuthStore from '@/store/authStore'
 import { CheckCircle, XCircle, FileText, Image, Clock, AlertTriangle } from 'lucide-react'
+import SystemSelect from '../../../common/SystemSelect'
 
 const API_URL = API_CONFIG.BASE_URL
 
@@ -370,7 +371,7 @@ const MonthlyPaymentsView = () => {
       <div className="bg-white rounded-xl shadow p-4">
         <div className="flex flex-wrap gap-4 items-center">
           <div className="flex flex-wrap gap-3">
-            <select
+            <SystemSelect
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(parseInt(e.target.value))}
               className="px-3 py-2 border rounded-lg text-sm"
@@ -380,9 +381,9 @@ const MonthlyPaymentsView = () => {
                   {getMonthName(i + 1)}
                 </option>
               ))}
-            </select>
+            </SystemSelect>
 
-            <select
+            <SystemSelect
               value={selectedYear}
               onChange={(e) => setSelectedYear(parseInt(e.target.value))}
               className="px-3 py-2 border rounded-lg text-sm"
@@ -392,9 +393,9 @@ const MonthlyPaymentsView = () => {
                   {year}
                 </option>
               ))}
-            </select>
+            </SystemSelect>
 
-            <select
+            <SystemSelect
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
               className="px-3 py-2 border rounded-lg text-sm"
@@ -404,9 +405,9 @@ const MonthlyPaymentsView = () => {
               <option value="reported">Reportados</option>
               <option value="paid">Pagados</option>
               <option value="overdue">Vencidos</option>
-            </select>
+            </SystemSelect>
 
-            <select
+            <SystemSelect
               value={filterAdmin}
               onChange={(e) => setFilterAdmin(e.target.value)}
               className="px-3 py-2 border rounded-lg text-sm"
@@ -417,7 +418,7 @@ const MonthlyPaymentsView = () => {
                   {admin.name}
                 </option>
               ))}
-            </select>
+            </SystemSelect>
           </div>
         </div>
       </div>

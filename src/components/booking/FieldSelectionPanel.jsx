@@ -38,15 +38,32 @@ const FieldSelectionPanel = ({
   onChangeFieldImage,
   onTimeRangeToggle,
   onNextStep,
+  pinnedField,
+  onBrowseMore,
   // Props adicionales para carrusel
   onImageIndexChange,
 }) => {
   return (
-    <div className="lg:col-span-12 p-6">
-      <div className="max-w-6xl mx-auto">
+    <div className="w-full lg:col-span-12">
+      <div className="w-full max-w-6xl px-4 py-5 mx-auto sm:px-6 sm:py-6 md:px-8">
         <h3 className="text-2xl font-bold text-secondary-900 mb-6 text-center">
           🏟️ Canchas Disponibles ({visibleFields.length})
         </h3>
+
+        {pinnedField && (
+          <div className="flex flex-col gap-3 px-4 py-3 mb-5 sm:flex-row sm:items-center sm:justify-between rounded-2xl bg-primary-50">
+            <p className="text-sm text-secondary-700">
+              Estás viendo solo <span className="font-bold">{pinnedField.name}</span>.
+            </p>
+            <button
+              type="button"
+              onClick={onBrowseMore}
+              className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold bg-white border rounded-full border-primary-200 text-primary-700 hover:bg-primary-100"
+            >
+              Ver más canchas
+            </button>
+          </div>
+        )}
 
         {/* Mapa de Canchas Disponibles - Solo para usuarios registrados */}
         {isAuthenticated && visibleFields.length > 0 && (
@@ -273,7 +290,7 @@ const FieldSelectionPanel = ({
                               className="w-2 h-2 rounded-full transition-all"
                               style={{
                                 backgroundColor:
-                                  idx === currentIndex ? '#ffd500' : 'rgba(255, 255, 255, 0.5)',
+                                  idx === currentIndex ? '#facc15' : 'rgba(255, 255, 255, 0.5)',
                               }}
                             />
                           ))}
@@ -282,7 +299,7 @@ const FieldSelectionPanel = ({
                         {/* Contador de imágenes */}
                         <div
                           className="absolute top-2 left-2 px-2 py-1 rounded-full text-xs font-bold"
-                          style={{ backgroundColor: 'rgba(10, 36, 36, 0.8)', color: '#ffd500' }}
+                          style={{ backgroundColor: 'rgba(10, 36, 36, 0.8)', color: '#facc15' }}
                         >
                           <Image className="w-3 h-3 inline mr-1" />
                           {currentIndex + 1}/{fieldImages.length}
@@ -293,7 +310,7 @@ const FieldSelectionPanel = ({
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none">
                       <div className="absolute bottom-4 left-4 right-4">
                         <h4 className="font-bold text-white text-lg mb-1">{field.name}</h4>
-                        <p className="text-sm flex items-center" style={{ color: '#ffd500' }}>
+                        <p className="text-sm flex items-center" style={{ color: '#facc15' }}>
                           <MapPin className="w-4 h-4 mr-1" />
                           {field.address}
                         </p>
@@ -302,7 +319,7 @@ const FieldSelectionPanel = ({
                     <div className="absolute top-4 right-4">
                       <div
                         className="rounded-lg px-4 py-2 shadow-lg"
-                        style={{ backgroundColor: '#ffd500' }}
+                        style={{ backgroundColor: '#facc15' }}
                       >
                         <p
                           className="text-2xl font-black tracking-tight"
@@ -506,7 +523,7 @@ const FieldSelectionPanel = ({
                     {!isSelected && (
                       <>
                         <p className="text-sm mb-2 font-medium">
-                          <span style={{ color: '#ffd500' }}>Horarios</span>{' '}
+                          <span style={{ color: '#facc15' }}>Horarios</span>{' '}
                           <span style={{ color: '#000000' }}>en tu rango:</span>
                         </p>
                         <div className="flex flex-wrap gap-2 mb-4">
@@ -522,7 +539,7 @@ const FieldSelectionPanel = ({
                                     isAvailable ? '' : 'line-through'
                                   }`}
                                   style={{
-                                    backgroundColor: isAvailable ? '#ffd500' : '#fee2e2',
+                                    backgroundColor: isAvailable ? '#facc15' : '#fee2e2',
                                     color: isAvailable ? '#0a2424' : '#dc2626',
                                   }}
                                   title={isAvailable ? 'Disponible' : 'Ocupado'}
@@ -578,15 +595,15 @@ const FieldSelectionPanel = ({
                       style={{
                         backgroundColor:
                           isSelected && selectedTimeRanges.length > 0
-                            ? '#22c55e'
+                            ? '#16a34a'
                             : isSelected
                               ? '#d1d5db'
-                              : '#ffd500',
+                              : '#facc15',
                         color:
                           isSelected && selectedTimeRanges.length > 0
                             ? '#ffffff'
                             : isSelected
-                              ? '#9ca3af'
+                              ? '#475569'
                               : '#0a2424',
                         cursor:
                           isSelected && selectedTimeRanges.length === 0 ? 'not-allowed' : 'pointer',
@@ -597,7 +614,7 @@ const FieldSelectionPanel = ({
                         ? '✓ Reservar'
                         : isSelected
                           ? 'Selecciona horarios'
-                          : 'Seleccionar'}
+                          : 'Seleccionar horario'}
                     </button>
                   </div>
                 </div>

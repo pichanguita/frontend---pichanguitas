@@ -178,7 +178,7 @@ const ReservationCard = React.memo(
             <div className="mt-4">
               <button
                 onClick={() => onReview(reservation)}
-                className="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-white font-medium py-2 px-4 rounded-lg transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg transform hover:scale-105"
+                className="flex items-center justify-center w-full gap-2 px-4 py-3 text-sm font-bold rounded-full text-secondary-900 bg-yellow-400 hover:bg-yellow-500"
               >
                 <Star className="w-4 h-4" />
                 Calificar Cancha

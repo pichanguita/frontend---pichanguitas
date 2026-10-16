@@ -1,5 +1,6 @@
 import React from 'react'
 import { Ruler, AlertCircle } from 'lucide-react'
+import SystemSelect from '../common/SystemSelect'
 
 const SURFACE_TYPES = [
   { value: 'cesped_sintetico', label: 'Césped Sintético' },
@@ -94,7 +95,7 @@ const DimensionsSection = ({ formData, errors, isLoading, handleInputChange }) =
         <label className="block text-sm font-medium text-secondary-700 mb-1">
           Tipo de Superficie
         </label>
-        <select
+        <SystemSelect
           name="dimensions.surfaceType"
           value={formData.dimensions.surfaceType}
           onChange={handleInputChange}
@@ -106,7 +107,7 @@ const DimensionsSection = ({ formData, errors, isLoading, handleInputChange }) =
               {st.label}
             </option>
           ))}
-        </select>
+        </SystemSelect>
       </div>
 
       {/* Información adicional */}

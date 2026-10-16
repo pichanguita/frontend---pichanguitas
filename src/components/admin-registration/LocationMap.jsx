@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import Icon3D from '../common/Icon3D'
 import { MapContainer, TileLayer, Marker, useMapEvents, useMap } from 'react-leaflet'
 import { MapPin, Navigation, Map, Search, X, ChevronDown } from 'lucide-react'
 import useLocationPicker from '../../hooks/useLocationPicker'
@@ -59,15 +60,15 @@ const LocationMap = ({ coordinates, currentAddress, onLocationUpdate }) => {
   }
 
   return (
-    <div className="border-2 border-primary-200 rounded-xl overflow-hidden bg-gradient-to-br from-primary-50 to-white">
+    <div className="overflow-hidden border border-primary-100 rounded-2xl bg-gradient-to-br from-primary-50 to-white">
       {/* Header - Siempre visible, clickeable en mobile para collapse */}
       <button
         type="button"
         onClick={() => setIsMapExpanded(!isMapExpanded)}
         className="w-full p-4 sm:p-5 flex items-start gap-3 active:bg-primary-100 transition-colors lg:cursor-default lg:pointer-events-none"
       >
-        <div className="w-9 h-9 sm:w-10 sm:h-10 bg-primary-500 rounded-full flex items-center justify-center flex-shrink-0">
-          <MapPin className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+        <div className="flex items-center justify-center flex-shrink-0 w-11 h-11 bg-white border sm:w-12 sm:h-12 rounded-2xl border-primary-100 shadow-soft">
+          <Icon3D name="world_map" size={28} />
         </div>
 
         <div className="flex-1 text-left">
@@ -96,9 +97,7 @@ const LocationMap = ({ coordinates, currentAddress, onLocationUpdate }) => {
       >
         {/* Buscador de direcciones */}
         <div className="mb-3 sm:mb-4">
-          <label className="block mb-2 text-xs sm:text-sm font-medium text-secondary-700">
-            🔍 Buscar Dirección
-          </label>
+          <label className="pg-label">🔍 Buscar Dirección</label>
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="flex-1 relative">
               <input
@@ -112,7 +111,7 @@ const LocationMap = ({ coordinates, currentAddress, onLocationUpdate }) => {
                   }
                 }}
                 placeholder="Ej: Abancay, Apurímac"
-                className="w-full px-3 sm:px-4 py-2 pr-10 text-sm border-2 border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                className="pr-10 pg-input"
               />
               <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-secondary-400" />
             </div>
@@ -120,7 +119,7 @@ const LocationMap = ({ coordinates, currentAddress, onLocationUpdate }) => {
               type="button"
               onClick={handleSearchAddress}
               disabled={isSearching || !searchQuery.trim()}
-              className="w-full sm:w-auto px-4 sm:px-6 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-medium text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+              className="w-full sm:w-auto px-4 sm:px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-semibold text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
             >
               {isSearching ? (
                 <>

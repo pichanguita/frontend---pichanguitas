@@ -4,7 +4,7 @@
 
 import React from 'react'
 import { Bell, AlertCircle, Check, Gift } from 'lucide-react'
-import { ALERT_TYPES, ALERT_PRIORITY } from '@/constants'
+import { ALERT_TYPES } from '@/constants'
 
 export const formatAlertDate = (dateString) => {
   if (!dateString) return 'Fecha no disponible'
@@ -23,17 +23,23 @@ export const formatAlertDate = (dateString) => {
   })
 }
 
-export const getPriorityColor = (priority) => {
-  switch (priority) {
-    case ALERT_PRIORITY.HIGH:
-      return 'border-l-red-500 bg-red-50'
-    case ALERT_PRIORITY.MEDIUM:
-      return 'border-l-yellow-500 bg-yellow-50'
-    case ALERT_PRIORITY.LOW:
-      return 'border-l-blue-500 bg-blue-50'
-    default:
-      return 'border-l-gray-500 bg-gray-50'
+const GRAVE_ALERT_TYPES = new Set([
+  'error',
+  'field_rejected',
+  'reservation_cancelled',
+  'cancellation',
+  'reservation_no_show',
+  'no_show',
+])
+
+export const getPriorityColor = (_priority, type) => {
+  if (GRAVE_ALERT_TYPES.has(type)) {
+    return 'border-l-red-500 bg-red-50'
   }
+  if (type === 'warning' || type === 'maintenance') {
+    return 'border-l-amber-500 bg-amber-50'
+  }
+  return 'border-l-primary-500 bg-primary-50'
 }
 
 export const getTypeIcon = (type) => {

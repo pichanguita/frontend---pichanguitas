@@ -65,7 +65,17 @@ export default {
         }
       },
       fontFamily: {
-        'sans': ['Inter', 'system-ui', 'sans-serif'],
+        'sans': ['"DM Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        'display': ['Anton', 'Impact', '"Arial Narrow"', 'sans-serif'],
+      },
+      boxShadow: {
+        'soft': '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.08)',
+        'card': '0 1px 3px rgba(15, 23, 42, 0.05), 0 12px 32px -8px rgba(15, 23, 42, 0.12)',
+        'lift': '0 2px 4px rgba(15, 23, 42, 0.06), 0 24px 48px -12px rgba(15, 23, 42, 0.18)',
+        'glow-green': '0 10px 30px -8px rgba(22, 163, 74, 0.55)',
+        'glow-blue': '0 10px 30px -8px rgba(37, 99, 235, 0.55)',
+        'glow-yellow': '0 10px 30px -8px rgba(234, 179, 8, 0.6)',
+        'glow-orange': '0 10px 30px -8px rgba(249, 115, 22, 0.6)',
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',

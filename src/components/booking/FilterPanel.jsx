@@ -1,5 +1,6 @@
 import React from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, MapPin, CalendarDays, Clock } from 'lucide-react'
+import PrettySelect from '../common/PrettySelect'
 
 /**
  * FilterPanel - Componente de Filtros para BookingFlow (Paso 1)
@@ -26,6 +27,7 @@ const FilterPanel = ({
   selectedProvince,
   selectedDistrict,
   selectedSportTypes = [], // Ahora es un array
+  selectedDate,
   startTime,
   endTime,
   // Datos para los selects
@@ -54,6 +56,8 @@ const FilterPanel = ({
   // Validación y búsqueda
   canSearch,
   onSearch,
+  pinnedField,
+  onBrowseMore,
   // Contador de resultados
   visibleFieldsCount,
 }) => {
@@ -77,158 +81,241 @@ const FilterPanel = ({
     }
   }
 
-  return (
-    <div className="lg:col-span-12 p-4 sm:p-6 md:p-8">
-      <div className="max-w-3xl mx-auto">
-        <h3 className="text-2xl font-bold text-secondary-900 mb-6">Paso 1: Filtros</h3>
+  const dateLabel = selectedDate
+    ? new Date(`${selectedDate}T00:00:00`).toLocaleDateString('es-PE', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      })
+    : ''
 
-        {/* 1. Tipo de Deporte (PRIMERO) - Selección múltiple */}
+  const toMinutes = (value) => {
+    if (!value) return null
+    const [hours, minutes] = String(value).slice(0, 5).split(':').map(Number)
+    if (Number.isNaN(hours) || Number.isNaN(minutes)) return null
+    return hours * 60 + minutes
+  }
+
+  const timeLabel = (value) =>
+    timeRanges.find((time) => time.startTime === value)?.label || value
+
+  const shortHour = (value) => {
+    const minutes = toMinutes(value)
+    if (minutes == null) return ''
+    const hour = Math.floor(minutes / 60)
+    const period = hour < 12 ? 'am' : 'pm'
+    const hour12 = hour % 12 === 0 ? 12 : hour % 12
+    return `${hour12}${period}`
+  }
+
+  const spanHours =
+    startTime && endTime ? (toMinutes(endTime) - toMinutes(startTime)) / 60 : null
+
+  const handleHourTap = (value) => {
+    if (!startTime || endTime || value <= startTime) {
+      onStartTimeChange(value)
+      onEndTimeChange('')
+      return
+    }
+    onEndTimeChange(value)
+  }
+
+  const pinnedSportIds = Array.isArray(pinnedField?.sportTypes)
+    ? pinnedField.sportTypes.map((id) => Number(id))
+    : []
+  const pinnedSports = pinnedField
+    ? sportTypes.filter((sport) => pinnedSportIds.includes(Number(sport.id)))
+    : sportTypes
+  const sportsToShow = pinnedField && pinnedSports.length > 0 ? pinnedSports : sportTypes
+
+  return (
+    <div className="w-full lg:col-span-12">
+      <div className="w-full max-w-6xl px-4 py-5 mx-auto sm:px-6 sm:py-6 md:px-8">
+        <div className="flex items-start gap-3 pb-4 mb-5 border-b border-secondary-100">
+          <span className="flex items-center justify-center flex-shrink-0 w-8 h-8 text-sm font-bold text-white rounded-full bg-primary-600">
+            1
+          </span>
+          <div>
+            <h3 className="text-lg font-bold text-secondary-900">
+              {pinnedField ? `Reserva · ${pinnedField.name}` : 'Paso 1 · Filtros'}
+            </h3>
+            <p className="text-sm text-secondary-400">
+              {pinnedField
+                ? 'Elige fecha y horario para esta cancha. Puedes ver otras si quieres.'
+                : 'Personaliza tu búsqueda para encontrar la cancha ideal'}
+            </p>
+          </div>
+        </div>
+
+        {pinnedField && (
+          <div className="flex flex-col gap-3 p-4 mb-6 border sm:flex-row sm:items-center sm:justify-between rounded-2xl border-primary-100 bg-primary-50">
+            <div>
+              <p className="text-sm font-bold text-secondary-900">{pinnedField.name}</p>
+              <p className="text-sm text-secondary-600">
+                {[pinnedField.distrito, pinnedField.departamento].filter(Boolean).join(', ')}
+                {pinnedField.pricePerHour ? ` · S/ ${pinnedField.pricePerHour} por hora` : ''}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onBrowseMore}
+              className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold bg-white border rounded-full border-primary-200 text-primary-700 hover:bg-primary-100"
+            >
+              Ver otras canchas
+            </button>
+          </div>
+        )}
+
+        {/* 1. Tipo de Deporte - en una cancha fija, solo los deportes de esa cancha */}
         <div className="mb-6">
-          <label className="text-lg font-bold text-secondary-900 mb-2 block">
+          <label className="flex items-center gap-2 mb-3 text-xs font-bold tracking-wide uppercase text-secondary-500">
             ¿Qué deporte(s) quieres jugar?
           </label>
-          <p className="text-sm text-secondary-500 mb-3">
-            Puedes seleccionar uno o varios deportes
-          </p>
-          <div className="flex flex-wrap gap-3">
-            {sportTypes.map((sport) => {
+          <div className="flex flex-wrap gap-2.5">
+            {sportsToShow.map((sport) => {
               const isSelected = selectedSportTypes.includes(sport.id)
               return (
                 <button
                   key={sport.id}
+                  type="button"
                   onClick={() => onSportTypeSelect(sport.id)}
-                  className={`px-5 py-3 rounded-full font-medium transition-all flex items-center gap-2 ${
+                  className={`px-4 py-2.5 rounded-full text-sm font-semibold transition-all flex items-center gap-2 border ${
                     isSelected
-                      ? 'text-white shadow-lg'
-                      : 'bg-white text-secondary-700 border-2 border-secondary-200 hover:border-primary-300'
+                      ? 'text-white bg-primary-600 border-primary-600'
+                      : 'bg-white text-secondary-700 border-secondary-200 hover:border-primary-300'
                   }`}
-                  style={{
-                    backgroundColor: isSelected ? '#22c55e' : 'white',
-                  }}
                 >
-                  <span className="text-xl">{sport.icon}</span>
+                  <span>{sport.icon}</span>
                   <span>{sport.name}</span>
-                  {isSelected && <span className="ml-1 text-white">✓</span>}
+                  {isSelected && <span>✓</span>}
                 </button>
               )
             })}
           </div>
-          {selectedSportTypes.length > 0 && (
-            <p className="text-sm text-green-600 mt-2">
-              {selectedSportTypes.length} deporte{selectedSportTypes.length > 1 ? 's' : ''}{' '}
-              seleccionado{selectedSportTypes.length > 1 ? 's' : ''}
-            </p>
-          )}
         </div>
 
+        {!pinnedField && (
+        <>
         {/* 2. Ubicación (DESPUÉS del deporte) */}
         <div className="mb-6">
-          <label className="text-lg font-bold text-secondary-900 mb-3 block">
+          <label className="flex items-center gap-2 mb-3 text-xs font-bold tracking-wide uppercase text-secondary-500">
+            <MapPin className="w-4 h-4 text-primary-600" />
             ¿Dónde quieres jugar?
           </label>
-          <div className="space-y-3">
-            {/* Departamento */}
-            <select
-              value={selectedDepartment}
-              onChange={(e) => onDepartmentSelect(e.target.value)}
-              className="w-full p-3 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 text-base"
-            >
-              <option value="">Selecciona Departamento</option>
-              {departments.map((department) => (
-                <option key={department.id} value={department.name}>
-                  {department.name}
-                </option>
-              ))}
-            </select>
-
-            {/* Provincia y Distrito */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <select
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div>
+              <p className="mb-1.5 text-[11px] font-semibold tracking-wider uppercase text-secondary-400">
+                Departamento
+              </p>
+              <PrettySelect
+                ariaLabel="Departamento"
+                value={selectedDepartment}
+                placeholder="Selecciona"
+                onChange={onDepartmentSelect}
+                options={departments.map((department) => ({
+                  value: department.name,
+                  label: department.name,
+                }))}
+              />
+            </div>
+            <div>
+              <p className="mb-1.5 text-[11px] font-semibold tracking-wider uppercase text-secondary-400">
+                Provincia
+              </p>
+              <PrettySelect
+                ariaLabel="Provincia"
                 value={selectedProvince}
-                onChange={(e) => onProvinceSelect(e.target.value)}
+                placeholder="Selecciona"
                 disabled={!selectedDepartment}
-                className="w-full p-3 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-secondary-100 text-base"
-              >
-                <option value="">Selecciona Provincia</option>
-                {provinces.map((province) => (
-                  <option key={province.id} value={province.name}>
-                    {province.name}
-                  </option>
-                ))}
-              </select>
-
-              <select
+                onChange={onProvinceSelect}
+                options={provinces.map((province) => ({
+                  value: province.name,
+                  label: province.name,
+                }))}
+              />
+            </div>
+            <div>
+              <p className="mb-1.5 text-[11px] font-semibold tracking-wider uppercase text-secondary-400">
+                Distrito
+              </p>
+              <PrettySelect
+                ariaLabel="Distrito"
                 value={selectedDistrict}
-                onChange={(e) => onDistrictSelect(e.target.value)}
+                placeholder="Selecciona"
                 disabled={!selectedProvince}
-                className="w-full p-3 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-secondary-100 text-base"
-              >
-                <option value="">Selecciona Distrito</option>
-                {districts.map((district) => (
-                  <option key={district.id} value={district.name}>
-                    {district.name}
-                  </option>
-                ))}
-              </select>
+                onChange={onDistrictSelect}
+                options={districts.map((district) => ({
+                  value: district.name,
+                  label: district.name,
+                }))}
+              />
             </div>
           </div>
         </div>
+        </>
+        )}
 
         {/* Fecha y Rango de Búsqueda */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-          {/* Calendario */}
+        <div className="grid grid-cols-1 gap-6 mb-6 md:grid-cols-2">
           <div>
-            <label className="text-lg font-bold text-secondary-900 mb-3 block">
-              Selecciona Fecha
-            </label>
-            <div className="rounded-lg p-4" style={{ backgroundColor: '#2d2d2d' }}>
-              <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center justify-between mb-3">
+              <label className="flex items-center gap-2 text-xs font-bold tracking-wide uppercase text-secondary-500">
+                <CalendarDays className="w-4 h-4 text-primary-600" />
+                Seleccionar fecha
+              </label>
+              {dateLabel && (
+                <span className="px-3 py-1 text-[11px] font-bold tracking-wide uppercase rounded-full text-primary-700 bg-primary-50">
+                  {dateLabel}
+                </span>
+              )}
+            </div>
+            <div className="p-3 bg-white border rounded-2xl border-secondary-100">
+              <div className="flex items-center justify-between px-2 py-2 mb-3 text-white rounded-xl bg-primary-600">
                 <button
+                  type="button"
                   onClick={handlePreviousMonth}
-                  className="p-2 hover:bg-gray-700 rounded transition-colors"
+                  className="p-1.5 rounded-full hover:bg-white/15"
                 >
-                  <ChevronLeft className="w-5 h-5 text-white" />
+                  <ChevronLeft className="w-5 h-5" />
                 </button>
-                <span className="font-bold text-white">
+                <span className="text-sm font-bold">
                   {monthNames[currentMonth]} {currentYear}
                 </span>
                 <button
+                  type="button"
                   onClick={handleNextMonth}
-                  className="p-2 hover:bg-gray-700 rounded transition-colors"
+                  className="p-1.5 rounded-full hover:bg-white/15"
                 >
-                  <ChevronRight className="w-5 h-5 text-white" />
+                  <ChevronRight className="w-5 h-5" />
                 </button>
               </div>
 
-              {/* Días de la semana */}
-              <div className="grid grid-cols-7 gap-1 mb-2">
+              <div className="grid grid-cols-7 gap-1 mb-1">
                 {weekDays.map((day) => (
-                  <div key={day} className="text-center text-xs font-medium text-gray-400 py-1">
+                  <div key={day} className="py-1 text-xs font-medium text-center text-secondary-400">
                     {day.charAt(0)}
                   </div>
                 ))}
               </div>
 
-              {/* Días del calendario */}
               <div className="grid grid-cols-7 gap-1">
                 {generateCalendar().map((day, index) => (
                   <button
                     key={index}
+                    type="button"
                     onClick={() => {
                       if (day.isCurrentMonth && !day.isPast) {
                         onDateSelect(day.date.toISOString().split('T')[0])
                       }
                     }}
                     disabled={!day.isCurrentMonth || day.isPast}
-                    className={`
-                      aspect-square flex items-center justify-center text-sm rounded transition-all
-                      ${!day.isCurrentMonth ? 'text-gray-600 cursor-default' : ''}
-                      ${day.isPast && day.isCurrentMonth ? 'text-gray-600 cursor-not-allowed' : ''}
-                      ${day.isSelected ? 'text-white font-bold' : 'text-white hover:bg-gray-700'}
-                    `}
-                    style={{
-                      backgroundColor: day.isSelected ? '#22c55e' : 'transparent',
-                    }}
+                    className={`flex items-center justify-center text-sm rounded-lg aspect-square transition-all ${
+                      !day.isCurrentMonth ? 'text-secondary-300 cursor-default' : ''
+                    } ${day.isPast && day.isCurrentMonth ? 'text-secondary-300 cursor-not-allowed' : ''} ${
+                      day.isSelected
+                        ? 'font-bold text-white bg-primary-600'
+                        : 'text-secondary-800 hover:bg-primary-50'
+                    }`}
                   >
                     {day.day}
                   </button>
@@ -237,82 +324,102 @@ const FilterPanel = ({
             </div>
           </div>
 
-          {/* Rango de Búsqueda */}
           <div>
-            <label className="text-lg font-bold text-secondary-900 mb-3 block">
-              Rango de Búsqueda
-            </label>
-            <div className="space-y-3">
-              <div>
-                <select
-                  value={startTime}
-                  onChange={(e) => onStartTimeChange(e.target.value)}
-                  className="w-full p-3 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 text-base"
+            <div className="flex items-center justify-between mb-3">
+              <label className="flex items-center gap-2 text-xs font-bold tracking-wide uppercase text-secondary-500">
+                <Clock className="w-4 h-4 text-primary-600" />
+                Rango de horas
+              </label>
+              {(startTime || endTime) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onStartTimeChange('')
+                    onEndTimeChange('')
+                  }}
+                  className="text-xs font-semibold text-secondary-500 hover:text-primary-700"
                 >
-                  <option value="">Desde</option>
-                  {timeRanges.slice(0, -1).map((time) => (
-                    <option key={time.id} value={time.startTime}>
-                      {time.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <select
-                  value={endTime}
-                  onChange={(e) => onEndTimeChange(e.target.value)}
-                  disabled={!startTime}
-                  className="w-full p-3 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-secondary-100 text-base"
-                >
-                  <option value="">Hasta</option>
-                  {timeRanges
-                    .filter((time) => {
-                      if (!startTime) return false
-                      return time.startTime > startTime
-                    })
-                    .map((time) => (
-                      <option key={time.id} value={time.startTime}>
-                        {time.label}
-                      </option>
-                    ))}
-                </select>
+                  Limpiar
+                </button>
+              )}
+            </div>
+            <div className="p-3 bg-white border rounded-2xl border-secondary-100">
+              <p className="mb-3 text-sm text-secondary-500">
+                {!startTime && 'Toca la hora de inicio y luego la hora de fin.'}
+                {startTime && !endTime && `Inicio ${timeLabel(startTime)}. Ahora toca hasta qué hora.`}
+                {startTime && endTime && (
+                  <>
+                    De <span className="font-bold text-secondary-900">{timeLabel(startTime)}</span> a{' '}
+                    <span className="font-bold text-secondary-900">{timeLabel(endTime)}</span>
+                    {spanHours > 0 && (
+                      <span className="font-semibold text-primary-700">
+                        {' '}
+                        · {spanHours === 1 ? '1 hora' : `${spanHours} horas`}
+                      </span>
+                    )}
+                  </>
+                )}
+              </p>
+              <div
+                role="group"
+                aria-label="Rango de horas"
+                className="grid grid-cols-4 gap-1.5 sm:grid-cols-6"
+              >
+                {timeRanges
+                  .filter((time) => time.startTime >= '06:00' && time.startTime <= '23:00')
+                  .map((time) => {
+                  const value = time.startTime
+                  const isStart = value === startTime
+                  const isEnd = Boolean(endTime) && value === endTime
+                  const inRange = Boolean(endTime) && value > startTime && value < endTime
+                  const selected = isStart || isEnd || inRange
+                  return (
+                    <button
+                      key={time.id || value}
+                      type="button"
+                      aria-pressed={selected}
+                      aria-label={time.label}
+                      onClick={() => handleHourTap(value)}
+                      className={`min-h-10 px-1 text-xs font-bold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 ${
+                        isStart || isEnd
+                          ? 'text-white bg-primary-600'
+                          : inRange
+                            ? 'text-primary-800 bg-primary-100'
+                            : 'text-secondary-700 bg-secondary-50 hover:bg-primary-50 hover:text-primary-700'
+                      }`}
+                    >
+                      {shortHour(value)}
+                    </button>
+                  )
+                })}
               </div>
             </div>
           </div>
         </div>
 
-        {/* Botón de búsqueda */}
-        <button
-          onClick={onSearch}
-          disabled={!canSearch}
-          className={`w-full py-4 rounded-xl font-bold text-lg transition-all ${
-            canSearch
-              ? 'text-white shadow-lg'
-              : 'bg-secondary-200 text-secondary-400 cursor-not-allowed'
-          }`}
-          style={{
-            backgroundColor: canSearch ? '#22c55e' : '#e5e7eb',
-          }}
-          onMouseEnter={(e) => {
-            if (canSearch) {
-              e.currentTarget.style.backgroundColor = '#16a34a'
-            }
-          }}
-          onMouseLeave={(e) => {
-            if (canSearch) {
-              e.currentTarget.style.backgroundColor = '#22c55e'
-            }
-          }}
-        >
-          Buscar Canchas Disponibles
-        </button>
-
-        {/* Contador de resultados */}
         {canSearch && visibleFieldsCount > 0 && (
-          <p className="text-center mt-3 text-green-700 font-medium">
-            {visibleFieldsCount} canchas encontradas
+          <p className="mb-4 text-sm font-medium text-center text-primary-700">
+            {visibleFieldsCount === 1
+              ? '1 cancha encontrada'
+              : `${visibleFieldsCount} canchas encontradas`}
           </p>
         )}
+
+        <div className="flex justify-end pt-2">
+          <button
+            type="button"
+            onClick={onSearch}
+            disabled={!canSearch}
+            className={`inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 text-sm font-bold rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 ${
+              canSearch
+                ? 'text-white bg-primary-600 hover:bg-primary-700'
+                : 'text-secondary-500 bg-secondary-200 cursor-not-allowed'
+            }`}
+          >
+            Buscar
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </div>
   )

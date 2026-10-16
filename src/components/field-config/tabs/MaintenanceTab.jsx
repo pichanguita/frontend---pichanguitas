@@ -1,5 +1,6 @@
 import React from 'react'
 import { Plus, Trash2, Wrench } from 'lucide-react'
+import SystemSelect from '../../common/SystemSelect'
 
 const MaintenanceTab = ({ maintenanceSchedule, onAdd, onUpdate, onRemove }) => {
   return (
@@ -64,7 +65,7 @@ const MaintenanceTab = ({ maintenanceSchedule, onAdd, onUpdate, onRemove }) => {
 
                 <div>
                   <label className="block text-sm font-medium text-secondary-700 mb-1">Tipo</label>
-                  <select
+                  <SystemSelect
                     value={maintenance.type}
                     onChange={(e) => onUpdate(maintenance.id, 'type', e.target.value)}
                     className="w-full px-3 py-2 border border-secondary-300 rounded-lg focus:outline-none focus:border-primary-500"
@@ -72,7 +73,7 @@ const MaintenanceTab = ({ maintenanceSchedule, onAdd, onUpdate, onRemove }) => {
                     <option value="scheduled">Programado</option>
                     <option value="emergency">Emergencia</option>
                     <option value="improvement">Mejora</option>
-                  </select>
+                  </SystemSelect>
                 </div>
 
                 <div>
