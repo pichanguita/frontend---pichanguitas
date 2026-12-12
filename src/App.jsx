@@ -10,6 +10,8 @@ import ResetPasswordPage from './pages/ResetPasswordPage'
 import ReserveByQrPage from './pages/ReserveByQrPage'
 import ToastNotification from './components/ToastNotification'
 import BadgeUnlockedNotification from './components/BadgeUnlockedNotification'
+import ForcePasswordChange from './components/ForcePasswordChange'
+import useAuthStore from './store/authStore'
 import { APP_CONFIG } from '@/config/app.config'
 import { installAuthInterceptor } from '@/utils/authInterceptor'
 import { useSessionWatcher } from '@/hooks'
@@ -23,6 +25,12 @@ function App() {
   // Vigilancia proactiva de expiración de sesión (sin depender de peticiones):
   // expulsa al login en el instante exacto en que vence el JWT.
   useSessionWatcher()
+
+  // Con cambio de contraseña pendiente el backend rechaza todo lo demás:
+  // no montar las rutas (evita peticiones que fallarían) hasta que la cambie.
+  const mustChangePassword = useAuthStore(
+    (state) => state.isAuthenticated && state.user?.mustChangePassword === true
+  )
 
   // Migrar localStorage solo cuando la versión guardada es distinta y válida.
   // No recargar en la primera visita: no hay nada que migrar y un reload
@@ -49,19 +57,23 @@ function App() {
     <Router>
       <ToastNotification />
       <BadgeUnlockedNotification />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/admin" element={<AdminPage />} />
-        <Route path="/admin/register" element={<AdminRegistration />} />
-        <Route path="/cliente" element={<ClientPanel />} />
-        <Route path="/mis-reservas" element={<MyReservations />} />
-        <Route path="/reservar/:ownerSlug/:fieldSlug" element={<ReserveByQrPage />} />
-        <Route path="/reservar/:fieldId" element={<ReserveByQrPage />} />
-        <Route path="/forgot-password" element={<ResetPasswordPage />} />
-        <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      {mustChangePassword ? (
+        <ForcePasswordChange />
+      ) : (
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/admin/register" element={<AdminRegistration />} />
+          <Route path="/cliente" element={<ClientPanel />} />
+          <Route path="/mis-reservas" element={<MyReservations />} />
+          <Route path="/reservar/:ownerSlug/:fieldSlug" element={<ReserveByQrPage />} />
+          <Route path="/reservar/:fieldId" element={<ReserveByQrPage />} />
+          <Route path="/forgot-password" element={<ResetPasswordPage />} />
+          <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      )}
     </Router>
   )
 }

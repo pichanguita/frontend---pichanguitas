@@ -91,7 +91,7 @@ export const useClientLogin = (authStore, defaultMode = 'login') => {
       Swal.fire({
         icon: 'success',
         title: '¡Cuenta creada!',
-        html: `Tu cuenta ha sido creada exitosamente.<br><br><strong>Tu contraseña es tu DNI:</strong> ${registerData.dni}`,
+        html: `Tu cuenta ha sido creada exitosamente.<br><br><strong>Tu contraseña temporal es tu DNI:</strong> ${registerData.dni}<br>Al iniciar sesión te pediremos cambiarla.`,
         confirmButtonColor: '#22c55e',
       }).then(() => {
         setIsLoginMode(true)

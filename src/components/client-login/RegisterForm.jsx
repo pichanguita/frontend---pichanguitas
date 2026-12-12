@@ -104,7 +104,8 @@ const RegisterForm = ({ registerData, setRegisterData, errors, isLoading, onSubm
         <div className="text-sm text-blue-900">
           <p className="font-semibold">Tu contraseña será tu DNI</p>
           <p className="text-blue-700/80">
-            Podrás iniciar sesión usando tu número de teléfono y tu DNI como contraseña.
+            Inicia sesión con tu teléfono y tu DNI. En tu primer ingreso te pediremos crear una
+            contraseña nueva.
           </p>
         </div>
       </div>

@@ -41,6 +41,7 @@ export const createAuthActions = (set, get) => ({
           customerId: user.customerId || null, // ID del customer para filtrar reservas
           isActive: user.isActive !== false,
           managedFields: user.managedFields || [],
+          mustChangePassword: user.mustChangePassword === true,
           lastLogin: new Date().toISOString(),
         },
         token,
@@ -66,6 +67,20 @@ export const createAuthActions = (set, get) => ({
       user: null,
       token: null,
     })
+  },
+
+  // El backend exige cambiar la contraseña antes de operar (AUTH_PASSWORD_CHANGE_REQUIRED)
+  requirePasswordChange: () => {
+    const { user } = get()
+    if (!user || user.mustChangePassword) return
+    set({ user: { ...user, mustChangePassword: true } })
+  },
+
+  // La contraseña obligatoria ya se cambió en el backend
+  completePasswordChange: () => {
+    const { user } = get()
+    if (!user) return
+    set({ user: { ...user, mustChangePassword: false } })
   },
 
   // Obtener tiempo restante de bloqueo

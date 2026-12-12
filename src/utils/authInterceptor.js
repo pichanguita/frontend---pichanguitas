@@ -12,7 +12,8 @@
  */
 
 import { API_CONFIG } from '@/config/api.config'
-import { SESSION_INVALIDATION_CODES } from '@/config/authErrorCodes'
+import { AUTH_ERROR_CODES, SESSION_INVALIDATION_CODES } from '@/config/authErrorCodes'
+import useAuthStore from '@/store/authStore'
 import { expelToLogin } from './sessionExpulsion'
 
 const INSTALLED_FLAG = '__pichanguitasAuthInterceptorInstalled__'
@@ -29,21 +30,21 @@ const isApiRequest = (input) => {
 }
 
 /**
- * Devuelve true si la respuesta corresponde a una sesión inválida/expirada.
- * Se apoya en el `code` estable de authMiddleware. Se clona la respuesta para
- * no consumir el body original que leerá el servicio que hizo la petición.
+ * Devuelve el `code` de authMiddleware si la respuesta es un 401/403 con body
+ * parseable, o null. Se clona la respuesta para no consumir el body original
+ * que leerá el servicio que hizo la petición.
  */
-const isAuthFailure = async (response) => {
-  if (response.status !== 401 && response.status !== 403) return false
+const getAuthErrorCode = async (response) => {
+  if (response.status !== 401 && response.status !== 403) return null
 
   try {
     const clone = response.clone()
     const data = await clone.json()
-    return SESSION_INVALIDATION_CODES.has(data?.code)
+    return data?.code || null
   } catch {
     // Sin body parseable no podemos afirmar que sea una falla de sesión;
     // evitamos cerrar sesión ante 403 de permisos u otros errores.
-    return false
+    return null
   }
 }
 
@@ -57,6 +58,7 @@ export const installAuthInterceptor = () => {
     const apiCall = isApiRequest(input)
     const isUpload = typeof FormData !== 'undefined' && init?.body instanceof FormData
     let timeoutId
+    let timedOut = false
     let nextInit = init
 
     // Si el backend no responde, la petición no puede quedar colgada: los
@@ -64,18 +66,33 @@ export const installAuthInterceptor = () => {
     // su propia duración.
     if (apiCall && !isUpload && !init?.signal) {
       const controller = new AbortController()
-      timeoutId = setTimeout(() => controller.abort(), API_CONFIG.TIMEOUT)
+      timeoutId = setTimeout(() => {
+        timedOut = true
+        controller.abort()
+      }, API_CONFIG.TIMEOUT)
       nextInit = { ...init, signal: controller.signal }
     }
 
     try {
       const response = await originalFetch(input, nextInit)
 
-      if (apiCall && (await isAuthFailure(response))) {
-        expelToLogin()
+      if (apiCall) {
+        const code = await getAuthErrorCode(response)
+        if (SESSION_INVALIDATION_CODES.has(code)) {
+          expelToLogin()
+        } else if (code === AUTH_ERROR_CODES.PASSWORD_CHANGE_REQUIRED) {
+          // La sesión sigue siendo válida: App muestra la pantalla de cambio obligatorio
+          useAuthStore.getState().requirePasswordChange()
+        }
       }
 
       return response
+    } catch (error) {
+      // Mensaje legible en vez de "signal is aborted without reason"
+      if (timedOut) {
+        throw new Error('El servidor tardó demasiado en responder. Intenta nuevamente.')
+      }
+      throw error
     } finally {
       if (timeoutId) clearTimeout(timeoutId)
     }
