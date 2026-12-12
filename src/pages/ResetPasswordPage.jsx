@@ -8,6 +8,7 @@ import {
   verifyResetToken,
   resetPassword,
 } from '../services/auth/passwordResetService'
+import { isValidPassword, PASSWORD_POLICY_MESSAGE } from '../utils/passwordPolicy'
 
 /**
  * Pagina de recuperacion de contrasena
@@ -200,8 +201,8 @@ const ResetForm = ({ token, navigate }) => {
     const newErrors = {}
     if (!password) {
       newErrors.password = 'La contraseña es requerida'
-    } else if (password.length < 6) {
-      newErrors.password = 'Mínimo 6 caracteres'
+    } else if (!isValidPassword(password)) {
+      newErrors.password = PASSWORD_POLICY_MESSAGE
     }
     if (!confirmPassword) {
       newErrors.confirmPassword = 'Confirma tu contraseña'
@@ -325,7 +326,7 @@ const ResetForm = ({ token, navigate }) => {
                 className={`block w-full pl-10 pr-10 py-2.5 border-2 rounded-xl focus:outline-none transition-colors text-sm sm:text-base ${
                   errors.password ? 'border-red-300 focus:border-red-500 bg-red-50' : 'border-gray-200 focus:border-green-500'
                 }`}
-                placeholder="Mínimo 6 caracteres"
+                placeholder="Mín. 8, mayúscula, número y símbolo"
                 disabled={isLoading}
               />
               <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute inset-y-0 right-0 pr-3 flex items-center">

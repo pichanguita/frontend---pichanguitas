@@ -3,6 +3,7 @@ import { User, Phone, Mail, Lock, Save, AlertCircle, Eye, EyeOff } from 'lucide-
 import { motion } from 'framer-motion'
 import useAuthStore from '../store/authStore'
 import Swal from 'sweetalert2'
+import { isValidPassword, PASSWORD_POLICY_MESSAGE } from '../utils/passwordPolicy'
 
 const MyProfileView = () => {
   const { user, updateUserProfile, changePassword } = useAuthStore()
@@ -93,8 +94,8 @@ const MyProfileView = () => {
 
     if (!passwordData.newPassword) {
       newErrors.newPassword = 'La nueva contraseña es obligatoria'
-    } else if (passwordData.newPassword.length < 8) {
-      newErrors.newPassword = 'La contraseña debe tener al menos 8 caracteres'
+    } else if (!isValidPassword(passwordData.newPassword)) {
+      newErrors.newPassword = PASSWORD_POLICY_MESSAGE
     }
 
     if (passwordData.newPassword !== passwordData.confirmPassword) {
@@ -365,7 +366,7 @@ const MyProfileView = () => {
                 className={`w-full px-3 py-2 sm:px-4 sm:py-3 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm sm:text-base ${
                   errors.newPassword ? 'border-red-500' : 'border-gray-300'
                 }`}
-                placeholder="Mínimo 8 caracteres"
+                placeholder="Mín. 8, mayúscula, número y símbolo"
               />
               {errors.newPassword && (
                 <p className="text-red-500 text-xs sm:text-sm mt-1 flex items-center gap-1">

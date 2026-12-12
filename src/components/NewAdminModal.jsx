@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { X, User, Mail, Lock, Eye, EyeOff, Shield, AlertCircle } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Swal from 'sweetalert2'
+import { isValidPassword, PASSWORD_POLICY_MESSAGE } from '../utils/passwordPolicy'
 
 const NewAdminModal = ({ isOpen, onClose, onSave }) => {
   const [formData, setFormData] = useState({
@@ -61,10 +62,8 @@ const NewAdminModal = ({ isOpen, onClose, onSave }) => {
     // Validar contraseña
     if (!formData.password) {
       newErrors.password = 'La contraseña es requerida'
-    } else if (formData.password.length < 8) {
-      newErrors.password = 'La contraseña debe tener al menos 8 caracteres'
-    } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(formData.password)) {
-      newErrors.password = 'Debe contener al menos una mayúscula, una minúscula y un número'
+    } else if (!isValidPassword(formData.password)) {
+      newErrors.password = PASSWORD_POLICY_MESSAGE
     }
 
     // Validar confirmación de contraseña

@@ -62,7 +62,7 @@ const CredentialsStep = ({
         </div>
         {errors.password && <p className="mt-1 text-sm text-red-600">{errors.password}</p>}
         <p className="mt-1 text-xs text-secondary-500">
-          Mínimo 8 caracteres, incluye mayúsculas, minúsculas y números
+          Mínimo 8 caracteres, con una mayúscula, un número y un carácter especial
         </p>
       </div>
 

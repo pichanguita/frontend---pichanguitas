@@ -1,5 +1,6 @@
 import Swal from 'sweetalert2'
 import { Image, FileText, File } from 'lucide-react'
+import { isValidPassword, PASSWORD_POLICY_MESSAGE } from './passwordPolicy'
 
 /**
  * Validación para el paso 1: Información Personal
@@ -60,10 +61,8 @@ export const validateCredentials = (formData) => {
   }
   if (!formData.password.trim()) {
     errors.password = 'La contraseña es requerida'
-  } else if (formData.password.length < 8) {
-    errors.password = 'La contraseña debe tener al menos 8 caracteres'
-  } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(formData.password)) {
-    errors.password = 'La contraseña debe contener mayúsculas, minúsculas y números'
+  } else if (!isValidPassword(formData.password)) {
+    errors.password = PASSWORD_POLICY_MESSAGE
   }
   if (formData.password !== formData.confirmPassword) {
     errors.confirmPassword = 'Las contraseñas no coinciden'

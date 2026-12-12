@@ -26,6 +26,7 @@ import UserTable from './users/UserTable'
 import { fetchUsers, createUserAPI } from '../services/users/usersService'
 import { fetchUserActivityLogs } from '../services/activityLogs/activityLogsService'
 import { formatPhone, unformatPhone } from './NewFieldModal/utils/fieldValidators'
+import { isValidPassword, PASSWORD_POLICY_MESSAGE } from '../utils/passwordPolicy'
 
 const UsersManagementModule = () => {
   const { token, user: currentUser } = useAuthStore()
@@ -263,6 +264,16 @@ const UsersManagementModule = () => {
       return
     }
 
+    if (editFormData.newPassword && !isValidPassword(editFormData.newPassword)) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: PASSWORD_POLICY_MESSAGE,
+        confirmButtonColor: '#22c55e',
+      })
+      return
+    }
+
     setIsUpdating(true)
 
     try {
@@ -282,7 +293,7 @@ const UsersManagementModule = () => {
       await updateUserAPI(selectedUser.id, updatePayload, authToken)
 
       // 2. Si hay nueva contraseña, actualizarla
-      if (editFormData.newPassword && editFormData.newPassword.length >= 6) {
+      if (editFormData.newPassword) {
         await changePasswordAPI(
           selectedUser.id,
           {
@@ -949,9 +960,9 @@ const UsersManagementModule = () => {
                     )}
                   </button>
                 </div>
-                {editFormData.newPassword && editFormData.newPassword.length < 6 && (
+                {editFormData.newPassword && !isValidPassword(editFormData.newPassword) && (
                   <p className="text-xs text-red-600 mt-1">
-                    La contraseña debe tener al menos 6 caracteres
+                    {PASSWORD_POLICY_MESSAGE}
                   </p>
                 )}
               </div>
