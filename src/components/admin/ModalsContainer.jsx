@@ -91,12 +91,8 @@ const ModalsContainer = ({
       })
     } catch (error) {
       console.error('❌ Error al crear reserva:', error)
-      await Swal.fire({
-        icon: 'error',
-        title: 'Error',
-        text: error.message || 'No se pudo crear la reserva. Intenta nuevamente.',
-        confirmButtonColor: '#22c55e',
-      })
+      // Relanzar: el formulario muestra el error y se mantiene abierto con los datos
+      throw error
     }
   }
 

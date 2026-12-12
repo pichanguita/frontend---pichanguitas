@@ -23,7 +23,9 @@ const WhatsAppFloat = () => {
 
   if (!whatsapp?.url) return null
 
-  const href = whatsapp.isPhone ? `https://wa.me/${whatsapp.url}` : whatsapp.url
+  // wa.me solo acepta dígitos (sin +, espacios ni guiones); un número suelto también es teléfono
+  const isNumber = whatsapp.isPhone || /^\+?[\d\s-]+$/.test(whatsapp.url)
+  const href = isNumber ? `https://wa.me/${whatsapp.url.replace(/\D/g, '')}` : whatsapp.url
 
   return (
     <a

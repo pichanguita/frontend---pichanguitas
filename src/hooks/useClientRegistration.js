@@ -168,7 +168,8 @@ export const useClientRegistration = (selectedDate, isOpen, onSave, onClose) => 
     }
 
     if (name === 'advanceAmount') {
-      const cleaned = String(value).replace(/[^\d.]/g, '')
+      // Teclados en español escriben la coma como separador decimal
+      const cleaned = String(value).replace(/,/g, '.').replace(/[^\d.]/g, '')
       const [whole, ...decimals] = cleaned.split('.')
       const next = decimals.length ? `${whole}.${decimals.join('').slice(0, 2)}` : whole
       setFormData((prev) => ({

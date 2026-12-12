@@ -249,6 +249,12 @@ const useAdminRegistrationForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault()
 
+    // Enter en un input de los pasos 1-3 dispara el submit del formulario: avanzar en su lugar
+    if (currentStep < 4) {
+      handleNext()
+      return
+    }
+
     const stepErrors = validateStep(4, formData)
     setErrors(stepErrors)
 

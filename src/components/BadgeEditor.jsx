@@ -271,6 +271,7 @@ const BadgeEditor = ({ badge, onClose }) => {
               Criterio de asignación *
             </label>
             <SystemSelect
+              error={!!errors.criteriaId}
               value={formData.criteriaId ?? ''}
               onChange={(e) => handleCriteriaChange(parseInt(e.target.value, 10) || null)}
               className={`w-full px-4 py-2 border-2 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white ${

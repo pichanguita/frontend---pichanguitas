@@ -27,6 +27,8 @@ const FieldsGrid = ({ fields, onFieldClick }) => {
 
   return (
     <motion.div
+      // Remontar al expandir: las tarjetas nuevas no heredan el whileInView ya disparado
+      key={showAll ? 'all' : 'preview'}
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"

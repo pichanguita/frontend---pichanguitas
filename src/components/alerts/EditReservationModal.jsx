@@ -77,7 +77,6 @@ const EditReservationModal = ({ isOpen, reservation, fields, onSave, onClose, on
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                   required
                 >
-                  <option value="">Seleccionar cancha</option>
                   {fields.map((field) => (
                     <option key={field.id} value={field.id}>
                       {field.name}

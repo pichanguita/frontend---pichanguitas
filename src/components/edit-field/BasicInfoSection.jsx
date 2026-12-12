@@ -88,6 +88,7 @@ const BasicInfoSection = ({
             </div>
           ) : (
             <SystemSelect
+              error={!!errors.departamento}
               name="departamento"
               value={formData.departamento}
               onChange={handleInputChange}
@@ -128,6 +129,7 @@ const BasicInfoSection = ({
             Provincia <span className="text-red-500">*</span>
           </label>
           <SystemSelect
+            error={!!errors.provincia}
             name="provincia"
             value={formData.provincia}
             onChange={handleInputChange}
@@ -171,6 +173,7 @@ const BasicInfoSection = ({
             Distrito <span className="text-red-500">*</span>
           </label>
           <SystemSelect
+            error={!!errors.distrito}
             name="distrito"
             value={formData.distrito}
             onChange={handleInputChange}

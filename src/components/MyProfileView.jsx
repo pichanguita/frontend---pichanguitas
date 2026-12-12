@@ -44,8 +44,10 @@ const MyProfileView = () => {
       newErrors.email = 'El correo electrónico no es válido'
     }
 
-    if (!/^\d{9}$/.test(profileData.phone.trim())) {
-      newErrors.phone = 'El teléfono debe tener 9 dígitos'
+    // El cliente inicia sesión con su teléfono; los admins pueden no tenerlo
+    const phone = profileData.phone.trim()
+    if (phone ? !/^9\d{8}$/.test(phone) : user?.role === 'customer') {
+      newErrors.phone = 'El teléfono debe tener 9 dígitos y comenzar con 9'
     }
 
     if (Object.keys(newErrors).length > 0) {
@@ -57,7 +59,7 @@ const MyProfileView = () => {
       await updateUserProfile({
         name: profileData.name.trim(),
         email: profileData.email || null,
-        phone: profileData.phone.trim(),
+        phone: profileData.phone.trim() || null,
       })
 
       Swal.fire({

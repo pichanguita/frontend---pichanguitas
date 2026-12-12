@@ -141,6 +141,7 @@ const LocationMap = ({ coordinates, currentAddress, onLocationUpdate }) => {
                     Resultados encontrados ({searchResults.length})
                   </span>
                   <button
+                    type="button"
                     onClick={closeSearchResults}
                     className="text-secondary-400 hover:text-secondary-600"
                   >

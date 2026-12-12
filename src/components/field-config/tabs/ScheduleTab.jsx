@@ -45,7 +45,7 @@ const ScheduleTab = ({ schedule = {}, onScheduleChange, daysOfWeek }) => {
   const copyDayTo = (sourceKey, targetKeys) => {
     const source = schedule[sourceKey] || {}
     const next = {
-      isOpen: source.isOpen !== false,
+      isOpen: Boolean(source.isOpen),
       openTime: normalizeTime(source.openTime, DEFAULT_SCHEDULE_OPEN_TIME),
       closeTime: normalizeTime(source.closeTime, DEFAULT_SCHEDULE_CLOSE_TIME),
     }

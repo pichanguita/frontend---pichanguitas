@@ -16,7 +16,9 @@ const averageOpenHours = (visibleFields) => {
     const [openH, openM] = String(day.openTime).slice(0, 5).split(':').map(Number)
     const [closeH, closeM] = String(day.closeTime).slice(0, 5).split(':').map(Number)
     if ([openH, openM, closeH, closeM].some((n) => Number.isNaN(n))) return null
-    const minutes = closeH * 60 + closeM - (openH * 60 + openM)
+    // Cierre a medianoche (00:00) o pasada: cuenta hasta el día siguiente
+    const raw = closeH * 60 + closeM - (openH * 60 + openM)
+    const minutes = raw <= 0 ? raw + 1440 : raw
     return minutes > 0 ? minutes / 60 : null
   }
 

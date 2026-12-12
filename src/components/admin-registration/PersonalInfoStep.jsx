@@ -155,6 +155,7 @@ const PersonalInfoStep = ({
             <div>
               <label className="pg-label">Departamento *</label>
               <SystemSelect
+                error={!!errors.department}
                 name="department"
                 value={formData.department}
                 onChange={onInputChange}
@@ -178,6 +179,7 @@ const PersonalInfoStep = ({
             <div>
               <label className="pg-label">Provincia *</label>
               <SystemSelect
+                error={!!errors.city}
                 name="city"
                 value={formData.city}
                 onChange={onInputChange}
@@ -199,6 +201,7 @@ const PersonalInfoStep = ({
             <div>
               <label className="pg-label">Distrito *</label>
               <SystemSelect
+                error={!!errors.district}
                 name="district"
                 value={formData.district}
                 onChange={onInputChange}

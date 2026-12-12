@@ -2,6 +2,11 @@ import Swal from 'sweetalert2'
 import { Image, FileText, File } from 'lucide-react'
 import { isValidPassword, PASSWORD_POLICY_MESSAGE } from './passwordPolicy'
 
+// El backend decodifica la contraseña como UTF-8; btoa solo acepta Latin-1
+// (con ñ o tildes llegaría otra contraseña y con € o emojis lanzaría error).
+const encodeBase64Utf8 = (text) =>
+  btoa(Array.from(new window.TextEncoder().encode(text), (byte) => String.fromCharCode(byte)).join(''))
+
 /**
  * Validación para el paso 1: Información Personal
  */
@@ -337,7 +342,7 @@ export const prepareRegistrationData = (formData) => {
 
     // Credenciales (password codificada en base64 — se rehashea al aprobar)
     credentialsUsername: formData.username,
-    credentialsPassword: btoa(formData.password),
+    credentialsPassword: encodeBase64Utf8(formData.password),
   }
 }
 

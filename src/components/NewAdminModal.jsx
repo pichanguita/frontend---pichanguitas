@@ -48,8 +48,8 @@ const NewAdminModal = ({ isOpen, onClose, onSave }) => {
       newErrors.username = 'El nombre de usuario es requerido'
     } else if (formData.username.trim().length < 3) {
       newErrors.username = 'El nombre de usuario debe tener al menos 3 caracteres'
-    } else if (!/^[a-zA-Z0-9_]+$/.test(formData.username)) {
-      newErrors.username = 'Solo se permiten letras, números y guiones bajos'
+    } else if (!/^[A-Za-z0-9]+$/.test(formData.username)) {
+      newErrors.username = 'Solo se permiten letras y números, sin espacios'
     }
 
     // Validar email

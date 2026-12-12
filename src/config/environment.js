@@ -21,7 +21,11 @@ const isRailway =
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1'])
 
-const trimOrigin = (value) => String(value || '').trim().replace(/\/+$/, '')
+const trimOrigin = (value) => {
+  const origin = String(value || '').trim().replace(/\/+$/, '')
+  // Sin esquema ("pichanguitas.com") el QR no se abre como enlace
+  return origin && !/^https?:\/\//i.test(origin) ? `https://${origin}` : origin
+}
 
 /**
  * Origen público para enlaces que se comparten (QR de cancha, copiar link).

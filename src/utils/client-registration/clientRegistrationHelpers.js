@@ -352,9 +352,10 @@ export const validateReservationData = (formData, field = null) => {
   }
 
   if (formData.paymentStatus === 'advance') {
-    if (!formData.advanceAmount || formData.advanceAmount <= 0) {
+    const advance = parseFloat(formData.advanceAmount)
+    if (!Number.isFinite(advance) || advance <= 0) {
       errors.advanceAmount = 'Debe ingresar un monto de adelanto válido'
-    } else if (parseFloat(formData.advanceAmount) >= formData.totalAmount) {
+    } else if (advance >= formData.totalAmount) {
       errors.advanceAmount = 'El adelanto debe ser menor al monto total'
     }
   }

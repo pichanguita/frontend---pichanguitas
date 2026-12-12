@@ -103,6 +103,7 @@ const ReservationDataForm = ({
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Cancha *</label>
           <SystemSelect
+            error={!!errors.fieldId}
             name="fieldId"
             value={formData.fieldId}
             onChange={onChange}
@@ -212,6 +213,7 @@ const ReservationDataForm = ({
             <div className="relative">
               <Clock className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" />
               <SystemSelect
+                error={!!errors.startTime}
                 name="startTime"
                 value={formData.startTime}
                 onChange={onChange}
@@ -247,6 +249,7 @@ const ReservationDataForm = ({
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Hora de Fin *</label>
             <SystemSelect
+              error={!!errors.endTime}
               name="endTime"
               value={formData.endTime}
               onChange={onChange}
@@ -321,6 +324,7 @@ const ReservationDataForm = ({
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Método de Pago *</label>
             <SystemSelect
+              error={!!errors.paymentMethod}
               name="paymentMethod"
               value={formData.paymentMethod}
               onChange={onChange}
