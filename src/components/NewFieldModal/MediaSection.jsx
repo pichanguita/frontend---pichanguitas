@@ -74,19 +74,21 @@ const MediaSection = ({
                   <X className="w-4 h-4" />
                 </button>
 
-                {/* Selector de categoría */}
-                <SystemSelect
-                  value={image.category}
-                  onChange={(e) => onUpdateImageCategory(image.id, e.target.value)}
-                  className="absolute bottom-2 left-2 right-2 text-xs p-1 bg-white bg-opacity-90 rounded border border-secondary-300"
-                  disabled={isLoading}
-                >
-                  {IMAGE_CATEGORIES.map((cat) => (
-                    <option key={cat.value} value={cat.value}>
-                      {cat.label}
-                    </option>
-                  ))}
-                </SystemSelect>
+                {/* Selector de categoría (SystemSelect no recibe className: lo posiciona el contenedor) */}
+                <div className="absolute bottom-2 left-2 right-2">
+                  <SystemSelect
+                    value={image.category}
+                    onChange={(e) => onUpdateImageCategory(image.id, e.target.value)}
+                    disabled={isLoading}
+                    aria-label="Categoría de la imagen"
+                  >
+                    {IMAGE_CATEGORIES.map((cat) => (
+                      <option key={cat.value} value={cat.value}>
+                        {cat.label}
+                      </option>
+                    ))}
+                  </SystemSelect>
+                </div>
               </div>
             ))}
           </div>

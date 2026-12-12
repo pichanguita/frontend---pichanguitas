@@ -20,8 +20,9 @@ const hourLabel = (value) => {
   return `${hour12}:${String(minute).padStart(2, '0')} ${suffix}`
 }
 
-const BASE_HOURS = Array.from({ length: 18 }, (_, index) => {
-  const value = hourValue(index + 6)
+// Todo el día: hay canchas que abren de madrugada
+const BASE_HOURS = Array.from({ length: 24 }, (_, index) => {
+  const value = hourValue(index)
   return { value, label: hourLabel(value) }
 })
 

@@ -17,7 +17,7 @@ const StatusBadge = ({ status }) => {
       return (
         <span className="inline-flex items-center gap-1 px-3 py-1 text-sm font-bold text-white bg-red-600 rounded-full">
           <X className="w-3.5 h-3.5" />
-          Reservado
+          No disponible
         </span>
       )
     case 'maintenance':

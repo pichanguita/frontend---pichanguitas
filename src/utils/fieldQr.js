@@ -9,12 +9,14 @@ const slugify = (value) =>
     .replace(/^-|-$/g, '')
     .slice(0, 48)
 
-/** Dueño de la cancha. Varias canchas del mismo dueño comparten este tramo. */
+/**
+ * Dueño de la cancha. Varias canchas del mismo dueño comparten este tramo.
+ * Solo el id: el nombre real del dueño no debe quedar en un QR impreso. Los QR
+ * antiguos con nombre siguen funcionando porque la cancha se resuelve por su id.
+ */
 export const getOwnerSlug = (field) => {
   const ownerId = field?.adminId || field?.admin_id || field?.createdBy
-  const ownerName = slugify(field?.adminName || field?.admin_name)
-  if (ownerId == null || ownerId === '') return ownerName || 'dueno'
-  return ownerName ? `${ownerName}-${ownerId}` : `dueno-${ownerId}`
+  return ownerId == null || ownerId === '' ? 'dueno' : `dueno-${ownerId}`
 }
 
 /** Nombre de la cancha más su id, para que miles de nombres parecidos no choquen. */

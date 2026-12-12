@@ -96,8 +96,7 @@ const FilterPanel = ({
     return hours * 60 + minutes
   }
 
-  const timeLabel = (value) =>
-    timeRanges.find((time) => time.startTime === value)?.label || value
+  const timeLabel = (value) => timeRanges.find((time) => time.startTime === value)?.label || value
 
   const shortHour = (value) => {
     const minutes = toMinutes(value)
@@ -108,8 +107,7 @@ const FilterPanel = ({
     return `${hour12}${period}`
   }
 
-  const spanHours =
-    startTime && endTime ? (toMinutes(endTime) - toMinutes(startTime)) / 60 : null
+  const spanHours = startTime && endTime ? (toMinutes(endTime) - toMinutes(startTime)) / 60 : null
 
   const handleHourTap = (value) => {
     if (!startTime || endTime || value <= startTime) {
@@ -195,64 +193,64 @@ const FilterPanel = ({
         </div>
 
         {!pinnedField && (
-        <>
-        {/* 2. Ubicación (DESPUÉS del deporte) */}
-        <div className="mb-6">
-          <label className="flex items-center gap-2 mb-3 text-xs font-bold tracking-wide uppercase text-secondary-500">
-            <MapPin className="w-4 h-4 text-primary-600" />
-            ¿Dónde quieres jugar?
-          </label>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div>
-              <p className="mb-1.5 text-[11px] font-semibold tracking-wider uppercase text-secondary-400">
-                Departamento
-              </p>
-              <PrettySelect
-                ariaLabel="Departamento"
-                value={selectedDepartment}
-                placeholder="Selecciona"
-                onChange={onDepartmentSelect}
-                options={departments.map((department) => ({
-                  value: department.name,
-                  label: department.name,
-                }))}
-              />
+          <>
+            {/* 2. Ubicación (DESPUÉS del deporte) */}
+            <div className="mb-6">
+              <label className="flex items-center gap-2 mb-3 text-xs font-bold tracking-wide uppercase text-secondary-500">
+                <MapPin className="w-4 h-4 text-primary-600" />
+                ¿Dónde quieres jugar?
+              </label>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div>
+                  <p className="mb-1.5 text-[11px] font-semibold tracking-wider uppercase text-secondary-400">
+                    Departamento
+                  </p>
+                  <PrettySelect
+                    ariaLabel="Departamento"
+                    value={selectedDepartment}
+                    placeholder="Selecciona"
+                    onChange={onDepartmentSelect}
+                    options={departments.map((department) => ({
+                      value: department.name,
+                      label: department.name,
+                    }))}
+                  />
+                </div>
+                <div>
+                  <p className="mb-1.5 text-[11px] font-semibold tracking-wider uppercase text-secondary-400">
+                    Provincia
+                  </p>
+                  <PrettySelect
+                    ariaLabel="Provincia"
+                    value={selectedProvince}
+                    placeholder="Selecciona"
+                    disabled={!selectedDepartment}
+                    onChange={onProvinceSelect}
+                    options={provinces.map((province) => ({
+                      value: province.name,
+                      label: province.name,
+                    }))}
+                  />
+                </div>
+                <div>
+                  <p className="mb-1.5 text-[11px] font-semibold tracking-wider uppercase text-secondary-400">
+                    Distrito
+                  </p>
+                  <PrettySelect
+                    ariaLabel="Distrito"
+                    value={selectedDistrict}
+                    placeholder="Selecciona"
+                    disabled={!selectedProvince}
+                    onChange={onDistrictSelect}
+                    options={districts.map((district) => ({
+                      value: district.name,
+                      label: district.name,
+                    }))}
+                  />
+                </div>
+              </div>
             </div>
-            <div>
-              <p className="mb-1.5 text-[11px] font-semibold tracking-wider uppercase text-secondary-400">
-                Provincia
-              </p>
-              <PrettySelect
-                ariaLabel="Provincia"
-                value={selectedProvince}
-                placeholder="Selecciona"
-                disabled={!selectedDepartment}
-                onChange={onProvinceSelect}
-                options={provinces.map((province) => ({
-                  value: province.name,
-                  label: province.name,
-                }))}
-              />
-            </div>
-            <div>
-              <p className="mb-1.5 text-[11px] font-semibold tracking-wider uppercase text-secondary-400">
-                Distrito
-              </p>
-              <PrettySelect
-                ariaLabel="Distrito"
-                value={selectedDistrict}
-                placeholder="Selecciona"
-                disabled={!selectedProvince}
-                onChange={onDistrictSelect}
-                options={districts.map((district) => ({
-                  value: district.name,
-                  label: district.name,
-                }))}
-              />
-            </div>
-          </div>
-        </div>
-        </>
+          </>
         )}
 
         {/* Fecha y Rango de Búsqueda */}
@@ -292,7 +290,10 @@ const FilterPanel = ({
 
               <div className="grid grid-cols-7 gap-1 mb-1">
                 {weekDays.map((day) => (
-                  <div key={day} className="py-1 text-xs font-medium text-center text-secondary-400">
+                  <div
+                    key={day}
+                    className="py-1 text-xs font-medium text-center text-secondary-400"
+                  >
                     {day.charAt(0)}
                   </div>
                 ))}
@@ -346,11 +347,13 @@ const FilterPanel = ({
             <div className="p-3 bg-white border rounded-2xl border-secondary-100">
               <p className="mb-3 text-sm text-secondary-500">
                 {!startTime && 'Toca la hora de inicio y luego la hora de fin.'}
-                {startTime && !endTime && `Inicio ${timeLabel(startTime)}. Ahora toca hasta qué hora.`}
+                {startTime &&
+                  !endTime &&
+                  `Inicio ${timeLabel(startTime)}. Ahora toca hasta qué hora.`}
                 {startTime && endTime && (
                   <>
-                    De <span className="font-bold text-secondary-900">{timeLabel(startTime)}</span> a{' '}
-                    <span className="font-bold text-secondary-900">{timeLabel(endTime)}</span>
+                    De <span className="font-bold text-secondary-900">{timeLabel(startTime)}</span>{' '}
+                    a <span className="font-bold text-secondary-900">{timeLabel(endTime)}</span>
                     {spanHours > 0 && (
                       <span className="font-semibold text-primary-700">
                         {' '}
@@ -365,9 +368,7 @@ const FilterPanel = ({
                 aria-label="Rango de horas"
                 className="grid grid-cols-4 gap-1.5 sm:grid-cols-6"
               >
-                {timeRanges
-                  .filter((time) => time.startTime >= '06:00' && time.startTime <= '23:00')
-                  .map((time) => {
+                {timeRanges.map((time) => {
                   const value = time.startTime
                   const isStart = value === startTime
                   const isEnd = Boolean(endTime) && value === endTime
