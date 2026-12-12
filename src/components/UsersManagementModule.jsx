@@ -254,11 +254,11 @@ const UsersManagementModule = () => {
     }
 
     const phoneDigits = unformatPhone(editFormData.phone || '')
-    if (phoneDigits && phoneDigits.length !== 9) {
+    if (phoneDigits && !/^9\d{8}$/.test(phoneDigits)) {
       Swal.fire({
         icon: 'error',
         title: 'Error',
-        text: 'El teléfono debe tener 9 dígitos',
+        text: 'El teléfono debe tener 9 dígitos y comenzar con 9',
         confirmButtonColor: '#22c55e',
       })
       return
