@@ -29,7 +29,7 @@ const LocationSection = ({ formData, errors, isLoading, selectedLocation, handle
                 ? 'border-red-300 focus:border-red-500'
                 : 'border-secondary-200 focus:border-primary-500'
           }`}
-          placeholder="Ej: Jr. Lima 234, Abancay"
+          placeholder="Ej: Av. Arequipa 123, Lima"
           disabled={isLoading || selectedLocation}
           readOnly={selectedLocation}
         />

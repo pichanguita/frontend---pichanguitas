@@ -9,7 +9,7 @@ const ADVANTAGES = [
   { icon: 'light_bulb', text: 'Iluminación LED para partidos nocturnos' },
   { icon: 'shower', text: 'Vestuarios y duchas disponibles' },
   { icon: 'automobile', text: 'Estacionamiento gratuito' },
-  { icon: 'round_pushpin', text: 'Ubicaciones estratégicas en Apurímac' },
+  { icon: 'round_pushpin', text: 'Ubicaciones estratégicas en todo el Perú' },
 ]
 
 const InfoSection = () => {

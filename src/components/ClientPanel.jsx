@@ -191,7 +191,7 @@ const ClientPanel = () => {
               {/* Título y Subtítulo */}
               <div className="min-w-0 flex-1">
                 <h1 className="text-base sm:text-2xl md:text-3xl font-bold text-gray-900 truncate">
-                  Canchas Apurímac
+                  Pichanguita
                 </h1>
                 <p className="text-[11px] sm:text-sm text-gray-600 truncate">
                   Bienvenido, {user?.name}

@@ -10,7 +10,7 @@ import { resolveMediaUrl } from '../utils/mediaUrl'
 const defaultImages = {
   logo: {
     url: '/LOGO.png',
-    alt: 'Logo Canchas Apurímac',
+    alt: 'Logo Pichanguita',
     type: 'url',
     category: 'header',
   },

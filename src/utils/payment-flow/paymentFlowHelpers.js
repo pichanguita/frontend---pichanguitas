@@ -36,7 +36,9 @@ export const generateReservationData = (
       name: selectedField?.name,
       address:
         selectedField?.address ||
-        `${selectedField?.distrito}, ${selectedField?.provincia}, Apurímac`,
+        [selectedField?.distrito, selectedField?.provincia, selectedField?.departamento]
+          .filter(Boolean)
+          .join(', '),
       phone: selectedField?.phone || null,
       pricePerHour: selectedField?.pricePerHour,
       amenities: selectedField?.amenities || [],

@@ -277,7 +277,7 @@ const NewAdminModal = ({ isOpen, onClose, onSave }) => {
                             : 'border-secondary-300 focus:border-primary-500'
                         }
                       `}
-                      placeholder="carlos@canchasapurimac.com"
+                      placeholder="carlos@ejemplo.com"
                       disabled={isLoading}
                     />
                   </div>

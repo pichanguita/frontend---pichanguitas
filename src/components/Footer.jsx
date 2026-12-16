@@ -94,8 +94,8 @@ const Footer = ({ onOpenBooking }) => {
               </div>
             </div>
             <p className="max-w-xs text-sm leading-relaxed sm:text-base text-secondary-400">
-              La forma más rápida y sencilla de reservar canchas deportivas en Apurímac. Sin
-              complicaciones, solo diversión.
+              La forma más rápida y sencilla de reservar canchas deportivas en todo el Perú.
+              Sin complicaciones, solo diversión.
             </p>
           </div>
 
@@ -213,7 +213,7 @@ const Footer = ({ onOpenBooking }) => {
             © {currentYear} PICHANGUITA. Todos los derechos reservados.
           </p>
           <p className="text-xs sm:text-sm text-secondary-500">
-            Hecho con <span className="text-red-500">♥</span> para los deportistas de Apurímac
+            Hecho con <span className="text-red-500">♥</span> para los deportistas del Perú
           </p>
           {/* Enlaces legales - descomentar cuando existan las páginas
           <div className="flex mt-3 space-x-4 sm:mt-0 sm:space-x-6">

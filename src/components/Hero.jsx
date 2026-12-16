@@ -113,7 +113,7 @@ const Hero = ({ onOpenBooking }) => {
       <div className="absolute inset-0">
         <img
           src={heroBackground}
-          alt="Fondo Hero - Canchas Apurímac"
+          alt="Cancha deportiva de césped sintético"
           className="object-cover w-full h-full scale-105"
           onError={(e) => {
             const img = e.currentTarget
@@ -157,7 +157,7 @@ const Hero = ({ onOpenBooking }) => {
               <span className="absolute inline-flex w-full h-full rounded-full opacity-75 animate-ping bg-primary-400" />
               <span className="relative inline-flex w-2 h-2 rounded-full bg-primary-400" />
             </span>
-            Apurímac · Perú
+            En todo el Perú
           </motion.span>
 
           {/* Title */}
@@ -175,8 +175,8 @@ const Hero = ({ onOpenBooking }) => {
             variants={itemVariants}
             className="max-w-2xl px-2 mb-9 text-base leading-relaxed sm:mb-12 sm:text-xl text-white/85"
           >
-            ¡Reserva tu cancha de grass sintético en segundos! La plataforma más fácil y rápida de
-            Apurímac.
+            ¡Reserva tu cancha de grass sintético en segundos! La plataforma más fácil y rápida del
+            Perú.
           </motion.p>
 
           {/* CTA Buttons */}

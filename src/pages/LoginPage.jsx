@@ -98,7 +98,7 @@ const LoginPage = () => {
               <Icon3D name="soccer_ball" size={30} loading="eager" />
             </span>
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl text-secondary-900">
-              Canchas Apurímac
+              Pichanguita
             </h1>
           </div>
           <p className="text-sm sm:text-base text-secondary-500">Selecciona el tipo de acceso</p>

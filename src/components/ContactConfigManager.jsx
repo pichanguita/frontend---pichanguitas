@@ -264,7 +264,7 @@ const ContactConfigManager = () => {
               type="text"
               value={contactInfo.location}
               onChange={(e) => handleChange('location', e.target.value)}
-              placeholder="Ej: Apurímac, Perú"
+              placeholder="Ej: Lima, Perú"
               className="w-full px-4 py-3 border-2 border-secondary-200 rounded-lg focus:border-primary-500 focus:outline-none transition-colors"
             />
           </div>

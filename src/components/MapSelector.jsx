@@ -285,7 +285,7 @@ const MapSelector = ({ onLocationSelect, selectedLocation }) => {
             onChange={(e) => setSearchAddress(e.target.value)}
             onKeyPress={handleKeyPress}
             className="flex-1 px-4 py-2 border-2 border-secondary-200 rounded-lg focus:outline-none focus:border-primary-500 transition-colors duration-200"
-            placeholder="Ej: Jr. Lima 234, Abancay o Av. Arequipa 123, Lima"
+            placeholder="Ej: Av. Arequipa 123, Lima"
             disabled={isSearching}
           />
           <button

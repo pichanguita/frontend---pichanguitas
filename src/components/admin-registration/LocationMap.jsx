@@ -110,7 +110,7 @@ const LocationMap = ({ coordinates, currentAddress, onLocationUpdate }) => {
                     handleSearchAddress()
                   }
                 }}
-                placeholder="Ej: Abancay, Apurímac"
+                placeholder="Ej: Miraflores, Lima"
                 className="pr-10 pg-input"
               />
               <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-secondary-400" />

@@ -56,7 +56,7 @@ export const FONT_SIZES = {
 
 // Textos por defecto
 export const DEFAULT_TEXTS = {
-  SYSTEM_NAME: 'Sistema de Gestión de Canchas - Apurímac',
+  SYSTEM_NAME: 'Sistema de Gestión de Canchas - Pichanguita',
   PAGE_PREFIX: 'Página',
   PAGE_SEPARATOR: 'de',
 }

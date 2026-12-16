@@ -425,7 +425,7 @@ const SuperAdminDashboard = () => {
           Dashboard Interactivo
         </h1>
         <p className="text-sm sm:text-base text-gray-600">
-          Vista general de todas las canchas en Apurímac
+          Vista general de todas las canchas
         </p>
       </div>
 

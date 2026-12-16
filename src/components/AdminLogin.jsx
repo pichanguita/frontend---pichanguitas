@@ -134,7 +134,7 @@ const AdminLogin = ({ onLoginSuccess }) => {
                 onChange={handleInputChange}
                 autoComplete="off"
                 className={`pg-input pl-11 ${errors.username ? 'pg-input-error' : ''}`}
-                placeholder="admin o admin@canchasapurimac.com"
+                placeholder="admin o admin@ejemplo.com"
                 disabled={isLoading}
               />
             </div>

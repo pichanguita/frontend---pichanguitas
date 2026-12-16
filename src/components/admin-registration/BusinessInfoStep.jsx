@@ -127,7 +127,7 @@ const BusinessInfoStep = ({
           value={formData.businessAddress}
           onChange={onInputChange}
           className={`pg-input ${errors.businessAddress ? 'border-red-500' : ''}`}
-          placeholder="Av. Los Deportistas 123, Abancay"
+          placeholder="Av. Los Deportistas 123"
         />
         {errors.businessAddress && (
           <p className="mt-1 text-sm text-red-600">{errors.businessAddress}</p>

@@ -109,7 +109,7 @@ const BasicInfoSection = ({
           customClassName={
             selectedLocation ? 'bg-green-50 border-green-200 text-green-800 cursor-not-allowed' : ''
           }
-          placeholder="Ej: Jr. Lima 234, Abancay"
+          placeholder="Ej: Av. Arequipa 123, Lima"
           required
           disabled={isLoading || selectedLocation}
           readOnly={selectedLocation}
