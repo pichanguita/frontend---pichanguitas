@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Link, useNavigate } from 'react-router-dom'
 import useThemeStore from '../store/themeStore'
 import { APP_CONFIG } from '../config/app.config'
-import Icon3D from './common/Icon3D'
 
 const Header = ({ onOpenBooking }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -55,22 +54,14 @@ const Header = ({ onOpenBooking }) => {
       <div className="px-3 mx-auto max-w-7xl sm:px-4 lg:px-8">
         <div className="flex items-center justify-between h-[72px] sm:h-[80px] gap-2">
           {/* Logo */}
-          <a href="#inicio" className="flex items-center min-w-0 gap-2.5 sm:gap-3 flex-1 group">
-            <span className="relative flex items-center justify-center flex-shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-primary-600">
-              <Icon3D name="soccer_ball" size={30} loading="eager" />
-            </span>
-            <span className="min-w-0 leading-none">
-              <span
-                className={`block text-base sm:text-xl font-extrabold tracking-tight uppercase truncate ${
-                  isDarkMode ? 'text-white' : 'text-secondary-900'
-                }`}
-              >
-                PICHANGUITAS
-              </span>
-              <span className="hidden sm:block mt-1 text-[11px] font-bold tracking-[0.18em] uppercase text-primary-600">
-                Reserva de Cancha
-              </span>
-            </span>
+          <a href="#inicio" className="flex items-center flex-1 min-w-0">
+            <img
+              src={isDarkMode ? '/logo-navbar-dark.png' : '/logo-navbar.png'}
+              alt="Pichanguita - Reserva de Cancha"
+              width={809}
+              height={168}
+              className="w-auto h-9 xs:h-10 sm:h-[52px]"
+            />
           </a>
 
           {/* Desktop Navigation */}
